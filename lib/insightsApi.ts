@@ -193,9 +193,11 @@ class InsightsApiService {
   }
 
   async getContent(params: any = {}) {
+    const rawLimit = Number(params.limit) || 20;
+    const safeLimit = Math.min(50, Math.max(1, rawLimit));
     const queryParams = new URLSearchParams({
-      skip: (params.skip || 0).toString(),
-      limit: (params.limit || 20).toString(),
+      skip: Math.max(0, Number(params.skip) || 0).toString(),
+      limit: safeLimit.toString(),
       ...(params.section_slug && { section_slug: params.section_slug }),
       ...(params.category_slug && { category_slug: params.category_slug }),
     }).toString();
@@ -246,6 +248,98 @@ class InsightsApiService {
     );
   }
 
+  private async fetchPaginatedContent(
+    baseParams: { section_slug?: string; category_slug?: string } = {},
+    limit?: number
+  ): Promise<any[]> {
+    const pageSize = 50; // MediaHub API enforces limit <= 50
+    const hasLimit = typeof limit === "number" && Number.isFinite(limit) && limit > 0;
+    const targetLimit = hasLimit ? Math.floor(limit) : Infinity;
+
+    const seenIds = new Set<string>();
+    const rawItems: any[] = [];
+    let publishedCount = 0;
+
+    const collectPage = (res: any): number => {
+      const items = res?.items || [];
+      for (const item of items) {
+        if (item?.id && seenIds.has(item.id)) continue;
+        if (item?.id) seenIds.add(item.id);
+        rawItems.push(item);
+        if (isPublishedPost(item)) publishedCount += 1;
+      }
+      return items.length;
+    };
+
+    const firstQueryLimit = hasLimit ? Math.min(pageSize, targetLimit) : pageSize;
+    const firstRes = await this.getContent({
+      ...baseParams,
+      skip: 0,
+      limit: firstQueryLimit,
+    });
+
+    const firstCount = collectPage(firstRes);
+    if (firstCount === 0) return rawItems;
+
+    let skip = firstCount;
+    let hasMore =
+      typeof firstRes?.has_more === "boolean"
+        ? firstRes.has_more
+        : firstCount >= firstQueryLimit;
+
+    // Fetch remaining pages concurrently in bounded batches when retrieving the full catalog
+    if (!hasLimit && hasMore && typeof firstRes?.total === "number" && firstRes.total > firstCount) {
+      const remainingSkips: number[] = [];
+      for (let s = pageSize; s < firstRes.total; s += pageSize) {
+        remainingSkips.push(s);
+      }
+
+      const batchSize = 5;
+      for (let i = 0; i < remainingSkips.length; i += batchSize) {
+        const batch = remainingSkips.slice(i, i + batchSize);
+        const responses = await Promise.all(
+          batch.map((s) => this.getContent({ ...baseParams, skip: s, limit: pageSize }))
+        );
+
+        let lastCount = 0;
+        let lastRes: any = null;
+        for (const res of responses) {
+          lastCount = collectPage(res);
+          lastRes = res;
+        }
+
+        skip = batch[batch.length - 1] + pageSize;
+        if (lastCount === 0) {
+          hasMore = false;
+          break;
+        }
+        hasMore =
+          typeof lastRes?.has_more === "boolean"
+            ? lastRes.has_more
+            : lastCount >= pageSize;
+      }
+    }
+
+    // Sequential fallback / tail catch-up for explicit limits or newly added items
+    while (hasMore && publishedCount < targetLimit) {
+      const remainingNeeded = hasLimit ? Math.min(pageSize, targetLimit - publishedCount) : pageSize;
+      const res = await this.getContent({
+        ...baseParams,
+        skip,
+        limit: remainingNeeded,
+      });
+
+      const count = collectPage(res);
+      if (count === 0) break;
+
+      skip += count;
+      hasMore =
+        typeof res?.has_more === "boolean" ? res.has_more : count >= remainingNeeded;
+    }
+
+    return rawItems;
+  }
+
   async getFullSiteStructure() {
     try {
       const sectionsRes = await this.getSections();
@@ -266,17 +360,12 @@ class InsightsApiService {
             const categoryData = await Promise.all(
               categories.map(async (category: any) => {
                 try {
-                  const contentRes = await this.getContent({
+                  const items = await this.fetchPaginatedContent({
                     section_slug: section.slug,
                     category_slug: category.slug,
-                    limit: 50,
                   });
 
-                  if (!contentRes) {
-                    return { ...category, section_slug: section.slug, posts: [] };
-                  }
-
-                  const validItems = (contentRes.items || []).filter(isPublishedPost);
+                  const validItems = items.filter(isPublishedPost);
                   const posts = validItems.map((item: any) =>
                     this.transformContent(item, section, category),
                   );
@@ -302,39 +391,18 @@ class InsightsApiService {
     }
   }
 
-  async getAllPosts(limit = 1000): Promise<TransformedPost[]> {
+  async getAllPosts(limit?: number): Promise<TransformedPost[]> {
     try {
-      let allPosts: TransformedPost[] = [];
-      let skip = 0;
-      const pageSize = 50; // max allowed by API
-      let hasMore = true;
+      const items = await this.fetchPaginatedContent({}, limit);
+      const validItems = items.filter(isPublishedPost);
+      const sortedPosts = validItems
+        .map((item: any) => this.transformContent(item))
+        .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
-      while (hasMore && allPosts.length < limit) {
-        const queryLimit = Math.min(pageSize, limit - allPosts.length);
-        const contentRes = await this.getContent({
-          skip,
-          limit: queryLimit
-        });
-
-        if (!contentRes || !contentRes.items || contentRes.items.length === 0) {
-          hasMore = false;
-          break;
-        }
-
-        const validItems = contentRes.items.filter(isPublishedPost);
-        const posts = validItems.map((item: any) => this.transformContent(item));
-        allPosts = allPosts.concat(posts);
-
-        if (contentRes.items.length < queryLimit) {
-          hasMore = false;
-        } else {
-          skip += pageSize;
-        }
+      if (typeof limit === "number" && Number.isFinite(limit) && limit > 0) {
+        return sortedPosts.slice(0, Math.floor(limit));
       }
-
-      return allPosts
-        .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-        .slice(0, limit);
+      return sortedPosts;
     } catch (err) {
       console.error("Error fetching all posts:", err);
       return [];

@@ -17,6 +17,8 @@ import { usStates, usLocations } from "@/data/locations/us-locations";
 import { getPublishedIndiaCityServices } from "@/data/locations/india-service-matrix";
 import { getPublishedUSCityServices } from "@/data/locations/us-service-matrix";
 
+export const dynamic = "force-dynamic";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://devopstrio.co.uk";
 
@@ -175,12 +177,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7
   }));
 
-  // 6. Dynamic Insights Pages (Blogs, Case Studies, etc.)
+  // 6. Dynamic Insights Pages (Blogs, Case Studies, etc. - all published posts)
   const dynamicPostPages: MetadataRoute.Sitemap = [];
   try {
     const fetchPostsWithTimeout = Promise.race([
-      insightsApi.getAllPosts(500),
-      new Promise<any[]>((resolve) => setTimeout(() => resolve([]), 15000))
+      insightsApi.getAllPosts(),
+      new Promise<any[]>((resolve) => setTimeout(() => resolve([]), 25000))
     ]);
     const posts = await fetchPostsWithTimeout;
     posts.forEach((post) => {

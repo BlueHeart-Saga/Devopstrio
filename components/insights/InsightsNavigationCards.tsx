@@ -94,7 +94,7 @@ export function InsightsNavigationCards() {
     async function loadCategories() {
       try {
         setLoading(true);
-        const allPosts = await insightsApi.getAllPosts(100);
+        const allPosts = await insightsApi.getAllPosts();
         const uniqueCatsMap = new Map<string, { name: string; slug: string }>();
         allPosts.forEach((post) => {
           if (post.category?.slug) {

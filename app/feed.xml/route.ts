@@ -1,6 +1,9 @@
 import RSS from "rss";
 import { insightsApi } from "@/lib/insightsApi";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 1800; // Revalidate every 30 minutes
+
 export async function GET() {
   const feed = new RSS({
     title: "Devopstrio Insights & Technical Publications",
@@ -87,9 +90,9 @@ export async function GET() {
     });
   });
 
-  // 2. Load and Append Dynamic Insights Publications
+  // 2. Load and Append Dynamic Insights Publications (all posts, no limit)
   try {
-    const posts = await insightsApi.getAllPosts(100);
+    const posts = await insightsApi.getAllPosts();
     posts.forEach((post) => {
       feed.item({
         title: post.title,

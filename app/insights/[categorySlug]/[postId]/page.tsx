@@ -64,8 +64,8 @@ export default async function PostDetailPage({ params }: PostDetailPageProps) {
       }
       post = insightsApi.transformContent(data);
 
-      // Load related posts from same category
-      const allPosts = await insightsApi.getAllPosts(100);
+      // Load related posts from same category across all published posts
+      const allPosts = await insightsApi.getAllPosts();
       relatedPosts = allPosts
         .filter((p) => p.category?.slug === categorySlug && p.id !== data.id)
         .slice(0, 5);

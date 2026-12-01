@@ -35,7 +35,7 @@ export async function GET() {
   });
 
   try {
-    const allPosts: TransformedPost[] = await insightsApi.getAllPosts(100);
+    const allPosts: TransformedPost[] = await insightsApi.getAllPosts();
 
     // Filter specifically for Company Blogs, with safe fallback to all published posts
     const blogPosts = allPosts.filter((post) => {
