@@ -9,6 +9,10 @@ on:
       - main
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
@@ -52,7 +56,9 @@ jobs:
           npm run build
 
       - name: Zip artifact for deployment
-        run: zip -qq -r release.zip . -x "*.git*"
+        run: |
+          rm -rf .next/cache .next-dev
+          zip -qq -r release.zip . -x "*.git*" ".next/cache/*" ".next-dev/*" "*.tsbuildinfo" "scratch/*"
 
       - name: 'Deploy to Azure Web App'
         id: deploy-to-webapp
