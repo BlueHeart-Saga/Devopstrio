@@ -137,7 +137,7 @@ export function CategoryFeatured({ posts, categorySlug }: CategoryFeaturedProps)
                   </div>
                   
                   <Link 
-                    href={`/insights/${categorySlug}/${post.id}`} 
+                    href={`/insights/${categorySlug}/${post.slug || post.id}`} 
                     className="w-12 h-12 shrink-0 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center group-hover:bg-rose-600 group-hover:border-rose-500 transition-all duration-300 shadow-lg group-hover:shadow-[0_0_20px_rgba(225,29,72,0.4)]"
                   >
                     <ArrowRight size={18} className="text-white group-hover:-rotate-45 transition-transform duration-300" />

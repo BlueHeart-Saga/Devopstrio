@@ -318,9 +318,13 @@ export function PlatformCategories() {
 
   const currentCat = categories.find(c => c.id === activeCategory) || categories[0];
 
+  const VISIBLE_TABS = 5;
+  const [windowStart, setWindowStart] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const tabsContainerRef = useRef<HTMLDivElement>(null);
   const activeTabRef = useRef<HTMLButtonElement>(null);
+
+  const visibleCategories = categories.slice(windowStart, windowStart + VISIBLE_TABS);
 
   const handlePrevTab = () => {
     setActiveCategory((prev) => {
@@ -351,12 +355,26 @@ export function PlatformCategories() {
     }, 8000);
 
     return () => clearInterval(interval);
-  }, [isPaused, categories]);
+  }, [isPaused, categories.length]);
 
-  // Center active tab strictly inside the tab scroll container without scrolling the browser window
+  // Keep visible 5-tab window aligned with the active category without partial/clipped tabs
+  useEffect(() => {
+    const activeIndex = categories.findIndex((c) => c.id === activeCategory);
+    if (activeIndex === -1) return;
+
+    setWindowStart((prev) => {
+      const maxStart = Math.max(0, categories.length - VISIBLE_TABS);
+      if (activeIndex < prev) return activeIndex;
+      if (activeIndex >= prev + VISIBLE_TABS) return Math.min(maxStart, activeIndex - VISIBLE_TABS + 1);
+      return Math.min(prev, maxStart);
+    });
+  }, [activeCategory, categories.length]);
+
+  // On small viewports where tabs still scroll horizontally, keep active tab in view
   useEffect(() => {
     if (activeTabRef.current && tabsContainerRef.current) {
       const container = tabsContainerRef.current;
+      if (container.scrollWidth <= container.clientWidth) return;
       const tab = activeTabRef.current;
       const tabLeft = tab.offsetLeft;
       const tabWidth = tab.offsetWidth;
@@ -368,7 +386,7 @@ export function PlatformCategories() {
         behavior: "smooth",
       });
     }
-  }, [activeCategory]);
+  }, [activeCategory, windowStart]);
 
   return (
     <section id="categories" className="w-full py-24 bg-black border-b border-zinc-900/60 relative overflow-hidden">
@@ -388,11 +406,11 @@ export function PlatformCategories() {
 
         {/* Tab Pills Selector with Navigation Controls */}
         <div
-          className="relative max-w-6xl mx-auto mb-12"
+          className="relative max-w-7xl mx-auto mb-12"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center justify-between gap-2 sm:gap-3">
             {/* Left Prev Navigation Button */}
             <button
               type="button"
@@ -403,20 +421,20 @@ export function PlatformCategories() {
               <ChevronLeft size={18} className="transition-transform group-hover:-translate-x-0.5" />
             </button>
 
-            {/* Scrollable Tab Pills Container */}
+            {/* Visible 5-Tab Window Container */}
             <div
               ref={tabsContainerRef}
-              className="flex items-center gap-2.5 overflow-x-auto scrollbar-hide scroll-smooth py-2.5 px-3 w-full justify-start xl:justify-center border-b border-zinc-900/60"
+              className="flex items-center gap-2 xl:gap-3 overflow-x-auto lg:overflow-visible scrollbar-hide scroll-smooth py-2.5 px-2 w-full justify-start lg:justify-center border-b border-zinc-900/60"
               style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
             >
-              {categories.map((cat) => {
+              {visibleCategories.map((cat) => {
                 const isActive = activeCategory === cat.id;
                 return (
                   <button
                     key={cat.id}
                     ref={isActive ? activeTabRef : null}
                     onClick={() => setActiveCategory(cat.id)}
-                    className={`px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all duration-300 border flex items-center gap-2 shrink-0 cursor-pointer ${
+                    className={`px-3.5 xl:px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all duration-300 border flex items-center gap-2 shrink-0 cursor-pointer ${
                       isActive
                         ? "bg-rose-600 border-rose-600 text-white shadow-[0_4px_20px_rgba(225,29,72,0.35)] scale-[1.02]"
                         : "bg-zinc-950/40 border-zinc-900 text-zinc-400 hover:text-white hover:bg-zinc-900/50 hover:border-zinc-800"

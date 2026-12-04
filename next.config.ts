@@ -232,6 +232,16 @@ const nextConfig: NextConfig = {
         destination: "/ecosystem/platforms-solutions/saas-platforms",
         permanent: true,
       },
+      {
+        source: "/ecosystem/partnerships/gcp",
+        destination: "/ecosystem/partnerships/google-cloud",
+        permanent: true,
+      },
+      {
+        source: "/ecosystem/technology-stack/cloud-native/serverless-computing",
+        destination: "/ecosystem/technology-stack/cloud-native",
+        permanent: true,
+      },
 
       // SaaS Platforms Legacy Shortcuts
       {

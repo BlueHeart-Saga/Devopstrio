@@ -143,7 +143,7 @@ export function CategoryList({ posts, categorySlug }: CategoryListProps) {
                             onClick={(e) => {
                               e.preventDefault();
                               e.stopPropagation();
-                              setSelectedPdf({ url: docUrl, title: post.title, postId: post.id });
+                              setSelectedPdf({ url: docUrl, title: post.title, postId: post.slug || post.id });
                             }}
                             className="flex items-center gap-2 px-4 py-2 bg-zinc-900/90 border border-white/20 hover:bg-rose-600 hover:border-rose-500 text-xs font-semibold uppercase tracking-wider text-white transition-all rounded-none shadow-md hover:shadow-[0_0_20px_rgba(225,29,72,0.4)]"
                           >

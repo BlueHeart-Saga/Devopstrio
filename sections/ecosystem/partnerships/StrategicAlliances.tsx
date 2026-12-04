@@ -69,7 +69,7 @@ export function StrategicAlliances() {
       tier: "PREMIER PARTNER",
       logo: "/assets/Tech_logos/Google_Cloud.svg",
       ctaText: "Explore GCP Solutions",
-      ctaLink: "/ecosystem/partnerships/gcp",
+      ctaLink: "/ecosystem/partnerships/google-cloud",
       pillars: [
         { icon: ShieldCheck, label: "AI / ML Solutions" },
         { icon: BarChart3, label: "Data Analytics" },

@@ -68,7 +68,7 @@ export function FeaturedHighlights({ posts }: FeaturedHighlightsProps) {
             return (
               <Link
                 key={post.id}
-                href={`/insights/${post.category.slug}/${post.id}`}
+                href={`/insights/${post.category.slug}/${post.slug || post.id}`}
                 className="snap-center shrink-0 w-[280px] sm:w-[320px] md:w-[380px] flex flex-col bg-[#0a0a0a] border border-zinc-800 rounded-3xl p-3 group cursor-pointer transition-all duration-500 hover:-translate-y-2 hover:border-zinc-600 hover:shadow-[0_20px_40px_rgba(225,29,72,0.08)]"
               >
                 {/* Inset Image */}
@@ -123,7 +123,7 @@ export function FeaturedHighlights({ posts }: FeaturedHighlightsProps) {
       <div className="max-w-7xl mx-auto w-full px-12 xl:px-8 mt-20">
         <Reveal delay={0.2}>
           <Link
-            href={`/insights/${mainPost.category.slug}/${mainPost.id}`}
+            href={`/insights/${mainPost.category.slug}/${mainPost.slug || mainPost.id}`}
             className="group relative w-full rounded-[40px] overflow-hidden bg-zinc-950 border border-zinc-800 flex flex-col md:block shadow-2xl transition-all duration-700 hover:shadow-[0_30px_60px_rgba(225,29,72,0.15)] hover:border-zinc-700"
           >
 

@@ -138,7 +138,7 @@ export function InsightsLibrary({ posts, loading }: InsightsLibraryProps) {
                 return (
                   <Reveal key={post.id} delay={idx * 0.05} className="h-full">
                     <Link
-                      href={`/insights/${post.category.slug}/${post.id}`}
+                      href={`/insights/${post.category.slug}/${post.slug || post.id}`}
                       className="flex flex-col bg-[#0a0a0a] border border-zinc-800 rounded-3xl p-3 group cursor-pointer transition-all duration-500 hover:-translate-y-2 hover:border-zinc-600 hover:shadow-[0_20px_40px_rgba(225,29,72,0.08)] text-left h-full"
                     >
                       {/* Inset Image */}

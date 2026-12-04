@@ -9,6 +9,7 @@ export interface CTAProps {
   ctaDesc: React.ReactNode;
   ctaBtnText: string;
   backLink?: string;
+  secondaryBtnText?: string;
   className?: string;
 }
 
@@ -17,8 +18,13 @@ export function CTA({
   ctaHighlight,
   ctaDesc,
   ctaBtnText,
-  backLink = "/services"
+  backLink = "/services",
+  secondaryBtnText,
 }: CTAProps) {
+  const resolvedSecondaryText =
+    secondaryBtnText ||
+    (backLink?.startsWith("/insights") ? "EXPLORE INSIGHTS" : "EXPLORE SERVICES");
+
   return (
     <RepresentativeCTA
       title={ctaTitle}
@@ -26,7 +32,7 @@ export function CTA({
       description={ctaDesc}
       primaryBtnText={ctaBtnText ? ctaBtnText.toUpperCase() : "CONSULT AN ARCHITECT"}
       primaryBtnHref="/contact#contact-form"
-      secondaryBtnText="EXPLORE SERVICES"
+      secondaryBtnText={resolvedSecondaryText}
       secondaryBtnHref={backLink}
     />
   );

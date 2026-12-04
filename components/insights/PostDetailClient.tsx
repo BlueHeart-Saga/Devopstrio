@@ -226,7 +226,7 @@ export function PostDetailClient({ post, relatedPosts, categorySlug, postId }: P
                     {relatedPosts.map((r) => (
                       <Link
                         key={r.id}
-                        href={`/insights/${categorySlug}/${r.id}`}
+                        href={`/insights/${categorySlug}/${r.slug || r.id}`}
                         className="group flex gap-4 items-center"
                       >
                         <div className="w-24 h-16 rounded-xl overflow-hidden shrink-0 bg-zinc-900 relative border border-zinc-800 group-hover:border-zinc-600 transition-colors">

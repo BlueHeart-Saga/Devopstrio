@@ -61,6 +61,7 @@ export default function SaaSPlatformsPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [activeLogoTab, setActiveLogoTab] = useState("All");
+  const [activePillarFilter, setActivePillarFilter] = useState("All");
   const [activeProductSlug, setActiveProductSlug] = useState("homela");
 
   const toggleFaq = (index: number) => {
@@ -237,15 +238,70 @@ export default function SaaSPlatformsPage() {
 
   // Why Organizations Choose Our Platforms
   const valueProps = [
-    { title: "Cloud-native architecture", desc: "Built with resilient container infrastructures deployed inside secure, autoscaling AKS and EKS namespaces." },
-    { title: "AI-powered automation", desc: "Integrated smart classifiers and deep generative LLMs reducing cognitive load across tasks." },
-    { title: "Enterprise-grade security", desc: "Rigorous ISO-27001 readiness, row-level isolated storage, and end-to-end TLS 1.3 network transport security." },
-    { title: "Multi-tenant SaaS", desc: "Fully isolated tenant spaces guaranteeing compliance, high throughput, and zero-crossover boundaries." },
-    { title: "API-first integrations", desc: "Fully mapped REST frameworks, secure webhooks, and pre-built connectors to external CRM/ERP platforms." },
-    { title: "Responsive UI", desc: "Highly customizable React panels responding fluently to client viewports and drawing gestures." },
-    { title: "Analytics & reporting", desc: "Real-time query metrics, customized telemetry tables, and exportable audit histories." },
-    { title: "Scalable deployment", desc: "Rapid single-click container provisioning either hosted by us or inside your cloud directories." }
+    {
+      title: "Cloud-native architecture",
+      desc: "Built with resilient container infrastructures deployed inside secure, autoscaling AKS and EKS namespaces.",
+      category: "Architecture",
+      tag: "Cloud",
+      image: "/webp/assets/common/09ff7846bc8c9998745688779c09f88d-1.webp",
+    },
+    {
+      title: "AI-powered automation",
+      desc: "Integrated smart classifiers and deep generative LLMs reducing cognitive load across tasks.",
+      category: "Automation",
+      tag: "AI",
+      image: "/webp/assets/common/1b065043b6959827c05a0073c93a4a53-1.webp",
+    },
+    {
+      title: "Enterprise-grade security",
+      desc: "Rigorous ISO-27001 readiness, row-level isolated storage, and end-to-end TLS 1.3 network transport security.",
+      category: "Security",
+      tag: "Compliance",
+      image: "/webp/assets/common/260b761ad40c3ad2acba2c6666894539-1.webp",
+    },
+    {
+      title: "Multi-tenant SaaS",
+      desc: "Fully isolated tenant spaces guaranteeing compliance, high throughput, and zero-crossover boundaries.",
+      category: "Architecture",
+      tag: "Security",
+      image: "/webp/assets/common/2fe7f9184c515b0c515ce38bc8a25efa-1.webp",
+    },
+    {
+      title: "API-first integrations",
+      desc: "Fully mapped REST frameworks, secure webhooks, and pre-built connectors to external CRM/ERP platforms.",
+      category: "Architecture",
+      tag: "Automation",
+      image: "/webp/assets/common/315e4fdc6263bfd240f36297e376576e-1.webp",
+    },
+    {
+      title: "Responsive UI",
+      desc: "Highly customizable React panels responding fluently to client viewports and drawing gestures.",
+      category: "Architecture",
+      tag: "Product",
+      image: "/webp/assets/common/37b9b888cc479ea7b74d2d9a05c37597-1.webp",
+    },
+    {
+      title: "Analytics & reporting",
+      desc: "Real-time query metrics, customized telemetry tables, and exportable audit histories.",
+      category: "Automation",
+      tag: "Product",
+      image: "/webp/assets/common/45ea830d170d382ade235db479060da7-1.webp",
+    },
+    {
+      title: "Scalable deployment",
+      desc: "Rapid single-click container provisioning either hosted by us or inside your cloud directories.",
+      category: "Automation",
+      tag: "Cloud",
+      image: "/webp/assets/common/464d8932bca4d6bb552ff2dcf2f3c5ca-1.webp",
+    },
   ];
+
+  const filteredValueProps = valueProps.filter(
+    (prop) =>
+      activePillarFilter === "All" ||
+      prop.category === activePillarFilter ||
+      prop.tag === activePillarFilter
+  );
 
   // FAQs
   const faqs = [
@@ -646,42 +702,38 @@ export default function SaaSPlatformsPage() {
             </h2>
           </div>
 
-          {/* Aesthetic Filter Bar (Static) */}
+          {/* Interactive Filter Bar */}
           <div className="flex flex-wrap items-center justify-between border-t border-b border-zinc-900/80 py-4 mb-6 gap-4">
             <div className="flex items-center gap-2 md:gap-4 overflow-x-auto hide-scrollbar [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
               <span className="text-xs font-bold tracking-[0.2em] text-zinc-500 uppercase mr-4">Filter</span>
-              <button className="px-5 py-2 rounded-full bg-white text-black text-xs font-bold shrink-0">All</button>
-              <button className="px-5 py-2 rounded-full bg-zinc-900 text-zinc-400 hover:text-white hover:bg-zinc-800 text-xs font-bold transition-colors shrink-0">Architecture</button>
-              <button className="px-5 py-2 rounded-full bg-zinc-900 text-zinc-400 hover:text-white hover:bg-zinc-800 text-xs font-bold transition-colors shrink-0">Security</button>
-              <button className="px-5 py-2 rounded-full bg-zinc-900 text-zinc-400 hover:text-white hover:bg-zinc-800 text-xs font-bold transition-colors shrink-0">Automation</button>
+              {["All", "Architecture", "Security", "Automation"].map((tab) => (
+                <button
+                  key={tab}
+                  type="button"
+                  onClick={() => setActivePillarFilter(tab)}
+                  className={`px-5 py-2 rounded-full text-xs font-bold transition-colors shrink-0 cursor-pointer ${
+                    activePillarFilter === tab
+                      ? "bg-white text-black"
+                      : "bg-zinc-900 text-zinc-400 hover:text-white hover:bg-zinc-800"
+                  }`}
+                >
+                  {tab}
+                </button>
+              ))}
             </div>
-            <span className="text-xs font-bold tracking-[0.2em] text-zinc-500 uppercase shrink-0">8 Pillars</span>
+            <span className="text-xs font-bold tracking-[0.2em] text-zinc-500 uppercase shrink-0">
+              {filteredValueProps.length} {filteredValueProps.length === 1 ? "Pillar" : "Pillars"}
+            </span>
           </div>
 
           {/* Horizontal Scrolling Cards */}
           <div className="flex overflow-x-auto gap-6 pb-12 snap-x snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-            {valueProps.map((prop, idx) => {
-              const cardImages = [
-                "/webp/assets/common/09ff7846bc8c9998745688779c09f88d-1.webp",
-                "/webp/assets/common/1b065043b6959827c05a0073c93a4a53-1.webp",
-                "/webp/assets/common/260b761ad40c3ad2acba2c6666894539-1.webp",
-                "/webp/assets/common/2fe7f9184c515b0c515ce38bc8a25efa-1.webp",
-                "/webp/assets/common/315e4fdc6263bfd240f36297e376576e-1.webp",
-                "/webp/assets/common/37b9b888cc479ea7b74d2d9a05c37597-1.webp",
-                "/webp/assets/common/45ea830d170d382ade235db479060da7-1.webp",
-                "/webp/assets/common/464d8932bca4d6bb552ff2dcf2f3c5ca-1.webp"
-              ];
-              const image = cardImages[idx % cardImages.length];
-
-              // Dynamic badges matching the aesthetic
-              const category = idx % 2 === 0 ? "Architecture" : "Security";
-              const tag = idx % 3 === 0 ? "Automation" : (idx % 2 === 0 ? "Cloud" : "Product");
-
+            {filteredValueProps.map((prop, idx) => {
               return (
-                <div key={idx} className="min-w-[320px] md:min-w-[420px] snap-start group cursor-pointer bg-[#0c0c0c] border border-zinc-800/80 p-2 rounded-[2rem] shadow-xl hover:border-zinc-700 transition-colors">
+                <div key={prop.title} className="min-w-[320px] md:min-w-[420px] snap-start group cursor-pointer bg-[#0c0c0c] border border-zinc-800/80 p-2 rounded-[2rem] shadow-xl hover:border-zinc-700 transition-colors">
                   <div className="relative aspect-[4/3] rounded-[1.5rem] overflow-hidden mb-4 bg-zinc-900 border border-zinc-800/50">
                     <Image
-                      src={image}
+                      src={prop.image}
                       alt={prop.title}
                       fill
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -694,10 +746,10 @@ export default function SaaSPlatformsPage() {
                     {/* Pill Badges */}
                     <div className="absolute bottom-4 left-4 flex gap-2">
                       <span className="px-3 py-1.5 bg-black/60 backdrop-blur-md rounded-full text-xs font-bold text-white uppercase tracking-widest border border-white/10">
-                        {category}
+                        {prop.category}
                       </span>
                       <span className="px-3 py-1.5 bg-black/60 backdrop-blur-md rounded-full text-xs font-bold text-white uppercase tracking-widest border border-white/10">
-                        {tag}
+                        {prop.tag}
                       </span>
                     </div>
 
@@ -837,7 +889,7 @@ export default function SaaSPlatformsPage() {
               { image: "/assets/Home-page/partners/godaddy.svg", name: "GoDaddy", categories: ["Partners"] },
               { image: "/assets/Home-page/partners/gxo.svg", name: "GXO", categories: ["Partners"] },
               { image: "/assets/Home-page/partners/lenovo.svg", name: "Lenovo", categories: ["Partners"] },
-              { image: "/assets/Home-page/partners/paymentology.svg", name: "Paymentology", categories: ["Partners"] },
+              { image: "/assets/Home-page/partners/paymentology.svg", name: "Paymentology", categories: ["Partners"], darkLogo: true },
               { image: "/assets/Home-page/partners/topland.svg", name: "Topland", categories: ["Partners"] },
 
               // Cloud Providers
@@ -855,7 +907,7 @@ export default function SaaSPlatformsPage() {
               { image: "/assets/Home-page/Techtools/MySQL.svg", name: "MySQL", categories: ["Technology"] },
 
               // Platforms
-              { image: "/assets/Tech-icons/github-logo-svg_svgstack_com_28391780931442.svg", name: "GitHub", categories: ["Platforms", "Technology"] },
+              { image: "/assets/Tech-icons/github-logo-svg_svgstack_com_28391780931442.svg", name: "GitHub", categories: ["Platforms", "Technology"], darkLogo: true },
               { image: "/assets/Tech-icons/figma-logo_svgstack_com_28291780931376.svg", name: "Figma", categories: ["Platforms"] },
               { image: "/assets/Tech-icons/slack-logo_svgstack_com_31371780931112.svg", name: "Slack", categories: ["Platforms"] },
               { image: "/assets/Tech-icons/jira-logo_svgstack_com_28621780931167.svg", name: "Jira", categories: ["Platforms"] },
@@ -864,7 +916,7 @@ export default function SaaSPlatformsPage() {
 
               // AI Agents
               { image: "/assets/Tech-icons/openai-logo_svgstack_com_28971780931370.svg", name: "OpenAI", categories: ["AI Agents", "Technology"] },
-              { image: "/assets/Tech-icons/github-copilot-logo_svgstack_com_28101780931046.svg", name: "Copilot", categories: ["AI Agents", "Technology"] },
+              { image: "/webp/assets/Tech-icons/microsoft-copilot.webp", name: "Copilot", categories: ["AI Agents", "Technology"] },
             ].filter(logo => activeLogoTab === "All" || logo.categories.includes(activeLogoTab)).map((logo, i) => (
               <div key={i} className="flex flex-col items-center gap-3 text-white cursor-pointer group text-center w-full">
                 <div className="w-12 h-12 relative group-hover:scale-110 transition-transform duration-500">
@@ -872,7 +924,7 @@ export default function SaaSPlatformsPage() {
                     src={logo.image}
                     alt={logo.name}
                     fill
-                    className="object-contain"
+                    className={`object-contain ${"darkLogo" in logo && logo.darkLogo ? "brightness-0 invert opacity-90" : ""}`}
                     unoptimized
                   />
                 </div>

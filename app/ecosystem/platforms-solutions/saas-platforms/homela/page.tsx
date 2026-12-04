@@ -210,7 +210,7 @@ const HomelaHero = () => (
 
       <Reveal
         delay={80}
-        className="mx-auto mt-6 flex max-w-[760px] flex-col items-center gap-5 text-center lg:mt-8"
+        className="relative z-20 mx-auto mt-6 flex max-w-[760px] flex-col items-center gap-5 text-center lg:mt-8"
       >
         <h1 className="text-[36px] font-bold leading-[44px] tracking-[-1.2px] text-white sm:text-[44px] sm:leading-[52px] lg:text-[48px] lg:leading-[56px]">
           Find Your Dream Home.
@@ -241,7 +241,7 @@ const HomelaHero = () => (
       </Reveal>
 
       {/* Hero.webp has ~17% transparent padding on top — trimmed so the search bar sits ~90px under the paragraph, like the reference */}
-      <Reveal delay={150} className="mt-12 lg:mt-[88px]">
+      <Reveal delay={150} className="relative z-10 mt-12 lg:mt-[88px] pointer-events-none">
         <GlowImage
           src={ASSETS.hero}
           alt="Homela property search interface"

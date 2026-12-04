@@ -26,7 +26,7 @@ const products: Product[] = [
     features: ["Lease Tracking", "Payment Flows", "Tenant Portals"],
     tags: ["AI-Powered", "Multi-tenant", "Real Estate"],
     image: "/webp/assets/Home-page/our-products/homela.webp",
-    link: "https://homela.devopstrio.co.uk/"
+    link: "/ecosystem/platforms-solutions/saas-platforms/homela"
   },
   {
     name: "Humanex",
@@ -35,7 +35,7 @@ const products: Product[] = [
     features: ["Talent Scoring", "Telemetry", "Onboarding"],
     tags: ["HR Platform", "Workforce", "Analytics"],
     image: "/webp/assets/Home-page/our-products/humanex.webp",
-    link: "https://humanex.devopstrio.co.uk/"
+    link: "/ecosystem/platforms-solutions/saas-platforms/humanex"
   },
   {
     name: "Brio",
@@ -44,7 +44,7 @@ const products: Product[] = [
     features: ["Multi-Gateway", "WebSockets", "Telemetry"],
     tags: ["Payments", "FinTech", "Routing"],
     image: "/webp/assets/Home-page/our-products/brio.webp",
-    link: "https://brio.devopstrio.co.uk/"
+    link: "/ecosystem/platforms-solutions/saas-platforms/brio"
   },
   {
     name: "Prestivo",
@@ -53,7 +53,7 @@ const products: Product[] = [
     features: ["AI LMS", "Financial Dashboards", "Auditing"],
     tags: ["EdTech", "AI Learning", "ERP"],
     image: "/webp/assets/Home-page/our-products/prestivo.webp",
-    link: "https://prestivo.devopstrio.co.uk/"
+    link: "/ecosystem/platforms-solutions/saas-platforms/prestivo"
   },
   {
     name: "Campix",
@@ -62,7 +62,7 @@ const products: Product[] = [
     features: ["CDN Caching", "Asset Pipelines", "Analytics"],
     tags: ["MarTech", "Analytics", "Omnichannel"],
     image: "/webp/assets/Home-page/our-products/campix.webp",
-    link: "https://campix.devopstrio.co.uk/"
+    link: "/ecosystem/platforms-solutions/saas-platforms/campix"
   },
   {
     name: "CareSuite",
@@ -71,7 +71,7 @@ const products: Product[] = [
     features: ["HIPAA Compliant", "WebRTC Video", "EHR Sync"],
     tags: ["HealthTech", "Telehealth", "Clinical"],
     image: "/webp/assets/Home-page/our-products/caresuite.webp",
-    link: "https://caresuite.devopstrio.co.uk/"
+    link: "/ecosystem/platforms-solutions/saas-platforms/caresuite"
   },
   {
     name: "SafeSign",
@@ -80,7 +80,7 @@ const products: Product[] = [
     features: ["Zero-Trust", "Multi-party Sign", "Audit Trails"],
     tags: ["LegalTech", "eSignature", "Security"],
     image: "/webp/assets/Home-page/our-products/safesign.webp",
-    link: "https://esigniva.com/"
+    link: "/ecosystem/platforms-solutions/saas-platforms/esigniva"
   },
   {
     name: "Justivon",
@@ -89,7 +89,7 @@ const products: Product[] = [
     features: ["Case Discovery", "Court Filings", "Billing Engine"],
     tags: ["LegalTech", "Case Mgmt", "Azure"],
     image: "/webp/assets/Home-page/our-products/justivon.webp",
-    link: "https://justivon-d9fbcpgzf0ancchq.southindia-01.azurewebsites.net/"
+    link: "/ecosystem/platforms-solutions/saas-platforms/justivon"
   }
 ];
 
@@ -261,14 +261,14 @@ export const WhatInternsWorkOn = () => {
                         ))}
                       </div>
 
-                      <a
+                      <Link
                         href={prod.link}
                         onClick={(e) => e.stopPropagation()}
                         className="text-[11px] sm:text-xs font-bold text-white bg-rose-600 hover:bg-rose-500 px-2.5 sm:px-3.5 py-1.5 rounded-lg flex items-center gap-1 transition-all shadow-[0_0_14px_rgba(225,29,72,0.4)] whitespace-nowrap shrink-0 cursor-pointer"
                       >
-                        <span>{prod.cta || "Visit site"}</span>
+                        <span>{prod.cta || "Explore"}</span>
                         <ArrowUpRight size={13} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                      </a>
+                      </Link>
                     </div>
                   </div>
                 </Card>

@@ -151,23 +151,22 @@ export const CaseStudyHighlights = () => {
 
         {/* Carousel container */}
         <div className="relative">
-          <motion.div 
-            layout
+          <div
             ref={carouselRef}
-            className="flex overflow-x-auto gap-5 pb-8 snap-x snap-mandatory hide-scrollbar"
+            className="relative flex items-stretch overflow-x-auto gap-5 pb-8 snap-x snap-mandatory hide-scrollbar"
           >
-            <AnimatePresence>
+            <AnimatePresence mode="popLayout">
               {filteredStudies.map((study) => (
                 <motion.div
                   key={study.id}
-                  layout
-                  initial={{ opacity: 0, scale: 0.9 }}
+                  layout="position"
+                  initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  transition={{ duration: 0.3 }}
-                  className="min-w-[300px] max-w-[300px] md:min-w-[340px] md:max-w-[340px] shrink-0 snap-start bg-zinc-950/80 border border-zinc-800 rounded-[28px] p-4 flex flex-col h-full shadow-lg group hover:border-rose-500/40 transition-all duration-300"
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.25 }}
+                  className="min-w-[300px] max-w-[300px] md:min-w-[340px] md:max-w-[340px] shrink-0 self-stretch snap-start bg-zinc-950/80 border border-zinc-800 rounded-[28px] p-4 flex flex-col shadow-lg group hover:border-rose-500/40 transition-colors duration-300"
                 >
-                  <Link href={study.link} className="relative h-[180px] w-full rounded-[20px] overflow-hidden bg-zinc-950 block">
+                  <Link href={study.link} className="relative h-[180px] w-full shrink-0 rounded-[20px] overflow-hidden bg-zinc-950 block">
                     <Image
                       src={study.image}
                       alt={study.title}
@@ -177,8 +176,8 @@ export const CaseStudyHighlights = () => {
                   </Link>
                   
                   <div className="pt-5 pb-2 px-2 flex flex-col flex-1">
-                    <Link href={study.link} className="block">
-                      <h3 className="text-lg sm:text-xl font-semibold text-white leading-snug mb-6 flex-1 group-hover:text-rose-400 transition-colors font-sans">
+                    <Link href={study.link} className="block flex-1 mb-6">
+                      <h3 className="text-lg sm:text-xl font-semibold text-white leading-snug group-hover:text-rose-400 transition-colors font-sans">
                         {study.title}
                       </h3>
                     </Link>
@@ -199,7 +198,7 @@ export const CaseStudyHighlights = () => {
             {filteredStudies.length === 0 && (
                <div className="text-zinc-400 text-center w-full py-20 font-medium font-sans">No stories found for this category.</div>
             )}
-          </motion.div>
+          </div>
         </div>
         
         {/* Navigation Arrows */}

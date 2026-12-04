@@ -2,9 +2,11 @@
 
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
+import dynamic from "next/dynamic";
 import { ChevronRight } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
+
+const Orb = dynamic(() => import("@/components/ui/Orb"), { ssr: false });
 
 interface CategoryHeroProps {
   categoryName: string;
@@ -192,28 +194,10 @@ export function CategoryHero({ categoryName, categorySlug }: CategoryHeroProps) 
   const config = getCategoryConfig(categorySlug);
 
   return (
-    <section className="relative overflow-hidden bg-black text-white pt-28 pb-12 border-b border-zinc-900/60">
-      {/* Background Image */}
-      {config.image && (
-        <div className="absolute inset-0 z-0">
-          <Image
-            src={config.image}
-            alt={categoryName}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center opacity-85 select-none pointer-events-none transition-transform duration-1000 scale-[1.02]"
-          />
-          {/* Centered dark radial overlay for typography contrast */}
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.95)_0%,rgba(0,0,0,0.75)_50%,rgba(0,0,0,0.4)_80%)] pointer-events-none" />
-          {/* Bottom shadow fade to blend with the page body */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-transparent pointer-events-none" />
-        </div>
-      )}
-
-      <div className="max-w-7xl mx-auto relative z-10 w-full px-12 xl:px-8">
-        {/* Breadcrumb Navigation */}
-        <nav className="flex items-center justify-start gap-2.5 text-xs sm:text-sm font-medium tracking-wide text-zinc-400 mb-6 overflow-x-auto whitespace-nowrap py-1">
+    <section className="relative overflow-hidden bg-black text-white pt-24 sm:pt-28 pb-6 sm:pb-8 border-b border-zinc-900/60">
+      <div className="max-w-7xl mx-auto relative z-10 w-full px-6 sm:px-12 xl:px-8">
+        {/* Breadcrumb Navigation (Kept above the Orb stage, clear of navbar) */}
+        <nav className="flex items-center justify-start gap-2.5 text-xs sm:text-sm font-medium tracking-wide text-zinc-400 mb-1 sm:mb-2 overflow-x-auto whitespace-nowrap py-1">
           <Link href="/insights" className="hover:text-white transition-colors text-zinc-400">
             INSIGHTS HUB
           </Link>
@@ -221,29 +205,40 @@ export function CategoryHero({ categoryName, categorySlug }: CategoryHeroProps) 
           <span className="text-rose-500 font-semibold">{categoryName.toUpperCase()}</span>
         </nav>
 
-        {/* Headline block */}
-        <div className="max-w-4xl mx-auto text-center flex flex-col items-center justify-center py-6">
-          {/* <Reveal>
-            <div className="flex items-center justify-center gap-2.5 mb-4">
-              <span className="h-[1px] w-8 bg-gradient-to-r from-transparent to-rose-600"></span>
-              <span className="text-[11px] font-bold tracking-[0.25em] uppercase text-rose-500">
-                Category Archive
-              </span>
-              <span className="h-[1px] w-8 bg-gradient-to-l from-transparent to-rose-600"></span>
-            </div>
-          </Reveal> */}
+        {/* Hero Stage: Orb & Headline share the exact same center */}
+        <div className="relative w-full min-h-[260px] sm:min-h-[300px] md:min-h-[340px] flex items-center justify-center">
+          {/* Interactive WebGL Orb Background (Contained cleanly below navbar) */}
+          <div className="absolute inset-0 z-0 pointer-events-none">
+            <Orb
+              colors={["#e11d48", "#fb7185", "#3f0614"]}
+              backgroundColor="#000000"
+              size={1.02}
+              glow={0.9}
+              hoverIntensity={0.9}
+              trail={1}
+              rotateOnHover
+              followCursor
+              opacity={0.92}
+            />
+          </div>
 
-          <Reveal delay={0.05}>
-            <div className="flex items-center justify-center gap-3 sm:gap-5">
-              <span className="h-[1px] w-6 sm:w-10 bg-gradient-to-r from-transparent to-rose-600 shrink-0"></span>
-              <h1 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-semibold tracking-tight leading-tight text-white text-center">
-                {renderHeroTitle(categoryName, config.titlePrefix)}
-              </h1>
-              <span className="h-[1px] w-6 sm:w-10 bg-gradient-to-l from-transparent to-rose-600 shrink-0"></span>
-            </div>
-          </Reveal>
+          {/* Pixel-Centered Headline */}
+          <div className="relative z-10 max-w-4xl mx-auto px-4 text-center flex items-center justify-center">
+            <Reveal delay={0.05}>
+              <div className="flex items-center justify-center gap-3 sm:gap-5">
+                <span className="h-[1px] w-6 sm:w-10 bg-gradient-to-r from-transparent to-rose-600 shrink-0" />
+                <h1 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-semibold tracking-tight leading-none text-white text-center">
+                  {renderHeroTitle(categoryName, config.titlePrefix)}
+                </h1>
+                <span className="h-[1px] w-6 sm:w-10 bg-gradient-to-l from-transparent to-rose-600 shrink-0" />
+              </div>
+            </Reveal>
+          </div>
         </div>
       </div>
+
+      {/* Subtle bottom fade to blend seamlessly with page content */}
+      <div className="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-black to-transparent pointer-events-none z-10" />
     </section>
   );
 }

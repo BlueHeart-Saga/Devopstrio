@@ -309,9 +309,13 @@ const SecurityDomains = () => {
               <ChevronRight className="w-5 h-5" />
             </button>
           </div>
-          <span className="text-xs font-mono text-zinc-500 tracking-wider">
-            Explore all capabilities →
-          </span>
+          <Link
+            href="/ecosystem"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-zinc-800 bg-zinc-950/80 hover:border-rose-500/50 hover:bg-zinc-900 text-xs font-mono text-zinc-300 hover:text-white tracking-wider transition-all duration-300 group/cap"
+          >
+            <span>Explore all capabilities</span>
+            <span className="text-rose-500 group-hover/cap:translate-x-0.5 transition-transform">→</span>
+          </Link>
         </div>
       </div>
     </section>
