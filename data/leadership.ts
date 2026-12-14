@@ -32,6 +32,7 @@ export function isPublishable(p: LeaderProfile): boolean {
 
 export const LEADER_IMAGE_BASE = "/webp/assets/About-page/leadership/v2";
 
+// Bios and focus areas approved by Devopstrio, Dec 2026.
 // Order agreed in the brief: CEO, CTO, COO, CFO, CCO, CHRO, MD UK & Europe,
 // then Executive Directors.
 export const executiveLeaders: LeaderProfile[] = [
@@ -249,7 +250,8 @@ export const structuredDataOnlyLeaders: LeaderProfile[] = [
  * (Companies House, payroll/contractor list, tender responses).
  */
 export const impactStatsFootnote: string[] = [
-  "Projects delivered counts [definition, e.g. client engagements and product releases since year].",
+  // 2,500+ confirmed by Devopstrio, Dec 2026.
+  "Projects delivered counts client projects completed since Devopstrio's founding in 2019.",
   // Devopstrio Ltd (13024867) was incorporated on 17 Nov 2020; the business was founded in 2019.
   "Years of engineering counts from Devopstrio's founding in 2019.",
 ];
