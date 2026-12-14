@@ -1,6 +1,5 @@
 import React from "react";
 import { Metadata } from "next";
-import Link from "next/link";
 import { BreadcrumbSchema } from "@/components/seo/Schemas";
 import { SectionNavbar } from "@/components/ui/SectionNavbar";
 
@@ -11,6 +10,7 @@ import { DirectorsSection } from "@/sections/about/leadership/DirectorsSection";
 import { LeadershipTeamGrid } from "@/sections/about/leadership/LeadershipTeamGrid";
 import { IndustryDomainLeadership } from "@/sections/about/leadership/IndustryDomainLeadership";
 // import { ExecutiveLeadership } from "@/sections/about/leadership/ExecutiveLeadership";
+import { GlobalDeliveryStrength } from "@/sections/about/leadership/GlobalDeliveryStrength";
 import { GlobalEngineeringTeams } from "@/sections/about/leadership/GlobalEngineeringTeams";
 import { LeadershipImpactDeliver } from "@/sections/about/leadership/LeadershipImpactDeliver";
 import { LeadershipEnterpriseShowcase } from "@/sections/about/leadership/LeadershipEnterpriseShowcase";
@@ -120,17 +120,8 @@ export default function LeadershipTeamPage() {
       {/* 6. 03 — Industry & Domain Leadership (8 Members) */}
       <IndustryDomainLeadership />
 
-      {/* 7. Delivery team now lives on /about/our-team */}
-      <div className="bg-black">
-        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 pb-16">
-          <Link
-            href="/about/our-team"
-            className="inline-flex items-center px-6 py-4 text-sm md:text-base font-semibold text-zinc-300 hover:text-white border border-zinc-800 hover:border-zinc-700 rounded-md bg-zinc-950/60 hover:bg-zinc-900 transition-all duration-300"
-          >
-            Meet the wider team →
-          </Link>
-        </div>
-      </div>
+      {/* 7. 04 — A Global Delivery Model Built on Local Strength */}
+      <GlobalDeliveryStrength />
 
       {/* Principal Architects & Specialists */}
       {/*

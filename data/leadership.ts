@@ -45,7 +45,6 @@ export const executiveLeaders: LeaderProfile[] = [
     name: "Manikandan PS",
     title: "Chief Technology Officer",
     image: `${LEADER_IMAGE_BASE}/manikandan_ps.webp`,
-    location: "London",
     // Draft from the brief; hidden until the brackets are replaced and Manikandan approves it.
     bio: "Manikandan leads Devopstrio's technology strategy, architecture standards and product engineering, including Brio and eSigniva. A cloud architect specialising in Azure landing zones, networking and platform engineering, he has led delivery for [UK public sector and enterprise] clients. [Add years of experience and key certifications.]",
   },
@@ -105,8 +104,8 @@ export const executiveLeaders: LeaderProfile[] = [
   },
   {
     id: "ed-strategy",
-    // Hidden until her surname is confirmed. Remit narrowed to avoid overlap with Kate Hancock.
-    name: "Sofia [surname]",
+    // First name only until her surname is confirmed. Remit narrowed to avoid overlap with Kate Hancock.
+    name: "Sofia",
     title: "Executive Director, Strategy & Transformation",
     image: `${LEADER_IMAGE_BASE}/4.webp`,
   },
@@ -188,9 +187,6 @@ export const impactStatsFootnote =
 
 /** Where UK delivery is supported from for 24×7 coverage. Leave empty until confirmed. */
 export const deliverySupportLocation = "";
-
-/** City of the delivery centre shown on /about/our-team. Leave empty until confirmed. */
-export const deliveryCentreCity = "";
 
 export function altFor(p: LeaderProfile): string {
   return `${p.name}, ${p.title} at Devopstrio`;

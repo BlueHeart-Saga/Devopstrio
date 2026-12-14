@@ -181,11 +181,6 @@ const ROUTE_SEO_MAP: Record<string, { title: string; description: string; keywor
     description: "Meet the Devopstrio leadership team: the executives and industry directors behind our cloud, AI, security and DevOps delivery for UK and global clients.",
     keywords: ["Leadership Team", "Executive Team", "Industry Directors", "Devopstrio Leadership"]
   },
-  "/about/our-team": {
-    title: "Our Team | Devopstrio Global Delivery Team",
-    description: "Meet the engineers, designers and analysts in Devopstrio's delivery team, working on client programmes and Devopstrio products every day.",
-    keywords: ["Devopstrio Team", "Delivery Team", "Engineers", "Designers"]
-  },
   "/about/our-culture-people": {
     title: "Our Engineering Culture & Life",
     description: "Explore the work environment, continuous learning culture, diversity initiatives, and peer engineering standards at Devopstrio.",
