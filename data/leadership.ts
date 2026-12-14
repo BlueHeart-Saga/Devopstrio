@@ -42,11 +42,9 @@ export const executiveLeaders: LeaderProfile[] = [
   },
   {
     id: "cto",
-    name: "Manikandan PS",
+    // Hidden until the real CTO's name is added. Add their own headshot as `image` at the same time.
+    name: "[CTO name]",
     title: "Chief Technology Officer",
-    image: `${LEADER_IMAGE_BASE}/manikandan_ps.webp`,
-    // Draft from the brief; hidden until the brackets are replaced and Manikandan approves it.
-    bio: "Manikandan leads Devopstrio's technology strategy, architecture standards and product engineering, including Brio and eSigniva. A cloud architect specialising in Azure landing zones, networking and platform engineering, he has led delivery for [UK public sector and enterprise] clients. [Add years of experience and key certifications.]",
   },
   {
     id: "coo",

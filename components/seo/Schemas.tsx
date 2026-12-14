@@ -659,6 +659,11 @@ export function LeadershipPersonSchema({ leaders }: { leaders: LeaderProfile[] }
       "name": p.name,
       "jobTitle": p.title,
       ...(p.image ? { "image": `${site}${p.image}` } : {}),
+      ...(isReady(p.bio) ? { "description": p.bio } : {}),
+      ...(isReady(p.location) ? { "workLocation": { "@type": "Place", "name": p.location } } : {}),
+      ...((p.focusAreas ?? []).filter(isReady).length
+        ? { "knowsAbout": (p.focusAreas ?? []).filter(isReady) }
+        : {}),
       ...(isReady(p.linkedin) ? { "sameAs": [p.linkedin] } : {}),
       "worksFor": { "@type": "Organization", "name": "Devopstrio", "url": site },
     })),
