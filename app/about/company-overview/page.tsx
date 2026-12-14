@@ -57,8 +57,8 @@ const overviewFaqs = [
   },
   {
     q: "What security compliance standards does Devopstrio adhere to?",
-    a: "All Devopstrio engineering practices, delivery pipelines, and cloud landing zones strictly comply with SOC-2 Type II, ISO 27001, Cyber Essentials Plus, HIPAA, PCI-DSS, and GDPR data privacy standards.",
-    proof: "✓ ISO 27001 · SOC-2 Type II · Cyber Essentials Certified"
+    a: "Devopstrio is certified to ISO 27001 and ISO 9001 and holds Cyber Essentials Plus. Our engineering practices, delivery pipelines and cloud landing zones are designed to align with SOC 2, HIPAA, PCI-DSS and UK GDPR requirements.",
+    proof: "✓ ISO 27001 · ISO 9001 · Cyber Essentials Plus Certified"
   }
 ];
 

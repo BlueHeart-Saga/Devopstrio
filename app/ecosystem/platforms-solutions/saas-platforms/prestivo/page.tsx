@@ -909,7 +909,7 @@ function Flexible() {
    ========================================================================= */
 const GROWTH = [
   { word: "SIMPLE.", Icon: Zap, t: "Zero-Code Onboarding", b: "Launch in under 3 minutes with pre-composed modules, automatic DNS routing, and intuitive visual management." },
-  { word: "SECURE.", Icon: ShieldCheck, t: "Bank-Grade Foundation", b: "PCI-DSS Level 1 certified architecture, automated TLS certificate rotations, and 256-bit AES database encryption." },
+  { word: "SECURE.", Icon: ShieldCheck, t: "Bank-Grade Foundation", b: "PCI-DSS-aligned architecture with card tokenisation, automated TLS certificate rotations, and 256-bit AES database encryption." },
   { word: "SCALABLE.", Icon: TrendingUp, t: "Elastic Edge Infrastructure", b: "Seamlessly absorb flash sales with 50,000+ requests per second support across 310+ worldwide edge locations." },
 ];
 function Growth() {

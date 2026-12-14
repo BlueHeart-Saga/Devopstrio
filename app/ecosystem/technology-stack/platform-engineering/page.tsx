@@ -372,7 +372,7 @@ const PlatformIndustryUseCases = () => {
 
   const useCases = [
     { title: "FinTech & Banking", tag: "Finance", desc: "Automated PCI-compliant landing zones and self-service environment provisioning.", image: "/webp/assets/common/945ab601f043c558e0a8162da2a1eb4c-1.webp", href: "/industries/banking-finance" },
-    { title: "Healthcare & Life Sciences", tag: "Health", desc: "HIPAA-certified ephemeral preview environments and isolated cluster tenancy.", image: "/webp/assets/common/9d91b93f83e6d4cd494ec13611b3e50e-1.webp", href: "/industries/healthcare-life-sciences" },
+    { title: "Healthcare & Life Sciences", tag: "Health", desc: "HIPAA-ready ephemeral preview environments and isolated cluster tenancy.", image: "/webp/assets/common/9d91b93f83e6d4cd494ec13611b3e50e-1.webp", href: "/industries/healthcare-life-sciences" },
     { title: "Retail & E-Commerce", tag: "Commerce", desc: "Peak traffic autoscaling platforms and single-click canary release automation.", image: "/webp/assets/common/b384eb0438c55e43c61e7595acc29638-1.webp", href: "/industries/retail-ecommerce" },
     { title: "Industrial & Manufacturing", tag: "Industrial", desc: "Edge IoT runtime scaffolding and container fleet deployment workflows.", image: "/webp/assets/common/e76e125035885aab9c9070ce85df239e-1.webp", href: "/industries/manufacturing" },
     { title: "Telecommunications", tag: "Networking", desc: "Multi-region cloud-native service mesh and automated zero-downtime upgrades.", image: "/webp/assets/common/f03cc521fb070dfae9d87768b791ff70-1.webp", href: "/industries/telecommunications" },

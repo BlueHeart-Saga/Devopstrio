@@ -34,7 +34,7 @@ const globalFaqs = [
   },
   {
     q: "Do you guarantee regional data residency in each operating country?",
-    a: "Yes. All client workloads, databases, and operational logs are strictly provisioned in sovereign regional cloud availability zones: UK workloads in AWS London (eu-west-2) and Azure UK South; Indian workloads in AWS Mumbai (ap-south-1) and Azure Central India; and US workloads in AWS US East/West and Azure US Central/East, in strict compliance with UK GDPR, the Indian DPDP Act, and US HIPAA/SOC-2 standards."
+    a: "Yes. All client workloads, databases, and operational logs are strictly provisioned in sovereign regional cloud availability zones: UK workloads in AWS London (eu-west-2) and Azure UK South; Indian workloads in AWS Mumbai (ap-south-1) and Azure Central India; and US workloads in AWS US East/West and Azure US Central/East, designed to meet UK GDPR, the Indian DPDP Act, and US HIPAA requirements, with SOC 2-aligned controls."
   },
   {
     q: "What incident response SLAs do you provide for enterprise clients?",

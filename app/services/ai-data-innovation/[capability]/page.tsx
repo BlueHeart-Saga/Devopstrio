@@ -314,7 +314,7 @@ export default function CapabilityPage({ params }: PageProps) {
     benefitsItems: [
       "Faster releases, with cycle times cut by as much as 45%",
       "Full visibility across your systems, with alerts the moment something goes wrong",
-      "Infrastructure that's fully audited and aligned with SOC-2 and other key standards"
+      "Infrastructure aligned with SOC-2 and other key standards"
     ],
     faqTitle: "Technical",
     faqHighlight: "clarifications"

@@ -137,7 +137,7 @@ const SoftwareIndustryUseCases = () => {
 
   const useCases = [
     { title: "Digital Banking & FinTech", tag: "Finance", desc: "Low-latency trading portals, KYC identity verification, and multi-currency payment rails.", image: "/webp/assets/common/945ab601f043c558e0a8162da2a1eb4c-1.webp", href: "/industries/banking-finance" },
-    { title: "Healthcare & Telemedicine", tag: "Health", desc: "HIPAA-certified electronic health record (EHR) integrations and real-time video consultations.", image: "/webp/assets/common/9d91b93f83e6d4cd494ec13611b3e50e-1.webp", href: "/industries/healthcare-life-sciences" },
+    { title: "Healthcare & Telemedicine", tag: "Health", desc: "HIPAA-ready electronic health record (EHR) integrations and real-time video consultations.", image: "/webp/assets/common/9d91b93f83e6d4cd494ec13611b3e50e-1.webp", href: "/industries/healthcare-life-sciences" },
     { title: "Omni-Channel Retail & E-Com", tag: "Commerce", desc: "High-concurrency headless storefronts, millisecond checkout workflows, and inventory sync.", image: "/webp/assets/common/b384eb0438c55e43c61e7595acc29638-1.webp", href: "/industries/retail-ecommerce" },
     { title: "Industrial & Smart Operations", tag: "Industrial", desc: "Edge equipment telemetry dashboards, digital twin interfaces, and predictive maintenance portals.", image: "/webp/assets/common/e76e125035885aab9c9070ce85df239e-1.webp", href: "/industries/manufacturing" },
     { title: "Global Logistics & Tracking", tag: "Supply Chain", desc: "Real-time dispatch control towers, automated customs document processing, and fleet routing.", image: "/webp/assets/common/2fe7f9184c515b0c515ce38bc8a25efa-1.webp", href: "/industries/retail-ecommerce" },

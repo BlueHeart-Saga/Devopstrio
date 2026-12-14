@@ -343,7 +343,7 @@ export function getUKNationOrRegionFAQs(name: string): { q: string; a: string }[
     },
     {
       q: `What cybersecurity standards and certifications govern your delivery in ${name}?`,
-      a: "Our engineering operations adhere strictly to ISO 27001, SOC-2 Type II, Cyber Essentials Plus, and the National Cyber Security Centre (NCSC) cloud security principles."
+      a: "Our engineering operations are certified to ISO 27001 and hold Cyber Essentials Plus, follow the National Cyber Security Centre (NCSC) cloud security principles, and use SOC 2-aligned controls."
     },
     {
       q: `How does Devopstrio's 24/7 follow-the-sun SRE model benefit engineering teams in ${name}?`,

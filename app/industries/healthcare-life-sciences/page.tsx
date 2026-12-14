@@ -157,7 +157,7 @@ const data = {
   ],
   whyChoose: [
     {
-      title: "HIPAA Certified Architects",
+      title: "HIPAA-Experienced Architects",
       desc: <>All of our engineers hold cloud certifications and are trained in medical <Link href="/services/cybersecurity" className="text-[#E11D48] hover:underline">security policies</Link>.</>
     },
     {

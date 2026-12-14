@@ -116,13 +116,13 @@ const faqs: FAQItem[] = [
     q: "What compliance frameworks do your setups align with?",
     a: (
       <span>
-        Our systems are engineered strictly against SOC-2 Type II, ISO 27001, HIPAA, PCI-DSS, and GDPR frameworks, ensuring encryption at rest and in transit, continuous automated audit logging, and role-based access controls via{" "}
+        Devopstrio is ISO 27001 certified, and the systems we build are designed to align with SOC 2, HIPAA, PCI-DSS, and GDPR frameworks, ensuring encryption at rest and in transit, continuous automated audit logging, and role-based access controls via{" "}
         <Link href="/services/cybersecurity" className="text-rose-500 hover:underline">
           cybersecurity & governance
         </Link>.
       </span>
     ),
-    proof: "✓ SOC-2 Type II · HIPAA · PCI-DSS · ISO 27001 · GDPR compliant"
+    proof: "✓ ISO 27001 certified · aligned with SOC 2, HIPAA, PCI-DSS & GDPR"
   },
   {
     q: "What is your onboarding timeline for dedicated teams?",

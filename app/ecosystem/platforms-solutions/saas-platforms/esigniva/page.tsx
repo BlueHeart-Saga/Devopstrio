@@ -339,7 +339,7 @@ function How() {
 
 /* ═════════════════════════ 4. SMART BUILDER STUDIO ═════════════════════════ */
 const PILLS = [
-  { i: ICON.soc, t: "SOC2 Type II Compliant" },
+  { i: ICON.soc, t: "SOC 2-Aligned Controls" },
   { i: ICON.grid, t: "Sub-Pixel Vector Snapping" },
   { i: ICON.finger, t: "SHA-256 Coordinate Seal" },
 ];

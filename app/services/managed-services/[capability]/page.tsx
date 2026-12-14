@@ -144,7 +144,7 @@ export default function CapabilityPage({ params }: PageProps) {
     benefitsItems: [
       "Faster release cycles, with up to 45% quicker turnaround times.",
       "Complete system visibility, backed by live incident detection alerts.",
-      "Thoroughly audited infrastructure, built to SOC-2 and compliance standards."
+      "Infrastructure built to align with SOC-2 and other compliance standards."
     ],
     faqTitle: "Technical",
     faqHighlight: "Insights"

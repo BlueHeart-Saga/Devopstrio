@@ -135,8 +135,8 @@ const presenceFaqs = [
   },
   {
     q: "What security measures govern global delivery across locations?",
-    a: "All global hubs operate under strict ISO 27001, SOC-2 Type II, and Cyber Essentials security controls. Data stays localized or encrypted with zero unauthorized cross-border data transfer.",
-    proof: "✓ ISO 27001 & SOC-2 Compliant Global Operations"
+    a: "All global hubs operate under our ISO 27001-certified information security management system and Cyber Essentials Plus controls, with SOC 2-aligned practices. Data stays localized or encrypted with zero unauthorized cross-border data transfer.",
+    proof: "✓ ISO 27001 Certified Global Operations"
   },
   {
     q: "Can clients visit or collaborate directly with regional Devopstrio teams?",

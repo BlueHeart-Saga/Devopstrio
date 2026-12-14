@@ -37,7 +37,7 @@ export const pilotUSLocationServices: LocationServiceMapping[] = [
       industryTitle: "Healthcare Systems and Digital Entertainment in Nashville",
       description: "Supporting Nashville's premier hospital management conglomerates, healthtech scaleups, and digital content distribution platforms requiring high-availability cloud architecture."
     },
-    complianceHighlights: ["HIPAA and HITECH Compliant", "SOC-2 Type II", "ISO 27001", "24/7 SRE SLAs"],
+    complianceHighlights: ["HIPAA and HITECH Ready", "SOC-2 Aligned", "ISO 27001", "24/7 SRE SLAs"],
     faqs: [
       {
         q: "Does Devopstrio have a physical presence in the Nashville area?",

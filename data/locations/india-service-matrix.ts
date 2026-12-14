@@ -176,7 +176,7 @@ export const pilotIndiaLocationServices: LocationServiceMapping[] = [
       industryTitle: "B2B SaaS and Financial Technology Application in Chennai",
       description: "Engineering robust digital platforms for Chennai's tier-1 enterprise SaaS providers, logistics networks, and fintech transaction platforms."
     },
-    complianceHighlights: ["OWASP Top 10 Compliant", "ISO 27001", "SOC-2 Type II", "CMMI Practices"],
+    complianceHighlights: ["OWASP Top 10 Compliant", "ISO 27001", "SOC-2 Aligned", "CMMI Practices"],
     faqs: [
       {
         q: "What development methodology does Devopstrio utilize?",

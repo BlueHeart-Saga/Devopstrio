@@ -129,11 +129,11 @@ export default function CapabilityPage({ params }: PageProps) {
     techStackSubtitle: "We integrate enterprise-grade tools, security platforms, and automation frameworks designed to support high transaction volumes and low-latency application performance.",
     
     benefitsTitle: "Business Value of DevSecOps services in UK",
-    benefitsSubtitle: "We measure success through the security, reliability, and operational efficiency we deliver. Using automated pipelines, continuous optimization, and strict SOC-2 compliance, our solutions create measurable business value and long-term operational improvements.",
+    benefitsSubtitle: "We measure success through the security, reliability, and operational efficiency we deliver. Using automated pipelines, continuous optimization, and SOC-2-aligned controls, our solutions create measurable business value and long-term operational improvements.",
     benefitsItems: [
       "Up to 45% faster release cycles and software deployment efficiency.",
       "Complete application observability with real-time telemetry dashboard alerts.",
-      "Fully audited security configurations aligned with SOC-2 compliance standards."
+      "Security configurations aligned with SOC-2 compliance standards."
     ]
   } : undefined;
 

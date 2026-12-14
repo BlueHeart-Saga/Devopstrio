@@ -44,7 +44,7 @@ const esignivaConfig = {
   features: [
     "Cryptographic SHA-256 tamper-evident audit trails",
     "Multi-party sequential & parallel signing workflows",
-    "eIDAS, ESIGN Act, and SOC-2 Type II compliant",
+    "Built for eIDAS and ESIGN Act signatures, with SOC 2-aligned controls",
     "Instant webhook & REST API integration for web & ERP"
   ],
   classes: {
@@ -80,7 +80,7 @@ const productsData: Record<string, any> = {
     logo: "/webp/assets/Home-page/our-products/logo/Caresuite.webp",
     cover: "/webp/assets/ecosystem/saas-covers/caresuite.webp",
     features: [
-      "HIPAA, HITECH & GDPR certified data encryption layer",
+      "Encryption layer designed for HIPAA, HITECH & GDPR requirements",
       "High-definition encrypted WebRTC clinical video consultations",
       "FHIR & HL7 interoperability standards compliance",
       "Automated e-prescription routing to 25,000+ pharmacies"
@@ -150,7 +150,7 @@ const productsData: Record<string, any> = {
     features: [
       "Dynamic smart-routing reducing transaction drop-offs by 28%",
       "Instant multi-currency conversion supporting 135+ world currencies",
-      "PCI-DSS Level 1 certified tokenization vault",
+      "PCI-DSS-aligned tokenization vault",
       "Real-time automated settlement & dispute management workflow"
     ],
     classes: {

@@ -42,8 +42,8 @@ const partnershipFaqs = [
   },
   {
     q: "What security and governance certifications protect client projects?",
-    a: "Our operations and delivery infrastructure are certified against ISO 27001 (Information Security Management), ISO 9001 (Quality Management), Cyber Essentials Plus, SOC-2 Type II, and PCI-DSS standards.",
-    proof: "✓ ISO 27001 · ISO 9001 · Cyber Essentials Plus · SOC-2"
+    a: "Our operations and delivery infrastructure are certified to ISO 27001 (Information Security Management) and ISO 9001 (Quality Management), and we hold Cyber Essentials Plus. Client environments are also designed to align with SOC 2 and PCI-DSS requirements where needed.",
+    proof: "✓ ISO 27001 · ISO 9001 · Cyber Essentials Plus"
   },
   {
     q: "How do client benefits translate from Devopstrio's partner status?",

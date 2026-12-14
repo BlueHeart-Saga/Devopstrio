@@ -25,7 +25,7 @@ export const partnershipsDomain: EcosystemDomain = {
   ],
   benefits: [
     "Priority access to cloud platform beta features and roadmaps",
-    "Pre-certified infrastructure layouts complying with HIPAA and SOC-2 guidelines",
+    "Pre-built infrastructure layouts aligned with HIPAA and SOC-2 guidelines",
     "Dedicated migration support from partner solution architects"
   ],
   faqs: [

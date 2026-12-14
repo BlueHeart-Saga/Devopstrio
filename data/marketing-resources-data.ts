@@ -55,10 +55,10 @@ export const DEFAULT_MARKETING_RESOURCES: Record<string, MarketingResourceItem[]
     },
     {
       id: "comp-5",
-      title: "ISO 27001 & SOC 2 Compliance Statement",
+      title: "ISO 27001 & Security Compliance Statement",
       category: "Company Documents",
       type: "PDF",
-      description: "Security certifications, audit summaries, data privacy standards, and GDPR compliance framework.",
+      description: "Security certifications, data privacy standards, and GDPR compliance framework.",
       fileUrl: "/uploads/pdf/1787301408362_Devopstrio_Carousal.pdf",
       thumbnailUrl: "/webp/assets/About-page/advisor_security.webp",
       fileSize: "1.9 MB",

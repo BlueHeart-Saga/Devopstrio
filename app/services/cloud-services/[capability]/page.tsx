@@ -333,7 +333,7 @@ export default function CapabilityPage({ params }: PageProps) {
     techStackSubtitle: "We integrate with high-performance tools, libraries, and microservice platforms optimized to support Microsoft Azure services in UK, handling large transaction volumes with low-latency performance.",
     
     benefitsTitle: "Business Outcomes with Microsoft Azure services in UK",
-    benefitsSubtitle: "We measure our success by the stability, security, and cost efficiency we deliver. Through automated pipelines, continuous optimization, and strict SOC-2 compliance, our capabilities translate directly into measurable business value."
+    benefitsSubtitle: "We measure our success by the stability, security, and cost efficiency we deliver. Through automated pipelines, continuous optimization, and SOC-2-aligned controls, our capabilities translate directly into measurable business value."
   } : isGcp ? {
     overviewHeading: (
       <span>
