@@ -85,11 +85,6 @@ export function LeaderCard({ leader, index }: { leader: LeaderProfile; index: nu
               </div>
             )}
             <div className="absolute inset-0 bg-gradient-to-t from-[#0b0b0e] via-transparent to-transparent opacity-40 pointer-events-none" />
-            {hasBack && (
-              <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 border border-zinc-700 flex items-center justify-center text-zinc-300 group-hover:text-rose-400 transition-colors">
-                <RotateCcw size={14} aria-hidden="true" />
-              </span>
-            )}
           </div>
 
           <div className="p-5 text-left flex-1 flex flex-col justify-start">

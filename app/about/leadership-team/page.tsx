@@ -49,6 +49,7 @@ import { FAQSchema, LeadershipPersonSchema } from "@/components/seo/Schemas";
 import {
   executiveLeaders,
   industryLeaders,
+  structuredDataOnlyLeaders,
   isPublishable,
   isReady,
   deliverySupportLocation,
@@ -116,7 +117,7 @@ export default function LeadershipTeamPage() {
         ]}
       />
       <FAQSchema faqs={leadershipFaqs} />
-      <LeadershipPersonSchema leaders={[...executiveLeaders, ...industryLeaders]} />
+      <LeadershipPersonSchema leaders={[...executiveLeaders, ...industryLeaders, ...structuredDataOnlyLeaders]} />
 
       {/* 1. Vision & Story Hero */}
       <LeadershipHero />
