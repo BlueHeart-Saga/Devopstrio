@@ -181,10 +181,10 @@ export const industryLeaders: LeaderProfile[] = [
  * list, tender responses).
  */
 export const impactStatsFootnote =
-  "Projects delivered counts [definition, e.g. client engagements and product releases since year]. Technology experts includes employees and contracted specialists as at [month year]. Years of engineering counts from [founding year].";
+  "Projects delivered counts [definition, e.g. client engagements and product releases since year]. Years of engineering counts from [founding year].";
 
 /** Where UK delivery is supported from for 24×7 coverage. Leave empty until confirmed. */
-export const deliverySupportLocation = "";
+export const deliverySupportLocation = "Chennai, India";
 
 export function altFor(p: LeaderProfile): string {
   return `${p.name}, ${p.title} at Devopstrio`;

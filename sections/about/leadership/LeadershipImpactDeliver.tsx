@@ -51,10 +51,6 @@ const impactStats = [
     label: "Projects Delivered",
   },
   {
-    value: "525+",
-    label: "Technology Experts",
-  },
-  {
     value: "7+",
     label: "Years of Engineering",
   },
@@ -97,7 +93,7 @@ export const LeadershipImpactDeliver = () => {
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl h-48 bg-rose-600/5 rounded-full blur-[100px] pointer-events-none" />
 
           {/* 4 Impact Stats */}
-          <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 text-center">
+          <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-0 text-center">
             {impactStats.map((stat, i) => {
               const isLast = i === impactStats.length - 1;
               return (
