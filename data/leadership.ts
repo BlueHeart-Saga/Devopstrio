@@ -176,12 +176,15 @@ export const industryLeaders: LeaderProfile[] = [
 ];
 
 /**
- * Stats band footnote. Shown under the band only once every placeholder is
- * replaced with the evidenced definition (Companies House, payroll/contractor
- * list, tender responses).
+ * Stats band footnote, one line per figure. Each line shows under the band
+ * once its placeholder is replaced with the evidenced definition
+ * (Companies House, payroll/contractor list, tender responses).
  */
-export const impactStatsFootnote =
-  "Projects delivered counts [definition, e.g. client engagements and product releases since year]. Years of engineering counts from [founding year].";
+export const impactStatsFootnote: string[] = [
+  "Projects delivered counts [definition, e.g. client engagements and product releases since year].",
+  // Devopstrio Ltd (13024867) was incorporated on 17 Nov 2020; the business was founded in 2019.
+  "Years of engineering counts from Devopstrio's founding in 2019.",
+];
 
 /** Where UK delivery is supported from for 24×7 coverage. Leave empty until confirmed. */
 export const deliverySupportLocation = "Chennai, India";

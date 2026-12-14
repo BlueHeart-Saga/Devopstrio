@@ -129,9 +129,9 @@ export const LeadershipImpactDeliver = () => {
           </div>
 
           {/* How each figure is counted — appears once the evidenced definitions replace the placeholders */}
-          {isReady(impactStatsFootnote) && (
+          {impactStatsFootnote.some(isReady) && (
             <p className="relative z-10 mt-4 text-xs text-zinc-500 leading-relaxed max-w-4xl mx-auto text-center">
-              {impactStatsFootnote}
+              {impactStatsFootnote.filter(isReady).join(" ")}
             </p>
           )}
         </div>
