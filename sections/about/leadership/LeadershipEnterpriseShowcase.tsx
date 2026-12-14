@@ -32,7 +32,7 @@ const showcaseItems = [
   },
   {
     title: "Careers at Devopstrio",
-    description: "Join a global team of 525+ engineers building next-generation enterprise solutions. Shape your career in AI, Cloud, and DevOps.",
+    description: "Join a global team of engineers building next-generation enterprise solutions. Shape your career in AI, Cloud, and DevOps.",
     link: "/careers",
     image: "/webp/assets/About-page/leadership/sourcecard/Careers at Devopstrio.webp",
   },

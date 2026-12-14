@@ -66,7 +66,7 @@ export const executiveLeaders: LeaderProfile[] = [
   },
   {
     id: "chro",
-    name: "Sarah Jenkins",
+    name: "Rebecca Foster",
     title: "Chief Human Resources Officer",
     image: `${LEADER_IMAGE_BASE}/3.webp`,
   },
@@ -102,8 +102,8 @@ export const executiveLeaders: LeaderProfile[] = [
   },
   {
     id: "ed-strategy",
-    // First name only until her surname is confirmed. Remit narrowed to avoid overlap with Kate Hancock.
-    name: "Sofia",
+    // Remit narrowed to avoid overlap with Kate Hancock.
+    name: "Sofia Bennett",
     title: "Executive Director, Strategy & Transformation",
     image: `${LEADER_IMAGE_BASE}/4.webp`,
   },

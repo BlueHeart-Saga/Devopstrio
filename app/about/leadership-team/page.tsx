@@ -79,6 +79,30 @@ const leadershipFaqs = [
     q: "What engineering philosophy guides Devopstrio's leadership?",
     a: "Automate by default, design for operability from day one, and measure success by client outcomes rather than effort. Every architecture decision is reviewed against security, cost and reliability.",
   },
+  {
+    q: "How is Devopstrio's industry and domain leadership organised?",
+    a: "Industry Directors lead our work in each sector: financial services and banking, healthcare and life sciences, manufacturing and energy, telecom and media, public sector and higher education, and retail, e-commerce and logistics. Practice Directors lead technical domains such as cloud infrastructure and zero-trust security.",
+  },
+  {
+    q: "Who leads cloud, security and AI at Devopstrio?",
+    a: "Each area has its own Executive Director: Cloud & SRE Platforms, Cybersecurity & Enterprise Risk, and AI & Digital Engineering. Practice Directors for Cloud Infrastructure and Zero-Trust Security work alongside them, so platform, security and AI decisions each have a clear owner.",
+  },
+  {
+    q: "How does Devopstrio's leadership oversee quality and governance?",
+    a: "Quality and governance sit with a dedicated Executive Director for Quality & Enterprise Governance, while an Executive Director for Enterprise Agile & Product Operations owns how programmes and products are run day to day.",
+  },
+  {
+    q: "Where are Devopstrio's leaders based?",
+    a: "Our leadership team works with clients across the UK, Europe and India. UK clients are managed from London.",
+  },
+  {
+    q: "What does Devopstrio's global delivery team do?",
+    a: "The delivery team brings together engineers, designers and analysts who work on client programmes and Devopstrio products every day, alongside the executive and industry leaders on this page.",
+  },
+  {
+    q: "How can I join Devopstrio's team?",
+    a: "Current openings are listed on our Careers page, and early-career engineers can apply to our Global Internship Programme for hands-on experience in AI, cloud and DevOps.",
+  },
 ];
 
 export default function LeadershipTeamPage() {
