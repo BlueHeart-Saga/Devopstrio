@@ -1,5 +1,6 @@
 import React from "react";
 import JsonLd from "./JsonLd";
+import { LeaderProfile, isPublishable, isReady } from "@/data/leadership";
 
 // 1. Organization Schema
 export function OrganizationSchema() {
@@ -640,6 +641,27 @@ export function JobPostingSchema({
         "addressCountry": jobLocationCountry
       }
     }
+  };
+  return <JsonLd data={data} />;
+}
+
+// Leadership: Organization with each published leader as a Person.
+// Only people whose name and title are ready are included; image and sameAs only when set.
+export function LeadershipPersonSchema({ leaders }: { leaders: LeaderProfile[] }) {
+  const site = "https://devopstrio.co.uk";
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Devopstrio",
+    "url": site,
+    "employee": leaders.filter(isPublishable).map((p) => ({
+      "@type": "Person",
+      "name": p.name,
+      "jobTitle": p.title,
+      ...(p.image ? { "image": `${site}${p.image}` } : {}),
+      ...(isReady(p.linkedin) ? { "sameAs": [p.linkedin] } : {}),
+      "worksFor": { "@type": "Organization", "name": "Devopstrio", "url": site },
+    })),
   };
   return <JsonLd data={data} />;
 }

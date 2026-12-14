@@ -2,6 +2,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Reveal } from "@/components/ui/Reveal";
+import { deliveryCentreCity, isReady } from "@/data/leadership";
 
 interface DeliveryTeamMember {
   id: string;
@@ -115,9 +116,14 @@ export const GlobalDeliveryStrength: React.FC = () => {
           {/* Section Heading with Red/Rose Accent Line */}
           <div className="mb-12 text-left">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white mb-3">
-              A Global Delivery Model Built on Local Strength
+              Global Delivery Team
+              {isReady(deliveryCentreCity) && <> — {deliveryCentreCity} Delivery Centre</>}
             </h2>
             <div className="w-20 h-1 bg-rose-600 rounded-full" />
+            <p className="mt-6 max-w-3xl text-zinc-400 text-base sm:text-lg leading-relaxed">
+              Our delivery centre{isReady(deliveryCentreCity) && <> in {deliveryCentreCity}</>} brings together engineers,
+              designers and analysts working on client programmes and Devopstrio products every day.
+            </p>
           </div>
 
           {/* 4-column Grid for Landscape/Rectangular Profile Cards */}
@@ -135,7 +141,7 @@ export const GlobalDeliveryStrength: React.FC = () => {
                 <div className="relative w-full aspect-[1487/1058] bg-zinc-950 overflow-hidden">
                   <img
                     src={`${member.image}?v=4`}
-                    alt={member.name}
+                    alt={`${member.name}, ${member.role} at Devopstrio`}
                     className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
                   />

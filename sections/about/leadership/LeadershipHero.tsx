@@ -32,17 +32,13 @@ export function LeadershipHero() {
               </h1>
             </Reveal>
 
-            {/* Quote Block - Indented / Offset Right Under Heading */}
+            {/* Intro - Indented / Offset Right Under Heading */}
             <div className="ml-0 sm:ml-16 md:ml-36 lg:ml-52 max-w-2xl">
               <Reveal delay={0.15}>
-                <blockquote className="relative pl-6 border-l-2 border-rose-500 mb-8 sm:mb-10">
-                  <p className="text-zinc-200 text-lg sm:text-xl md:text-2xl font-normal leading-relaxed italic">
-                    &ldquo;Meet the leaders guiding 525+ engineers across global hubs, uniting technical mastery with strategic domain expertise.&rdquo;
-                  </p>
-                  <footer className="mt-3 text-xs sm:text-sm font-semibold uppercase tracking-widest text-rose-500">
-                    — Devopstrio Leadership Philosophy
-                  </footer>
-                </blockquote>
+                <p className="relative pl-6 border-l-2 border-rose-500 mb-8 sm:mb-10 text-zinc-200 text-lg sm:text-xl md:text-2xl font-normal leading-relaxed">
+                  Devopstrio is led by engineers and operators who deliver cloud, AI and security programmes for
+                  clients across the UK, Europe and India. Meet the people accountable for how we deliver.
+                </p>
               </Reveal>
 
               {/* Action Buttons */}

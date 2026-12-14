@@ -136,7 +136,8 @@ const sitemapData: SitemapCategory[] = [
     items: [
       { name: "About Devopstrio", href: "/about", desc: "Company Background and Mission" },
       { name: "Company Overview", href: "/about/company-overview", desc: "Corporate Identity and Governance" },
-      { name: "Leadership Team", href: "/about/leadership-team", desc: "Executive Board and Architects" },
+      { name: "Leadership Team", href: "/about/leadership-team", desc: "Executive and industry leadership" },
+      { name: "Our Team", href: "/about/our-team", desc: "Global delivery team" },
       { name: "Our Culture and People", href: "/about/our-culture-people", desc: "Life, Guilds and Engineering Values" },
       { name: "Global Internship", href: "/about/global-internship", desc: "12-Week Engineering Bootcamp" },
       { name: "Global Presence", href: "/about/global-presence", desc: "London HQ and Regional Nodes" },

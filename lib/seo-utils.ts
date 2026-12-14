@@ -177,9 +177,14 @@ const ROUTE_SEO_MAP: Record<string, { title: string; description: string; keywor
     keywords: ["Company Overview", "Corporate Identity", "Devopstrio Mission", "UK Tech Services"]
   },
   "/about/leadership-team": {
-    title: "Leadership Team | Executive Officers & Technical Board",
-    description: "Meet the principal engineers, enterprise architects, and executive leaders driving Devopstrio's cloud and AI innovations globally.",
-    keywords: ["Leadership Team", "Executive Board", "Cloud Architects", "Devopstrio Directors"]
+    title: "Leadership Team | Devopstrio — Cloud, AI & DevOps Engineering",
+    description: "Meet the Devopstrio leadership team: the executives and industry directors behind our cloud, AI, security and DevOps delivery for UK and global clients.",
+    keywords: ["Leadership Team", "Executive Team", "Industry Directors", "Devopstrio Leadership"]
+  },
+  "/about/our-team": {
+    title: "Our Team | Devopstrio Global Delivery Team",
+    description: "Meet the engineers, designers and analysts in Devopstrio's delivery team, working on client programmes and Devopstrio products every day.",
+    keywords: ["Devopstrio Team", "Delivery Team", "Engineers", "Designers"]
   },
   "/about/our-culture-people": {
     title: "Our Engineering Culture & Life",

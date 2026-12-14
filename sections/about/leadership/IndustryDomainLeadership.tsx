@@ -1,69 +1,10 @@
 "use client";
 import React from "react";
-import { motion } from "framer-motion";
 import { Reveal } from "@/components/ui/Reveal";
+import { industryLeaders, isPublishable } from "@/data/leadership";
+import { LeaderCard } from "./LeaderCard";
 
-interface IndustryLeader {
-  id: string;
-  name: string;
-  role: string;
-  image: string;
-  description?: string;
-}
-
-const industryLeadershipData: IndustryLeader[] = [
-  // Row 1 (1 to 4)
-  {
-    id: "ind-1",
-    name: "Arun Karthik",
-    role: "Industry Practice Lead — Financial Services & Banking",
-    image: "/webp/assets/About-page/leadership/v2/dev_emp_0010.webp",
-  },
-  {
-    id: "ind-2",
-    name: "David O'Connor",
-    role: "Industry Director — Healthcare & Life Sciences",
-    image: "/webp/assets/About-page/leadership/v2/dev_emp_015.webp",
-  },
-  {
-    id: "ind-3",
-    name: "Nancy Carell",
-    role: "Domain Director — Cloud Infrastructure & SRE",
-    image: "/webp/assets/About-page/leadership/v2/1.webp",
-  },
-  {
-    id: "ind-4",
-    name: "Rohan Varma",
-    role: "Domain Principal — Cybersecurity & Zero-Trust Governance",
-    image: "/webp/assets/About-page/leadership/v2/dev_emp_023.webp",
-  },
-
-  // Row 2 (5 to 8)
-  {
-    id: "ind-5",
-    name: "Gayathri Raghuram",
-    role: "Industry Principal — Manufacturing & Energy",
-    image: "/webp/assets/About-page/leadership/v2/dev_emp_030.webp",
-  },
-  {
-    id: "ind-6",
-    name: "Vikramaditya Rao",
-    role: "Industry Solutions Director — Telecom & Media",
-    image: "/webp/assets/About-page/leadership/v2/dev_emp_021.webp",
-  },
-  {
-    id: "ind-7",
-    name: "Nikhil Sharma",
-    role: "Sector Lead — Public Sector & Higher Education",
-    image: "/webp/assets/About-page/leadership/v2/dev_emp_022.webp",
-  },
-  {
-    id: "ind-8",
-    name: "Kofi Boateng",
-    role: "Industry Director — Retail, E-Commerce & Logistics",
-    image: "/webp/assets/About-page/leadership/v2/dev_emp_019.webp",
-  },
-];
+const visibleLeaders = industryLeaders.filter(isPublishable);
 
 export const IndustryDomainLeadership: React.FC = () => {
   return (
@@ -83,36 +24,8 @@ export const IndustryDomainLeadership: React.FC = () => {
 
           {/* 4-column Grid for Landscape/Rectangular Profile Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
-            {industryLeadershipData.map((leader, index) => (
-              <motion.div
-                key={leader.id}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: (index % 4) * 0.08 }}
-                className="group flex flex-col bg-[#0b0b0e] border border-zinc-900/90 hover:border-zinc-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-rose-950/20 transition-all duration-300"
-              >
-                {/* Rectangular Image Container (1487x1058 exact ratio) */}
-                <div className="relative w-full aspect-[1487/1058] bg-zinc-950 overflow-hidden">
-                  <img
-                    src={`${leader.image}?v=4`}
-                    alt={leader.name}
-                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0b0b0e] via-transparent to-transparent opacity-40 pointer-events-none" />
-                </div>
-
-                {/* Leader Text Info */}
-                <div className="p-5 text-left flex-1 flex flex-col justify-start">
-                  <h3 className="text-base sm:text-lg font-semibold text-white group-hover:text-rose-400 transition-colors duration-200 leading-snug">
-                    {leader.name}
-                  </h3>
-                  <p className="text-[13px] sm:text-[13.5px] font-medium text-zinc-400 tracking-normal leading-relaxed pt-1.5">
-                    {leader.role}
-                  </p>
-                </div>
-              </motion.div>
+            {visibleLeaders.map((leader, index) => (
+              <LeaderCard key={leader.id} leader={leader} index={index} />
             ))}
           </div>
         </Reveal>

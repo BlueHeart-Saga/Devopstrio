@@ -4,6 +4,7 @@ import React from "react";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { impactStatsFootnote, isReady } from "@/data/leadership";
 
 const caseStudies = [
   {
@@ -130,6 +131,13 @@ export const LeadershipImpactDeliver = () => {
               );
             })}
           </div>
+
+          {/* How each figure is counted — appears once the evidenced definitions replace the placeholders */}
+          {isReady(impactStatsFootnote) && (
+            <p className="relative z-10 mt-4 text-xs text-zinc-500 leading-relaxed max-w-4xl mx-auto text-center">
+              {impactStatsFootnote}
+            </p>
+          )}
         </div>
 
         {/* Real Case Studies block commented out clean */}
