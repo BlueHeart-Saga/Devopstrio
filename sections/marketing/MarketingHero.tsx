@@ -3,10 +3,10 @@
 import React from "react";
 import Image from "next/image";
 import { FileText, Download, Send, X, Search } from "lucide-react";
-import { MarketingResourceItem, POPULAR } from "./config";
+import { MarketingResourceItem } from "./config";
 
 export function MarketingHero({
-  query, onQuery, onSubmit, onRequest, onProfile, onPreview, stats, covers, loading,
+  query, onQuery, onSubmit, onRequest, onProfile, onPreview, covers,
 }: {
   query: string;
   onQuery: (q: string) => void;
@@ -18,7 +18,6 @@ export function MarketingHero({
   covers: MarketingResourceItem[];
   loading: boolean;
 }) {
-  const val = (n: number) => (loading ? "–" : n);
   // Real covers only (max 3). Latest is always in front/center.
   // 0 covers -> one placeholder, 1 -> single card, 2 -> pair, 3 -> full fan.
   const stack: (MarketingResourceItem | undefined)[] = covers.length ? covers.slice(0, 3) : [undefined];
@@ -53,14 +52,11 @@ export function MarketingHero({
             Every deck, brochure and blueprint,{" "}
             <span className="text-zinc-400">ready to send.</span>
           </h1>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-zinc-400">
-            Browse, preview and download our latest corporate material. Open any document as a flipbook, right in your browser.
-          </p>
 
           <form
             role="search"
             onSubmit={(e) => { e.preventDefault(); onSubmit(); }}
-            className="relative mt-9 flex max-w-xl items-center"
+            className="relative mt-8 flex max-w-xl items-center"
           >
             <Search className="pointer-events-none absolute left-4 z-10 h-5 w-5 text-rose-400" aria-hidden />
             <label htmlFor="mkt-search" className="sr-only">Search resources</label>
@@ -84,16 +80,6 @@ export function MarketingHero({
             </button>
           </form>
 
-          <div className="mt-4 flex max-w-xl flex-wrap items-center gap-2 text-xs">
-            <span className="text-zinc-500">Try:</span>
-            {POPULAR.map((t) => (
-              <button key={t} type="button" onClick={() => onQuery(t)}
-                className="rounded-lg border border-zinc-800 bg-zinc-900/70 px-2.5 py-1 text-zinc-300 transition hover:border-rose-500/40 hover:text-rose-300">
-                {t}
-              </button>
-            ))}
-          </div>
-
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <button type="button" onClick={onRequest}
               className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-black transition hover:bg-zinc-200">
@@ -107,18 +93,6 @@ export function MarketingHero({
             )}
           </div>
 
-          <dl className="mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-zinc-900 pt-6">
-            {[
-              ["Resources", val(stats.resources)],
-              ["Categories", val(stats.categories)],
-              ["Formats", val(stats.formats)],
-            ].map(([label, n]) => (
-              <div key={label as string}>
-                <dd className="text-3xl font-semibold tabular-nums text-white">{n}</dd>
-                <dt className="mt-1 text-xs text-zinc-500">{label}</dt>
-              </div>
-            ))}
-          </dl>
         </div>
 
         {/* Fanned document stack, built from real latest covers in landscape presentation ratio */}

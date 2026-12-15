@@ -70,11 +70,6 @@ export const MarketingCard = memo(function MarketingCard({
           <h3 className="text-base font-semibold text-white group-hover:text-zinc-100 transition-colors line-clamp-2 leading-snug">
             {item.title}
           </h3>
-          {item.badge ? (
-            <span className="shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-rose-500/15 text-rose-300 border border-rose-500/30 shadow-[0_0_10px_rgba(244,63,94,0.25)]">
-              {item.badge}
-            </span>
-          ) : null}
         </div>
 
         {/* Center: Image-Only Zoom Container */}
@@ -104,16 +99,6 @@ export const MarketingCard = memo(function MarketingCard({
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white/90 text-black shadow-xl">
                 <Play className="ml-0.5 h-5 w-5 fill-current" />
               </div>
-            </div>
-          )}
-
-          {/* Hover Overlay with Rose Glass Pill */}
-          {canOpen && (
-            <div className="absolute inset-0 bg-black/45 opacity-0 group-hover/img:opacity-100 transition-opacity duration-200 flex items-center justify-center backdrop-blur-[2px]">
-              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/80 backdrop-blur-md border border-rose-500/50 text-white text-xs font-semibold shadow-2xl shadow-black transition-transform duration-200 group-hover/img:scale-105">
-                {isVideoItem ? <Play className="w-3.5 h-3.5 fill-current text-rose-400" /> : <Eye className="w-3.5 h-3.5 text-rose-400" />}
-                {isVideoItem ? "Watch Video" : "Open Flipbook"}
-              </span>
             </div>
           )}
 

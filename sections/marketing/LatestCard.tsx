@@ -2,8 +2,8 @@
 
 import { memo } from "react";
 import Image from "next/image";
-import { ArrowUpRight, FileText, Sparkles } from "lucide-react";
-import { MarketingResourceItem, SECTIONS } from "./config";
+import { FileText } from "lucide-react";
+import { MarketingResourceItem } from "./config";
 
 // Matches exact card style from "Industries Using Our Platforms" (/ecosystem/platforms-solutions)
 export const LatestCard = memo(function LatestCard({
@@ -16,11 +16,21 @@ export const LatestCard = memo(function LatestCard({
   onLocate: (i: MarketingResourceItem) => void;
 }) {
   const label = `Go to ${item.title} in ${categoryLabel}`;
-  const sectionObj = SECTIONS.find((s) => s.category === item.category && !s.derived);
-  const SectionIcon = sectionObj?.icon || Sparkles;
 
   return (
-    <article className="group flex flex-col bg-zinc-950/60 border border-white/[0.04] hover:border-rose-500/25 rounded-[24px] overflow-hidden transition-all duration-500 hover:shadow-[0_12px_40px_rgba(244,63,94,0.06)] p-3 h-full">
+    <article
+      role="link"
+      tabIndex={0}
+      aria-label={label}
+      onClick={() => onLocate(item)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onLocate(item);
+        }
+      }}
+      className="group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 flex flex-col bg-zinc-950/60 border border-white/[0.04] hover:border-rose-500/25 rounded-[24px] overflow-hidden transition-all duration-500 hover:shadow-[0_12px_40px_rgba(244,63,94,0.06)] p-3 h-full"
+    >
       {/* Image Wrapper */}
       <div className="relative w-full aspect-[16/10] overflow-hidden rounded-[18px] bg-zinc-900 border border-white/[0.03] mb-4">
         {item.thumbnailUrl ? (
@@ -36,25 +46,6 @@ export const LatestCard = memo(function LatestCard({
             <FileText className="h-10 w-10 text-zinc-700" aria-hidden />
           </div>
         )}
-
-        {/* Left: Section Icon */}
-        <div
-          title={`Category: ${categoryLabel}`}
-          className="absolute top-3 left-3 w-8 h-8 rounded-full bg-black/50 backdrop-blur-md flex items-center justify-center border border-white/10 text-rose-500 shadow-md"
-        >
-          <SectionIcon size={14} />
-        </div>
-
-        {/* Right: Navigation Arrow */}
-        <button
-          type="button"
-          onClick={() => onLocate(item)}
-          aria-label={label}
-          title={label}
-          className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/50 backdrop-blur-md flex items-center justify-center border border-white/10 text-rose-500 hover:bg-rose-600 hover:text-white transition-all duration-300 cursor-pointer shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
-        >
-          <ArrowUpRight size={14} />
-        </button>
       </div>
 
       {/* Details */}
