@@ -89,7 +89,7 @@ const deliveryTeamData: DeliveryTeamMember[] = [
     image: "/webp/assets/About-page/leadership/v2/saravanakumar.webp",
   },
 
-  // Row 4 (13 to 14 - Last Row)
+  // Row 4 (13 to 16)
   {
     id: "del-13",
     name: "Umamaheshwari",
@@ -101,6 +101,32 @@ const deliveryTeamData: DeliveryTeamMember[] = [
     name: "Hamsavarthiny",
     role: "AI Developer",
     image: "/webp/assets/About-page/leadership/v2/hamsa.webp",
+  },
+  {
+    id: "del-15",
+    name: "Anthony Selvan",
+    role: "AI Developer",
+    image: "/webp/assets/About-page/leadership/v2/anthony.webp",
+  },
+  {
+    id: "del-16",
+    name: "Arun",
+    role: "QA Analyst",
+    image: "/webp/assets/About-page/leadership/v2/arun.webp",
+  },
+
+  // Row 5 (17 to 18)
+  {
+    id: "del-17",
+    name: "Chrintha",
+    role: "Developer",
+    image: "/webp/assets/About-page/leadership/v2/chrintha.webp",
+  },
+  {
+    id: "del-18",
+    name: "Rathnam Chrisbell",
+    role: "Developer",
+    image: "/webp/assets/About-page/leadership/v2/rathnam.webp",
   },
 ];
 
