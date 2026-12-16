@@ -102,7 +102,8 @@ export function GlobalPresence({ title }: GlobalPresenceProps) {
             {/* Carrow-right.png arrow on the left side pointing to header */}
             <div className="absolute left-0 sm:left-4 md:-left-12 lg:-left-16 top-1/2 -translate-y-1/2 pointer-events-none select-none hidden sm:block">
               <img src="/webp/assets/components/Carrow-right.webp"
-                alt="Arrow indicator"
+                alt=""
+                aria-hidden="true"
                 className="w-12 sm:w-16 md:w-20 lg:w-24 h-auto object-contain filter drop-shadow-[0_0_15px_rgba(244,63,94,0.4)]"
               loading="lazy" />
             </div>
@@ -149,7 +150,8 @@ export function GlobalPresence({ title }: GlobalPresenceProps) {
                     {/* Location Pin PNG Icon */}
                     <div className="relative flex items-center justify-center">
                       <img src="/webp/assets/components/location-pin.webp"
-                        alt={`${loc.city} location pin`}
+                        alt=""
+                        aria-hidden="true"
                         className={`relative z-10 transition-all duration-300 filter drop-shadow-[0_0_10px_rgba(244,63,94,0.7)] ${
                           isActive
                             ? "w-7 h-7 sm:w-8 sm:h-8 scale-110"

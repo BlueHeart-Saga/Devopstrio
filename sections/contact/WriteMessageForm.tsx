@@ -148,7 +148,8 @@ export function WriteMessageForm() {
           {/* Top-to-bottom straight arrow PNG (Matching CoreServices.tsx) */}
           <div className="mb-2 sm:mb-3 flex justify-center pointer-events-none select-none">
             <img src="/webp/assets/components/streight-toptobuttm.webp"
-              alt="Top to bottom arrow"
+              alt=""
+              aria-hidden="true"
               className="w-16 sm:w-20 md:w-24 lg:w-28 h-auto object-contain filter drop-shadow-[0_0_20px_rgba(244,63,94,0.5)]"
             loading="lazy" />
           </div>

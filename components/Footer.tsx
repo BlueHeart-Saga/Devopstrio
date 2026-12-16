@@ -97,12 +97,13 @@ export function Footer() {
             <Link href="/" className="flex flex-col items-center gap-3 group inline-flex mb-4">
               <div className="relative inline-block">
                 <img src="/webp/assets/logo/logo.webp"
-                  alt="Devopstrio logo"
+                  alt=""
                   className="w-16 h-16 object-contain transition-all duration-500 group-hover:scale-105 filter drop-shadow-[0_0_15px_rgba(255,255,255,0.15)]"
                 loading="lazy" />
                 <img
                   src="/webp/assets/logo/registered-trademark-white.png"
-                  alt="Registered Trademark"
+                  alt=""
+                  aria-hidden="true"
                   className="absolute -top-1 -right-2.5 w-4 h-4 object-contain opacity-90 group-hover:opacity-100 transition-opacity drop-shadow-[0_0_8px_rgba(255,255,255,0.3)]"
                   loading="lazy"
                 />

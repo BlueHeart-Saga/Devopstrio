@@ -11,6 +11,7 @@ const offices = [
     region: "(Head Office)", 
     details: "128 City Road, London, United Kingdom\nEC1V 2NX", 
     image: "/webp/assets/locations/london.webp",
+    imageAlt: "Line drawing of Big Ben and Westminster Bridge, London",
     gradient: "from-rose-500 to-red-500",
     mapUrl: "https://www.google.com/maps/place/Devopstrio+ltd/@51.5245288,-0.1367657,14z/data=!3m1!5s0x4875cee4157f1139:0xd249cf37df391616!4m10!1m2!2m1!1sdevopstrio+ltd+uk!3m6!1s0x48760b08b17623d1:0x6617df320c1480ed!8m2!3d51.5272553!4d-0.0887416!15sChFkZXZvcHN0cmlvIGx0ZCB1a5IBEHNvZnR3YXJlX2NvbXBhbnngAQA!16s%2Fg%2F11s90s3cf8"
   },
@@ -19,6 +20,7 @@ const offices = [
     region: "(Sub-Regional Office)", 
     details: "522 Aventura Dr, Mt Juliet, Tennessee\n37122 United States",
     image: "/webp/assets/locations/Tennessee.webp",
+    imageAlt: "Line drawing of the Statue of Liberty in front of a city skyline",
     gradient: "from-zinc-500 to-zinc-300",
     mapUrl: "https://maps.google.com/?q=522+Aventura+Dr,+Mt+Juliet,+TN+37122"
   },
@@ -27,6 +29,7 @@ const offices = [
     region: "(Corporate Office)", 
     details: "Embassy Golf Links Business Park,\nBengaluru, Karnataka-560071, India",
     image: "/webp/assets/locations/Bengaluru.webp",
+    imageAlt: "Line drawing of the India Gate memorial arch",
     gradient: "from-zinc-400 to-zinc-200",
     mapUrl: "https://maps.app.goo.gl/vdAe8XAb242GweER9"
   },
@@ -35,6 +38,7 @@ const offices = [
     region: "(Support Office)", 
     details: "167-169 Great Portland Street, 5th Floor,\nLondon, W1W 5PF",
     image: "/webp/assets/locations/london.webp",
+    imageAlt: "Line drawing of Big Ben and Westminster Bridge, London",
     gradient: "from-rose-600 to-red-700",
     mapUrl: "https://www.google.com/maps/place/Devopstrio+Ltd/@51.5217329,-0.1816995,14z/data=!3m1!5s0x48761b2a2ad5bccd:0x14f0e4cbfee2283a!4m10!1m2!2m1!1sdevopstrio+ltd+uk!3m6!1s0x48761bf02b1933c7:0x47453e7d1b549278!8m2!3d51.5217329!4d-0.1435907!15sChFkZXZvcHN0cmlvIGx0ZCB1a5IBHWNvbXB1dGVyX3N1cHBvcnRfYW5kX3NlcnZpY2Vz4AEA!16s%2Fg%2F11zcnb2t_d"
   },
@@ -43,6 +47,7 @@ const offices = [
     region: "(Technology & Operations Center)", 
     details: "Ground Floor, Primus Building, Door No.\nSP – 7A, Guindy Industrial Estate, SIDCO\nIndustrial Estate, Chennai 600032",
     image: "/webp/assets/locations/chennai.webp",
+    imageAlt: "Drawing of a red-brick colonial building with a central clock tower",
     gradient: "from-orange-600 to-amber-500",
     mapUrl: "https://maps.app.goo.gl/8pytBuRQstcSHqtR7"
   },
@@ -51,6 +56,7 @@ const offices = [
     region: "(Innovation Hub)", 
     details: "4/ 367, Rajeev Colony, Pasuvanthanai\n628718 Thoothukudi, Tamilnadu, IN",
     image: "/webp/assets/locations/Thoothukudi.webp",
+    imageAlt: "Drawing of a twin-spired Gothic church facade",
     gradient: "from-red-600 to-orange-500",
     mapUrl: "https://maps.app.goo.gl/gsrJPp7h2zbzQTPP9"
   }
@@ -81,7 +87,8 @@ export function OurLocations() {
               </span>
               <img 
                 src="/webp/assets/components/linearrow.webp"
-                alt="Toggle arrow"
+                alt=""
+                aria-hidden="true"
                 className={`w-5 h-5 object-contain filter drop-shadow-[0_0_8px_rgba(244,63,94,0.5)] transition-transform duration-300 ${
                   isOpen ? "rotate-180" : "rotate-0"
                 }`}
@@ -111,7 +118,7 @@ export function OurLocations() {
                     <div className="w-full h-44 relative mb-5 overflow-hidden flex items-end justify-center">
                       <img 
                         src={office.image} 
-                        alt={`${office.city} Office`}
+                        alt={office.imageAlt}
                         className="object-contain h-full w-full opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
                         loading="lazy" 
                       />

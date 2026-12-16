@@ -100,9 +100,7 @@ export default function ContactPage() {
         </div> */}
 
         <div id="contact-form" className="relative z-10 bg-black scroll-mt-20">
-          <div id="write-message">
-            <WriteMessageForm />
-          </div>
+          <WriteMessageForm />
         </div>
 
         <div id="departments" className="relative z-10 bg-black">
@@ -141,9 +139,7 @@ export default function ContactPage() {
           
           <SvgWaveLine variant="liquid" />
           
-          <div id="faq">
-            <FAQ />
-          </div>
+          <FAQ />
           
           {/* <SvgWaveLine variant="smooth" /> */}
 

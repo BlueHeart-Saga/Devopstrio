@@ -169,7 +169,7 @@ export function BookConsultation() {
                   <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-full overflow-hidden border-2 border-rose-500/30 bg-zinc-900 shadow-md shrink-0 relative">
                     <Image
                       src="/webp/assets/About-page/leadership/v2/dev_emp_012.webp"
-                      alt="Siddharth Menon"
+                      alt="Portrait of Siddharth Menon"
                       width={56}
                       height={56}
                       className="w-full h-full object-cover object-top"
