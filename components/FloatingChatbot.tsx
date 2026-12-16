@@ -85,6 +85,14 @@ export function FloatingChatbot() {
     } catch(e) {}
   };
 
+  const clearSearches = () => {
+    setRecentSearches([]);
+    try {
+      // Store an empty list so the starter suggestions don't come back on reload.
+      localStorage.setItem("echoRecentSearches", JSON.stringify([]));
+    } catch (e) {}
+  };
+
   // Auto-scroll
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -271,7 +279,14 @@ export function FloatingChatbot() {
                     <div className="flex-1">
                       <div className="flex justify-between items-end mb-4">
                         <h4 className="text-sm font-bold text-white">Top Search</h4>
-                        <button className="text-[10px] text-emerald-400 border-b border-emerald-400/30 pb-0.5 font-medium hover:text-emerald-300 transition-colors">Clear</button>
+                        <button
+                          type="button"
+                          onClick={clearSearches}
+                          disabled={recentSearches.length === 0}
+                          className="text-[10px] text-emerald-400 border-b border-emerald-400/30 pb-0.5 font-medium hover:text-emerald-300 transition-colors disabled:opacity-40 disabled:cursor-default"
+                        >
+                          Clear
+                        </button>
                       </div>
                       <div className="flex flex-col gap-3">
                         {recentSearches.length > 0 ? (
