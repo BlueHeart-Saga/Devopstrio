@@ -4,12 +4,14 @@ import React from "react";
 import { Reveal } from "@/components/ui/Reveal";
 import { Maximize2, Globe } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
 export function LabsHero() {
   const cards = [
     {
       id: 1,
       label: "Cybersecurity",
+      href: "/ecosystem/innovation-labs/cybersecurity-lab",
       src: "/webp/assets/ecosystem/herocard/labs/Cybersecurity.webp",
       alt: "Cybersecurity & Networks",
       heightClass: "h-[250px] md:h-[280px]",
@@ -18,6 +20,7 @@ export function LabsHero() {
     {
       id: 2,
       label: "AI Agents",
+      href: "/ecosystem/innovation-labs/ai-lab",
       src: "/webp/assets/ecosystem/herocard/labs/AIAgentt.webp",
       alt: "AI Robotic Agents",
       heightClass: "h-[300px] md:h-[340px]",
@@ -26,6 +29,7 @@ export function LabsHero() {
     {
       id: 3,
       label: "Neural Vision",
+      href: "/ecosystem/innovation-labs/ai-lab",
       src: "/webp/assets/ecosystem/herocard/labs/Neuralvision.webp",
       alt: "Cybernetic Interface Visor",
       heightClass: "h-[350px] md:h-[400px]",
@@ -35,6 +39,7 @@ export function LabsHero() {
     {
       id: 4,
       label: "Quantum computing",
+      href: "/ecosystem/innovation-labs/ai-lab",
       src: "/webp/assets/ecosystem/herocard/labs/quantumcomputing.webp",
       alt: "AI & Neural Networks",
       heightClass: "h-[300px] md:h-[340px]",
@@ -43,6 +48,7 @@ export function LabsHero() {
     {
       id: 5,
       label: "Data Spheres",
+      href: "/ecosystem/innovation-labs/data-analytics-lab",
       src: "/webp/assets/ecosystem/herocard/labs/DataSpheres.webp",
       alt: "Quantum Data Sphere",
       heightClass: "h-[250px] md:h-[280px]",
@@ -64,7 +70,12 @@ export function LabsHero() {
         {/* Arched Height Row of Cards */}
         <div className="flex items-end justify-center gap-2.5 md:gap-3.5 w-full max-w-[1100px] mb-12 select-none overflow-visible">
           {cards.map((card) => (
-            <div key={card.id} className="group flex flex-col gap-2 flex-grow flex-shrink basis-0 max-w-[200px]">
+            <Link
+              key={card.id}
+              href={card.href}
+              aria-label={card.alt}
+              className="group flex flex-col gap-2 flex-grow flex-shrink basis-0 max-w-[200px]"
+            >
               {/* Top tag name label printed above card - hidden by default, visible on hover */}
               <span className="font-mono text-xs md:text-sm text-zinc-200 font-bold uppercase tracking-wider block text-left pl-1 opacity-0 group-hover:opacity-100 transition-all duration-300 transform -translate-y-1 group-hover:translate-y-0">
                 ○ {card.alt}
@@ -100,7 +111,7 @@ export function LabsHero() {
                   </p>
                 </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
 

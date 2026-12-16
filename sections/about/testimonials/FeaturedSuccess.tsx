@@ -2,7 +2,8 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import { Cloud, Shield, Settings, Server } from "lucide-react";
+import { ArrowRight, Cloud, Shield, Settings, Server } from "lucide-react";
+import Link from "next/link";
 
 const stories = [
   {
@@ -177,6 +178,16 @@ export const FeaturedSuccess = () => {
                     </div>
                   </motion.div>
                 </AnimatePresence>
+              </div>
+
+              <div>
+                <Link
+                  href={activeStory.link}
+                  className="group inline-flex items-center gap-2 bg-rose-600 hover:bg-rose-500 text-white px-7 py-3.5 rounded-xl text-base font-bold transition-all duration-300 shadow-[0_0_20px_rgba(225,29,72,0.3)] font-sans"
+                >
+                  Read Full Story
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
               </div>
             </div>
 

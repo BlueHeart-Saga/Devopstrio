@@ -90,7 +90,7 @@ const caseStudies = [
     category: "AI",
     title: "Scaling Hardware Analytics Real-Time with Cloud Intelligence",
     image: "/webp/assets/common/945ab601f043c558e0a8162da2a1eb4c-1.webp",
-    link: "/insights/case-studies/enhancing-institutional-banking-productivity-with-agentic-ai-on-aws-3lome6"
+    link: "/industries/manufacturing"
   },
   {
     id: 13,

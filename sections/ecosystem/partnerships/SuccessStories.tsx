@@ -52,7 +52,7 @@ const INITIAL_STORIES: Story[] = [
       { label: "MODERNIZATION", style: "bg-[#b8e6c4]/20 text-[#b8e6c4] border border-[#b8e6c4]/40" }
     ],
     buttonStyle: "bg-[#f5c697] text-zinc-950 hover:bg-[#e2b384]",
-    href: "/insights/case-studies"
+    href: "/insights/case-studies/ai-driven-modernization-of-69faeae67230edf42505cfaa"
   },
   {
     id: "initial-2",
@@ -64,7 +64,7 @@ const INITIAL_STORIES: Story[] = [
       { label: "FINTECH", style: "bg-[#c6c4e9]/20 text-[#c6c4e9] border border-[#c6c4e9]/40" }
     ],
     buttonStyle: "bg-[#b8e6c4] text-zinc-950 hover:bg-[#a2d4b0]",
-    href: "/insights/case-studies"
+    href: "/insights/case-studies/from-frozen-legacy-to-ai-powered-69f1977c54ab05b75c411088"
   },
   {
     id: "initial-3",
@@ -76,7 +76,7 @@ const INITIAL_STORIES: Story[] = [
       { label: "AWS CLOUD", style: "bg-[#b8e6c4]/20 text-[#b8e6c4] border border-[#b8e6c4]/40" }
     ],
     buttonStyle: "bg-[#c6c4e9] text-zinc-950 hover:bg-[#b0aeaa]",
-    href: "/insights/case-studies"
+    href: "/insights/case-studies/enhancing-institutional-banking-69eefbc054ab05b75c41105c"
   }
 ];
 

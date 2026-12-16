@@ -16,6 +16,7 @@ import Link from "next/link";
 
 interface CapabilityItem {
   name: string;
+  slug: string;
   desc: string;
 }
 
@@ -53,31 +54,45 @@ export function TechCapabilities() {
       icon: <Brain size={16} />,
       capabilities: [
         { 
-          name: "Generative AI Pipelines", 
+          name: "Generative AI Pipelines",
+
+          slug: "generative-ai-pipelines",
           desc: "Deploy state-of-the-art LLMs, custom retrieval engines, and context cache systems."
         },
         { 
-          name: "Stateful AI Agents", 
+          name: "Stateful AI Agents",
+
+          slug: "stateful-ai-agents",
           desc: "Configure multi-agent orchestrations executing multi-step business decisions."
         },
         { 
-          name: "Deep Machine Learning", 
+          name: "Deep Machine Learning",
+
+          slug: "deep-machine-learning",
           desc: "Train neural networks, tune custom parameters, and manage inference loops."
         },
         { 
-          name: "Natural Language Processing (NLP)", 
+          name: "Natural Language Processing (NLP)",
+
+          slug: "natural-language-processing",
           desc: "Build sentiment models, text processors, and real-time translation systems."
         },
         { 
-          name: "Computer Vision Models", 
+          name: "Computer Vision Models",
+
+          slug: "computer-vision-models",
           desc: "Deploy object detection, classification pipelines, and image processors."
         },
         { 
-          name: "Predictive Analytics", 
+          name: "Predictive Analytics",
+
+          slug: "predictive-analytics",
           desc: "Predict sales forecasts, identify churn signals, and model trends."
         },
         { 
-          name: "MLOps Automation", 
+          name: "MLOps Automation",
+
+          slug: "mlops-automation",
           desc: "Enforce model registry, tracking, and continuous drift detection."
         }
       ],
@@ -92,23 +107,33 @@ export function TechCapabilities() {
       icon: <Cloud size={16} />,
       capabilities: [
         { 
-          name: "Cloud Migration Planning", 
+          name: "Cloud Migration Planning",
+
+          slug: "cloud-migration-planning",
           desc: "Re-host, re-platform, and migrate workloads with zero downtime."
         },
         { 
-          name: "Kubernetes Management", 
+          name: "Kubernetes Management",
+
+          slug: "kubernetes-management",
           desc: "Orchestrate multi-tenant clusters with high availability and autoscaling."
         },
         { 
-          name: "Container Orchestration", 
+          name: "Container Orchestration",
+
+          slug: "container-orchestration",
           desc: "Deploy Docker, Podman, and containerd microservices securely."
         },
         { 
-          name: "Serverless GPU Scaling", 
+          name: "Serverless GPU Scaling",
+
+          slug: "serverless-gpu-scaling",
           desc: "Optimize dynamic GPU resources for intensive model inference tasks."
         },
         { 
-          name: "Multi-Cloud Architectures", 
+          name: "Multi-Cloud Architectures",
+
+          slug: "multi-cloud-architectures",
           desc: "Build resilient landing zones across AWS, Azure, GCP, and OCI."
         }
       ],
@@ -123,23 +148,33 @@ export function TechCapabilities() {
       icon: <Workflow size={16} />,
       capabilities: [
         { 
-          name: "Continuous Delivery (CI/CD)", 
+          name: "Continuous Delivery (CI/CD)",
+
+          slug: "continuous-delivery-cicd",
           desc: "Automate Git-triggered build cycles and security scans."
         },
         { 
-          name: "Declarative Infrastructure as Code (IaC)", 
+          name: "Declarative Infrastructure as Code (IaC)",
+
+          slug: "declarative-infrastructure-as-code",
           desc: "Provision server environments with Terraform and Ansible."
         },
         { 
-          name: "GitOps Deployments", 
+          name: "GitOps Deployments",
+
+          slug: "gitops-deployments",
           desc: "Enforce declarative state synchronizations using ArgoCD loops."
         },
         { 
-          name: "Release Automation", 
+          name: "Release Automation",
+
+          slug: "release-automation",
           desc: "Deploy canary releases, blue-green pools, and auto-rollbacks."
         },
         { 
-          name: "Telemetry & Monitoring", 
+          name: "Telemetry & Monitoring",
+
+          slug: "telemetry-monitoring",
           desc: "Gather metrics, system health, and custom dashboard alerts."
         }
       ],
@@ -154,23 +189,33 @@ export function TechCapabilities() {
       icon: <Database size={16} />,
       capabilities: [
         { 
-          name: "Data Lakes Storage", 
+          name: "Data Lakes Storage",
+
+          slug: "data-lakes-storage",
           desc: "Design optimized storage partitions, raw lakes, and clean deltas."
         },
         { 
-          name: "Modern Warehousing Schemas", 
+          name: "Modern Warehousing Schemas",
+
+          slug: "modern-warehousing-schemas",
           desc: "Model columnar indexes and warehouse tables for analytics."
         },
         { 
-          name: "Real-Time Streaming Event Buses", 
+          name: "Real-Time Streaming Event Buses",
+
+          slug: "real-time-streaming-event-buses",
           desc: "Ingest clickstreams and transactions using Kafka pipelines."
         },
         { 
-          name: "Analytics Processing", 
+          name: "Analytics Processing",
+
+          slug: "analytics-processing",
           desc: "Compute telemetry metrics, aggregate databases, and build metrics layers."
         },
         { 
-          name: "Data Compliance & Governance", 
+          name: "Data Compliance & Governance",
+
+          slug: "data-compliance-governance",
           desc: "Configure catalogs, access controls, and track lineages."
         }
       ],
@@ -185,23 +230,33 @@ export function TechCapabilities() {
       icon: <Shield size={16} />,
       capabilities: [
         { 
-          name: "Security Assessments", 
+          name: "Security Assessments",
+
+          slug: "security-assessments",
           desc: "Audit threat perimeters, networks, and credential boundaries."
         },
         { 
-          name: "DevSecOps Pipelines", 
+          name: "DevSecOps Pipelines",
+
+          slug: "devsecops-pipelines",
           desc: "Inject static scans, vulnerability checks, and container audits."
         },
         { 
-          name: "Identity & Access Management (IAM)", 
+          name: "Identity & Access Management (IAM)",
+
+          slug: "identity-access-management",
           desc: "Configure single sign-on, privileges, and MFA policies."
         },
         { 
-          name: "Compliance Audits", 
+          name: "Compliance Audits",
+
+          slug: "compliance-audits",
           desc: "Verify controls against SOC2, ISO 27001, HIPAA, and GDPR rules."
         },
         { 
-          name: "Zero Trust Architectures", 
+          name: "Zero Trust Architectures",
+
+          slug: "zero-trust-architectures",
           desc: "Enforce segmentations, endpoint checks, and least-privilege logins."
         }
       ],
@@ -216,19 +271,27 @@ export function TechCapabilities() {
       icon: <Terminal size={16} />,
       capabilities: [
         { 
-          name: "High-Throughput Backends", 
+          name: "High-Throughput Backends",
+
+          slug: "high-throughput-backends",
           desc: "Design ultra-fast APIs, microservices, and database models."
         },
         { 
-          name: "Responsive Edge Frontends", 
+          name: "Responsive Edge Frontends",
+
+          slug: "responsive-edge-frontends",
           desc: "Deploy interactive user interfaces using Next.js and Tailwind."
         },
         { 
-          name: "Tamper-Proof Integrations", 
+          name: "Tamper-Proof Integrations",
+
+          slug: "tamper-proof-integrations",
           desc: "Establish secure API connections and token-based authorizations."
         },
         { 
-          name: "Cross-Platform Mobile Apps", 
+          name: "Cross-Platform Mobile Apps",
+
+          slug: "cross-platform-mobile-apps",
           desc: "Build native mobile experiences using React Native and Flutter."
         }
       ],
@@ -359,7 +422,7 @@ export function TechCapabilities() {
             </div>
           </Reveal>
 
-          {/* Right Capabilities Grid (Small cards with NO explore button, NO navigation, 2-line description on hover) */}
+          {/* Right Capabilities Grid (Small cards link to their dedicated capability page, 2-line description on hover) */}
           <div className="lg:col-span-3 min-h-[460px]">
             <AnimatePresence mode="wait">
               <motion.div
@@ -371,9 +434,10 @@ export function TechCapabilities() {
                 className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 h-full"
               >
                 {currentPillar.capabilities.map((item) => (
-                  <div
+                  <Link
                     key={item.name}
-                    className="group/card flex flex-col justify-between bg-zinc-950/40 border border-white/5 hover:border-rose-500/30 hover:bg-zinc-950/80 rounded-2xl p-6 sm:p-7 transition-all duration-300 min-h-[190px] md:min-h-[200px] h-full relative overflow-hidden backdrop-blur-2xl shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] cursor-default select-none hover:-translate-y-1"
+                    href={`${currentPillar.href}/${item.slug}`}
+                    className="group/card flex flex-col justify-between bg-zinc-950/40 border border-white/5 hover:border-rose-500/30 hover:bg-zinc-950/80 rounded-2xl p-6 sm:p-7 transition-all duration-300 min-h-[190px] md:min-h-[200px] h-full relative overflow-hidden backdrop-blur-2xl shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] cursor-pointer select-none hover:-translate-y-1"
                   >
                     {/* Blurred background artwork image */}
                     <img
@@ -405,7 +469,7 @@ export function TechCapabilities() {
                         {item.desc}
                       </p>
                     </div>
-                  </div>
+                  </Link>
                 ))}
               </motion.div>
             </AnimatePresence>
