@@ -91,7 +91,7 @@ const products: Product[] = [
     desc: "End-to-end legal case management SaaS for law firms and corporate legal departments — from intake and discovery through billing and court filings.",
     tags: ["LegalTech", "Case Mgmt", "Law Firms"],
     image: "/webp/assets/Home-page/our-products/justivon.webp",
-    link: "https://justivon-d9fbcpgzf0ancchq.southindia-01.azurewebsites.net/"
+    link: "https://justivon.devopstrio.co.uk/"
   }
 ];
 

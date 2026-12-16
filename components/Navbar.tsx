@@ -458,7 +458,7 @@ const ecosystemCategories = [
 const ecosystemMobileList = [
   { name: "Ecosystem Overview", href: "/ecosystem" },
   { name: "Landing Zone Portal", href: "/ecosystem/accelerators-frameworks/landing-zone" },
-  { name: "Devopstrio's AI", href: "https://devopstrioaiservices-e6dnggh5gxehh9d0.southindia-01.azurewebsites.net" },
+  { name: "Devopstrio's AI", href: "https://ai.devopstrio.co.uk" },
   { name: "Partnerships", href: "/ecosystem/partnerships" },
   { name: "Innovation Labs", href: "/ecosystem/innovation-labs" },
   { name: "Platforms & Solutions", href: "/ecosystem/platforms-solutions" },
@@ -907,7 +907,7 @@ export function Navbar() {
           {/* Brand Logo & Name (Improved Logo Size) */}
           <Link href="/" className="flex items-center gap-1.5 group" onMouseEnter={() => setActiveMenu(null)}>
             <img src="/webp/assets/logo/logo.webp"
-              alt="Devopstrio logo"
+              alt=""
               className="w-12 h-12 transition-transform duration-300 group-hover:scale-105 object-contain"
             loading="lazy" />
             <span className="text-xl sm:text-2xl font-bold tracking-tight text-white font-sans">

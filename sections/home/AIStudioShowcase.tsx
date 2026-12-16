@@ -352,7 +352,7 @@ const aiDifferenceItems = [
   }
 ];
 
-const azureUrl = "https://devopstrioaiservices-e6dnggh5gxehh9d0.southindia-01.azurewebsites.net/";
+const azureUrl = "https://ai.devopstrio.co.uk/";
 
 const aiTransformationCards = [
   {
