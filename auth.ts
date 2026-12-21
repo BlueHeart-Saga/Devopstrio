@@ -20,6 +20,14 @@ const loginSchema = z.object({
 // Set AUTH_SECRET in .env locally and in the Azure App Service settings.
 const authSecret = process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET;
 
+// Azure App Service runs the app on localhost:8080 behind its proxy, so Auth.js
+// would build sign-in links with that internal address. Use the public site URL
+// in production unless AUTH_URL is set explicitly.
+const publicSiteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://devopstrio.co.uk";
+if (process.env.NODE_ENV === "production" && !process.env.AUTH_URL && !process.env.NEXTAUTH_URL) {
+  process.env.AUTH_URL = `${publicSiteUrl.replace(/\/+$/, "")}/api/auth`;
+}
+
 export const { handlers, auth, signIn, signOut } = NextAuth({
   trustHost: true,
   secret: authSecret,
@@ -123,15 +131,16 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       return session;
     },
     async redirect({ url, baseUrl }) {
-      // Only ever redirect within this site.
-      if (url.startsWith("/")) return `${baseUrl}${url}`;
+      // Only ever redirect within this site, and never to the internal Azure host.
+      const base = baseUrl.includes("localhost:8080") ? new URL(publicSiteUrl).origin : baseUrl;
+      if (url.startsWith("/")) return `${base}${url}`;
       try {
         const u = new URL(url);
-        if (u.origin === baseUrl) return url;
+        if (u.origin === baseUrl || u.origin === base) return `${base}${u.pathname}${u.search}`;
       } catch {
         // fall through
       }
-      return `${baseUrl}/admin`;
+      return `${base}/admin`;
     },
   },
 });
