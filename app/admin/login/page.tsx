@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState, useEffect, Suspense } from "react";
+import React, { useState, Suspense } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ShieldCheck, Lock, User, KeyRound, AlertCircle, ArrowRight, CheckCircle2 } from "lucide-react";
+import { Lock, Mail, AlertCircle, ArrowRight, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 
 function AdminLoginContent() {
@@ -15,26 +15,44 @@ function AdminLoginContent() {
     ? rawCallbackUrl
     : "/admin";
 
-  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [otp, setOtp] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState(() => {
     const err = searchParams.get("error");
     if (!err) return "";
-    if (err === "CredentialsSignin") return "Invalid credentials or authenticator code.";
+    if (err === "CredentialsSignin") return "Incorrect email or password.";
     if (err === "Configuration") return "Server authentication configuration error.";
     if (err === "AccessDenied") return "Access denied. You do not have administrator permissions.";
     return "Authentication failed. Please sign in again.";
   });
 
-  useEffect(() => {
-    router.replace(callbackUrl);
-  }, [router, callbackUrl]);
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    router.replace(callbackUrl);
+    if (isLoading) return;
+    setIsLoading(true);
+    setErrorMessage("");
+    try {
+      const result = await signIn("credentials", {
+        email: email.trim(),
+        password,
+        redirect: false,
+      });
+      if (!result || result.error) {
+        setErrorMessage(
+          result?.code && result.code !== "credentials"
+            ? result.code
+            : "Incorrect email or password."
+        );
+        setIsLoading(false);
+        return;
+      }
+      router.replace(callbackUrl);
+      router.refresh();
+    } catch {
+      setErrorMessage("Sign-in failed. Please try again.");
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -60,15 +78,11 @@ function AdminLoginContent() {
               DEVOPSTRIO<span className="text-rose-500">.</span>
             </span>
           </Link>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs text-rose-400 font-mono font-medium mb-3">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            SECURE ADMIN CONSOLE
-          </div>
           <h1 className="text-2xl font-bold text-zinc-100 tracking-tight">
             Administrator Sign In
           </h1>
           <p className="text-zinc-400 text-sm mt-1">
-            Role-Based Access Control & Multi-Factor Protected
+            Authorised Devopstrio staff only
           </p>
         </div>
 
@@ -82,20 +96,21 @@ function AdminLoginContent() {
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            {/* Username Field */}
+            {/* Email Field */}
             <div>
-              <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-1.5">
-                Username
+              <label htmlFor="admin-email" className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-1.5">
+                Email
               </label>
               <div className="relative">
-                <User className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Mail className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
-                  type="text"
+                  id="admin-email"
+                  type="email"
                   required
                   autoComplete="username"
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                  placeholder="e.g. superadmin, hr.admin, marketing.admin"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@devopstrioglobal.com"
                   className="w-full bg-zinc-950/90 border border-zinc-800 rounded-xl pl-10 pr-4 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-rose-500/80 focus:ring-1 focus:ring-rose-500/80 transition-colors"
                 />
               </div>
@@ -103,12 +118,13 @@ function AdminLoginContent() {
 
             {/* Password Field */}
             <div>
-              <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-1.5">
+              <label htmlFor="admin-password" className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-1.5">
                 Password
               </label>
               <div className="relative">
                 <Lock className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
+                  id="admin-password"
                   type="password"
                   required
                   autoComplete="current-password"
@@ -120,30 +136,6 @@ function AdminLoginContent() {
               </div>
             </div>
 
-            {/* 6-Digit MFA / TOTP Code (Commented out)
-            <div>
-              <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-1.5 flex items-center justify-between">
-                <span>Authenticator Code (MFA)</span>
-                <span className="text-[11px] text-zinc-500 lowercase">6-digit code</span>
-              </label>
-              <div className="relative">
-                <KeyRound className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  inputMode="numeric"
-                  pattern="[0-9]*"
-                  maxLength={6}
-                  value={otp}
-                  onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
-                  placeholder="123456"
-                  className="w-full bg-zinc-950/90 border border-zinc-800 rounded-xl pl-10 pr-4 py-2.5 text-sm font-mono tracking-widest text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-rose-500/80 focus:ring-1 focus:ring-rose-500/80 transition-colors"
-                />
-              </div>
-              <p className="text-[11px] text-zinc-500 mt-1">
-                Open Google Authenticator, Microsoft Authenticator, or 1Password.
-              </p>
-            </div>
-            */}
 
             {/* Submit Button */}
             <button
@@ -169,7 +161,7 @@ function AdminLoginContent() {
           <div className="mt-6 pt-5 border-t border-zinc-800/80 text-center">
             <div className="inline-flex items-center gap-1.5 text-zinc-400 text-xs">
               <CheckCircle2 className="w-3.5 h-3.5 text-rose-400" />
-              <span>Session encrypted with Argon2id & AES-256</span>
+              <span>Password checked with Argon2id; session expires after 8 hours</span>
             </div>
           </div>
         </div>

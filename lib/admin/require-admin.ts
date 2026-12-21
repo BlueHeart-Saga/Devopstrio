@@ -1,8 +1,7 @@
 import { auth } from "@/auth";
-import { connectToDatabase } from "@/lib/mongodb";
 import { canAccess, type AdminRole, type Resource } from "@/lib/admin/permissions";
 import { recordAuditLog } from "@/lib/admin/audit-log";
-import { ObjectId } from "mongodb";
+import { ADMIN_ACCOUNT, getAdminEmail, getAdminSessionVersion } from "@/lib/admin/admin-account";
 
 export class AdminAuthError extends Error {
   constructor(
@@ -61,8 +60,8 @@ export function validateSameOrigin(req?: Request): boolean {
 }
 
 /**
- * Require valid administrator session backed by active MongoDB user record.
- * Validates sessionVersion for instant session revocation and checks RBAC access.
+ * Require a signed-in administrator session (the single account in admin-account.ts).
+ * Validates sessionVersion for revocation and checks RBAC access.
  */
 export async function requireAdmin(resource?: Resource, req?: Request): Promise<AuthenticatedAdmin> {
   // 1. CSRF Same-Origin Check on Mutating Requests
@@ -79,78 +78,35 @@ export async function requireAdmin(resource?: Resource, req?: Request): Promise<
     throw new AdminAuthError(403, "Forbidden: Cross-site request rejected (CSRF check failed).");
   }
 
-  // 2. Auth.js Session Validation
+  // 2. Auth.js session validation. No session means no access.
   let session = null;
   try {
     session = await auth();
   } catch {
-    // Ignore auth session error
+    // Treated as signed out below.
   }
 
-  // Password requirement commented out as requested: default to superadmin
-  if (!session?.user?.id) {
-    return {
-      id: "670000000000000000000001",
-      username: "superadmin",
-      role: "SUPER_ADMIN",
-      email: "admin@devopstrio.co.uk",
-      name: "Super Administrator",
-    };
+  const sessionEmail = session?.user?.email?.toLowerCase() || "";
+  if (
+    !session?.user?.id ||
+    session.user.id !== ADMIN_ACCOUNT.id ||
+    sessionEmail !== getAdminEmail()
+  ) {
+    throw new AdminAuthError(401, "Sign in required.");
   }
 
-  const adminId = session.user.id;
-  const sessionUsername = session.user.username || "";
-
-  if (!ObjectId.isValid(adminId)) {
-    return {
-      id: "670000000000000000000001",
-      username: "superadmin",
-      role: "SUPER_ADMIN",
-      email: "admin@devopstrio.co.uk",
-      name: "Super Administrator",
-    };
+  // 3. Session revocation: bump ADMIN_SESSION_VERSION to sign everyone out.
+  if ((session.user.sessionVersion || 1) !== getAdminSessionVersion()) {
+    throw new AdminAuthError(401, "Session has expired. Please sign in again.");
   }
 
-  // 3. Database lookup for account active status and session revocation check
-  let user: any = null;
-  try {
-    const { db } = await connectToDatabase();
-    user = await db.collection("admin_users").findOne({
-      _id: new ObjectId(adminId),
-      isActive: true,
-    });
-  } catch {
-    // If DB is temporarily unreachable, allow authenticated session
-    user = {
-      _id: adminId,
-      username: sessionUsername,
-      role: session.user.role || "SUPER_ADMIN",
-      email: session.user.email || `${sessionUsername}@devopstrio.co.uk`,
-      name: session.user.name,
-      isActive: true,
-      sessionVersion: session.user.sessionVersion || 1,
-    };
-  }
-
-  if (!user) {
-    user = {
-      _id: adminId,
-      username: sessionUsername,
-      role: session.user.role || "SUPER_ADMIN",
-      email: session.user.email || `${sessionUsername}@devopstrio.co.uk`,
-      name: session.user.name,
-      isActive: true,
-      sessionVersion: session.user.sessionVersion || 1,
-    };
-  }
-
-  // 4. Session Revocation Check (sessionVersion)
-  const currentDbSessionVersion = user.sessionVersion || 1;
-  const userJwtSessionVersion = session.user.sessionVersion || 1;
-
-  if (currentDbSessionVersion !== userJwtSessionVersion) {
-    throw new AdminAuthError(401, "Session has been revoked due to security update or password reset. Please sign in again.");
-  }
+  const user = {
+    _id: ADMIN_ACCOUNT.id,
+    username: ADMIN_ACCOUNT.username,
+    role: ADMIN_ACCOUNT.role,
+    email: sessionEmail,
+    name: ADMIN_ACCOUNT.name,
+  };
 
   const role = user.role as AdminRole;
 

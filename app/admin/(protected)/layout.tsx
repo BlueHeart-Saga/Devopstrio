@@ -3,31 +3,21 @@ import { redirect } from "next/navigation";
 import { requireAdmin, AdminAuthError } from "@/lib/admin/require-admin";
 import { AdminNavBar } from "@/components/admin/AdminNavBar";
 
+export const dynamic = "force-dynamic";
+
 export default async function AdminProtectedLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  // [PASSWORD AUTHENTICATION COMMENTED OUT AS REQUESTED]
-  // Directly provides superadmin access so admin portal and flipbook preview work seamlessly.
-  const admin = {
-    username: "superadmin",
-    role: "SUPER_ADMIN" as const,
-    name: "Super Administrator",
-    email: "admin@devopstrio.co.uk",
-  };
-
-  /*
+  // Every page under /admin (except /admin/login) needs a signed-in admin.
   let admin;
   try {
     admin = await requireAdmin();
   } catch (error) {
-    if (error instanceof AdminAuthError && error.status === 401) {
-      redirect("/admin/login");
-    }
+    if (!(error instanceof AdminAuthError)) console.error("Admin auth check failed:", error);
     redirect("/admin/login");
   }
-  */
 
   return (
     <div className="min-h-screen bg-black text-white font-sans flex flex-col">

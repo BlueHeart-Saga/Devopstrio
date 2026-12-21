@@ -91,6 +91,22 @@ export function middleware(request: NextRequest) {
     }
   }
 
+  // Admin console: without a session cookie, go straight to the login page.
+  // The full session check runs in the admin layout and in every admin API.
+  if (
+    (lowerPath === "/admin" || lowerPath.startsWith("/admin/")) &&
+    !lowerPath.startsWith("/admin/login")
+  ) {
+    const hasSession =
+      request.cookies.has("authjs.session-token") ||
+      request.cookies.has("__Secure-authjs.session-token");
+    if (!hasSession) {
+      const loginUrl = new URL("/admin/login", request.url);
+      loginUrl.searchParams.set("callbackUrl", pathname);
+      return NextResponse.redirect(loginUrl);
+    }
+  }
+
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-pathname", request.nextUrl.pathname);
 
