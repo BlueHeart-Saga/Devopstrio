@@ -2,9 +2,10 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { ArrowLeft, Calendar, Clock, Eye, Heart, Share2, Linkedin, Twitter, Facebook, Copy, Check, BookOpen, X } from "lucide-react";
+import { ArrowLeft, Calendar, Clock, Eye, Heart, Share2, Linkedin, Twitter, Facebook, Copy, Check, BookOpen, X, ArrowUpRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { insightsApi, TransformedPost, PostBlock } from "@/lib/insightsApi";
+import { RichText, parseSafeUrl } from "@/components/insights/RichText";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Reveal } from "@/components/ui/Reveal";
@@ -161,7 +162,7 @@ export function PostDetailClient({ post, relatedPosts, categorySlug, postId }: P
 
               {post.excerpt && (
                 <div className="mb-10 text-lg md:text-xl text-zinc-200 font-normal leading-relaxed italic border-l-4 border-rose-500 pl-6 py-2 bg-gradient-to-r from-rose-500/5 to-transparent">
-                  {post.excerpt}
+                  <RichText text={post.excerpt} />
                 </div>
               )}
 
@@ -317,6 +318,15 @@ export function PostDetailClient({ post, relatedPosts, categorySlug, postId }: P
   );
 }
 
+function toEmbedUrl(url?: string) {
+  if (!url) return "";
+  const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  if (ytMatch) return `https://www.youtube.com/embed/${ytMatch[1]}`;
+  const vimeoMatch = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if (vimeoMatch) return `https://player.vimeo.com/video/${vimeoMatch[1]}`;
+  return url;
+}
+
 function BlockRenderer({
   block,
   onPreviewDoc,
@@ -329,34 +339,120 @@ function BlockRenderer({
   const { type, data } = block;
   switch (type) {
     case "heading":
-      return <h2 className="text-2xl md:text-3xl font-semibold text-white mt-12 mb-5 border-b border-zinc-900 pb-3">{data.value}</h2>;
+      return <h2 className="text-2xl md:text-3xl font-semibold text-white mt-12 mb-5 border-b border-zinc-900 pb-3"><RichText text={data.value} /></h2>;
     case "subheading":
-      return <h3 className="text-lg md:text-xl font-semibold text-rose-500 mt-8 mb-4">{data.value}</h3>;
+      return <h3 className="text-lg md:text-xl font-semibold text-rose-500 mt-8 mb-4"><RichText text={data.value} /></h3>;
     case "text":
-      return <p className="text-zinc-300 text-base md:text-lg leading-relaxed mb-6 font-normal">{data.value}</p>;
+    case "paragraph":
+      return <p className="text-zinc-300 text-base md:text-lg leading-relaxed mb-6 font-normal whitespace-pre-line"><RichText text={data.value} /></p>;
     case "quote":
       return (
-        <blockquote className="border-l-2 border-rose-500 bg-rose-500/[0.03] rounded-r-2xl p-6 my-8 border-y border-r border-rose-500/5">
-          <p className="text-zinc-200 text-sm md:text-base italic font-normal leading-relaxed">&ldquo;{data.value}&rdquo;</p>
+        <blockquote className="border-l-2 border-rose-500 bg-rose-500/[0.03] rounded-r-2xl p-6 my-8 border-y border-r border-rose-500/10">
+          <p className="text-zinc-200 text-sm md:text-base italic font-normal leading-relaxed">&ldquo;<RichText text={data.value} />&rdquo;</p>
+          {data.author && (
+            <cite className="block text-xs font-mono uppercase tracking-wider text-zinc-500 not-italic mt-3">— {data.author}</cite>
+          )}
         </blockquote>
+      );
+    case "pull-quote":
+      return (
+        <blockquote className="my-10 py-6 px-6 border-y border-rose-500/40 bg-zinc-950/60 text-center">
+          <p className="text-xl md:text-2xl font-serif italic text-white leading-relaxed">
+            &ldquo;<RichText text={data.value} />&rdquo;
+          </p>
+        </blockquote>
+      );
+    case "callout":
+      return (
+        <div className="my-6 p-5 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-1.5">
+          <span className="text-[10px] font-mono uppercase tracking-widest text-rose-400">
+            {data.type || "Note"}
+          </span>
+          <p className="text-zinc-200 text-sm md:text-base leading-relaxed m-0">
+            <RichText text={data.value} />
+          </p>
+        </div>
+      );
+    case "code":
+      return (
+        <div className="my-8 rounded-2xl overflow-hidden bg-zinc-950 border border-zinc-800">
+          {data.language && (
+            <div className="px-4 py-2 bg-zinc-900 text-[11px] font-mono uppercase tracking-wider text-zinc-400 border-b border-zinc-800">
+              {data.language}
+            </div>
+          )}
+          <pre className="p-5 overflow-x-auto text-sm font-mono text-zinc-100 leading-relaxed m-0">
+            <code>{data.value}</code>
+          </pre>
+        </div>
       );
     case "list":
     case "bullet-list":
       return (
-        <ul className="list-disc pl-5 mb-6 text-zinc-300 text-base md:text-lg font-normal space-y-2.5">
+        <ul className="list-disc pl-5 mb-6 text-zinc-300 text-base md:text-lg font-normal space-y-2.5 marker:text-rose-500">
           {data.items?.map((item, i) => (
-            <li key={i}>{item}</li>
+            <li key={i}><RichText text={typeof item === "string" ? item : ""} /></li>
           ))}
         </ul>
       );
     case "numbered-list":
       return (
-        <ol className="list-decimal pl-5 mb-6 text-zinc-300 text-base md:text-lg font-normal space-y-2.5">
+        <ol className="list-decimal pl-5 mb-6 text-zinc-300 text-base md:text-lg font-normal space-y-2.5 marker:text-rose-500">
           {data.items?.map((item, i) => (
-            <li key={i}>{item}</li>
+            <li key={i}><RichText text={typeof item === "string" ? item : ""} /></li>
           ))}
         </ol>
       );
+    case "video":
+    case "embed": {
+      const embedSrc = toEmbedUrl(data.embed_url || data.url);
+      if (!embedSrc) return null;
+      return (
+        <figure className="my-8 space-y-2">
+          <div className="aspect-video w-full rounded-2xl overflow-hidden border border-white/10 bg-black">
+            <iframe
+              src={embedSrc}
+              title={data.caption || data.title || "Embedded media"}
+              className="w-full h-full border-0"
+              allowFullScreen
+            />
+          </div>
+          {(data.caption || data.alt) && (
+            <figcaption className="text-center text-xs text-zinc-500 font-mono">{data.caption || data.alt}</figcaption>
+          )}
+        </figure>
+      );
+    }
+    case "cta": {
+      const safe = parseSafeUrl(data.url || "");
+      if (!safe) return null;
+      const label = data.label || "Learn More";
+      return (
+        <div className="my-8">
+          {safe.isInternalRoute ? (
+            <Link
+              href={safe.href}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold transition-all"
+            >
+              <span>{label}</span>
+              <ArrowUpRight size={16} />
+            </Link>
+          ) : (
+            <a
+              href={safe.href}
+              target={safe.isSameSite ? undefined : "_blank"}
+              rel={safe.isSameSite ? undefined : "noopener noreferrer"}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold transition-all"
+            >
+              <span>{label}</span>
+              <ArrowUpRight size={16} />
+            </a>
+          )}
+        </div>
+      );
+    }
+    case "divider":
+      return <hr className="my-10 border-t border-zinc-800" />;
     case "image":
       const imageUrl = data.url || insightsApi.getImageUrl(data.file_id);
       return (

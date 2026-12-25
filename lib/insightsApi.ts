@@ -14,6 +14,14 @@ export interface PostBlock {
     value?: string;
     items?: string[];
     alt?: string;
+    caption?: string;
+    author?: string;
+    language?: string;
+    label?: string;
+    type?: string;
+    tone?: string;
+    variant?: string;
+    embed_url?: string;
     file_id?: string;
     url?: string;
     title?: string;
@@ -503,35 +511,47 @@ class InsightsApiService {
 
     return blocks
       .map((block: any) => {
+        const d = block?.data || {};
         switch (block.type) {
           case "heading":
-            return `# ${block.data.value}`;
+            return `# ${d.value || ""}`;
           case "subheading":
-            return `## ${block.data.value}`;
+            return `## ${d.value || ""}`;
           case "text":
-            return block.data.value;
+          case "paragraph":
+            return d.value || "";
           case "quote":
-            return `> ${block.data.value}`;
+            return d.author ? `> ${d.value || ""}\n> — ${d.author}` : `> ${d.value || ""}`;
+          case "pull-quote":
+            return `>> ${d.value || ""}`;
+          case "callout":
+            return `Note: ${d.value || ""}`;
+          case "code":
+            return `\`\`\`${d.language || "javascript"}\n${d.value || ""}\n\`\`\``;
+          case "cta":
+            return `[${d.label || "Learn More"}](${d.url || ""})`;
+          case "divider":
+            return "---";
           case "list":
           case "bullet-list":
-            return block.data.items?.map((item: string) => `- ${item}`).join("\n");
+            return (d.items || []).map((item: string) => `- ${item}`).join("\n");
           case "numbered-list":
-            return block.data.items
-              ?.map((item: string, i: number) => `${i + 1}. ${item}`)
+            return (d.items || [])
+              .map((item: string, i: number) => `${i + 1}. ${item}`)
               .join("\n");
           case "image":
-            return `![${block.data.alt || "image"}](${this.baseUrl}${API_PREFIX}/images/${block.data.file_id})`;
+            return `![${d.alt || "image"}](${this.baseUrl}${API_PREFIX}/images/${d.file_id})`;
           case "video":
           case "embed":
-            return block.data.url;
+            return d.url || "";
           case "document": {
-            const docUrl = block.data.file_id
-              ? `${this.baseUrl}${API_PREFIX}/documents/${block.data.file_id}`
-              : block.data.url;
-            return `[📁 Download ${block.data.title || "Document"}](${docUrl})`;
+            const docUrl = d.file_id
+              ? `${this.baseUrl}${API_PREFIX}/documents/${d.file_id}`
+              : d.url;
+            return `[📁 Download ${d.title || "Document"}](${docUrl})`;
           }
           default:
-            return "";
+            return d.value || "";
         }
       })
       .join("\n\n");
