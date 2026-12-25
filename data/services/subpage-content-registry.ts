@@ -10,6 +10,7 @@ export interface SubpageUseCase {
   practicalValue: string;
   focusAreas: string[];
   image: string;
+  href?: string;
 }
 
 export interface SubpageArchitectureLayer {
@@ -84,7 +85,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Model Risk Management",
           "Audit Logging"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "href": "/industries/banking-finance"
       },
       {
         "industry": "Healthcare & Life Sciences",
@@ -96,7 +98,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Clinical Safety",
           "Ethical AI"
         ],
-        "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+        "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+        "href": "/industries/healthcare-life-sciences"
       },
       {
         "industry": "Retail & E-Commerce",
@@ -108,7 +111,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Omnichannel AI",
           "Supply Forecast"
         ],
-        "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+        "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+        "href": "/industries/retail-ecommerce"
       },
       {
         "industry": "Manufacturing & Industrial IoT",
@@ -120,7 +124,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Predictive Schedulers",
           "Shop-Floor IoT"
         ],
-        "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+        "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+        "href": "/industries/manufacturing"
       }
     ],
     "architecture": {
@@ -211,7 +216,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "PII Masking",
           "Sub-second Querying"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "href": "/industries/banking-finance"
       },
       {
         "industry": "Healthcare & Life Sciences",
@@ -223,7 +229,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Data Anonymisation",
           "Clinical Validation"
         ],
-        "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+        "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+        "href": "/industries/healthcare-life-sciences"
       },
       {
         "industry": "Manufacturing & Supply Chain",
@@ -235,7 +242,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Sensor Calibration",
           "Edge Ingest"
         ],
-        "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+        "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+        "href": "/industries/manufacturing"
       },
       {
         "industry": "Retail & E-Commerce",
@@ -247,7 +255,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Taxonomy Standardization",
           "Catalog Embeddings"
         ],
-        "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+        "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+        "href": "/industries/retail-ecommerce"
       }
     ],
     "architecture": {
@@ -338,7 +347,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Source Attribution",
           "Zero Retention"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "href": "/industries/banking-finance"
       },
       {
         "industry": "Insurance & Underwriting",
@@ -350,7 +360,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Policy Ingestion",
           "Audit Citations"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "href": "/industries/banking-finance"
       },
       {
         "industry": "Customer Service & Telecommunications",
@@ -362,7 +373,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Sentiment Monitoring",
           "Escalation Triggers"
         ],
-        "image": "/webp/assets/Industries-page/industries/Telecommunications.webp"
+        "image": "/webp/assets/Industries-page/industries/Telecommunications.webp",
+        "href": "/industries/telecommunications"
       },
       {
         "industry": "Healthcare & Life Sciences",
@@ -374,7 +386,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "PubMed Extraction",
           "Citation Guardrails"
         ],
-        "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+        "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+        "href": "/industries/healthcare-life-sciences"
       }
     ],
     "architecture": {
@@ -465,7 +478,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Markdown Sensitivity",
           "Margin Modeling"
         ],
-        "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+        "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+        "href": "/industries/retail-ecommerce"
       },
       {
         "industry": "Financial Services",
@@ -477,7 +491,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Transaction Logs",
           "Risk Prioritisation"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "href": "/industries/banking-finance"
       },
       {
         "industry": "Healthcare & Pharmaceuticals",
@@ -489,7 +504,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Voice-to-EHR",
           "Time-to-Value"
         ],
-        "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+        "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+        "href": "/industries/healthcare-life-sciences"
       },
       {
         "industry": "Manufacturing & Heavy Industry",
@@ -501,7 +517,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Asset Criticality",
           "Predictive Schedulers"
         ],
-        "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+        "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+        "href": "/industries/manufacturing"
       }
     ],
     "architecture": {
@@ -592,7 +609,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "FCA Compliance",
           "Bias Mitigation"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "href": "/industries/banking-finance"
       },
       {
         "industry": "Insurance & Underwriting",
@@ -604,7 +622,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Underwriting Ethics",
           "Fairness Metrics"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "href": "/industries/banking-finance"
       },
       {
         "industry": "Healthcare & Life Sciences",
@@ -616,7 +635,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Human-in-the-Loop",
           "Liability Tracking"
         ],
-        "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+        "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+        "href": "/industries/healthcare-life-sciences"
       },
       {
         "industry": "Public Sector & Government",
@@ -628,7 +648,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Disclosure Standards",
           "Prompt Shielding"
         ],
-        "image": "/webp/assets/Industries-page/industries/Government-and-Public-Sector.webp"
+        "image": "/webp/assets/Industries-page/industries/Government-and-Public-Sector.webp",
+        "href": "/industries/government-public-sector"
       }
     ],
     "architecture": {
@@ -719,7 +740,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Shared Tooling",
           "Central Model Registry"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "href": "/industries/banking-finance"
       },
       {
         "industry": "Pharmaceutical & Healthcare",
@@ -731,7 +753,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Data Standardization",
           "Reproducible ML"
         ],
-        "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+        "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+        "href": "/industries/healthcare-life-sciences"
       },
       {
         "industry": "Retail & Consumer Goods",
@@ -743,7 +766,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Prompt Frameworks",
           "Developer Velocity"
         ],
-        "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+        "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+        "href": "/industries/retail-ecommerce"
       },
       {
         "industry": "Telecommunications & Media",
@@ -755,7 +779,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Shadow AI Control",
           "Policy Enforcement"
         ],
-        "image": "/webp/assets/Industries-page/industries/Telecommunications.webp"
+        "image": "/webp/assets/Industries-page/industries/Telecommunications.webp",
+        "href": "/industries/telecommunications"
       }
     ],
     "architecture": {
@@ -846,7 +871,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Error Reduction",
           "Claims Turnaround"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "href": "/industries/banking-finance"
       },
       {
         "industry": "Legal & Corporate Compliance",
@@ -858,7 +884,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Cycle Acceleration",
           "Outside Counsel Savings"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "href": "/industries/banking-finance"
       },
       {
         "industry": "E-Commerce & Digital Retail",
@@ -870,7 +897,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Return Reduction",
           "Token Optimization"
         ],
-        "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+        "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+        "href": "/industries/retail-ecommerce"
       },
       {
         "industry": "Healthcare Systems",
@@ -882,7 +910,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Billing Accuracy",
           "Revenue Recovery"
         ],
-        "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+        "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+        "href": "/industries/healthcare-life-sciences"
       }
     ],
     "architecture": {
@@ -973,7 +1002,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Private Endpoints",
           "Data Residency"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "href": "/industries/banking-finance"
       },
       {
         "industry": "Retail & Consumer Tech",
@@ -985,7 +1015,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Index Latency",
           "Cost Efficiency"
         ],
-        "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+        "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+        "href": "/industries/retail-ecommerce"
       },
       {
         "industry": "Healthcare & Pharmaceuticals",
@@ -997,7 +1028,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Private GPUs",
           "Zero Leakage"
         ],
-        "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+        "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+        "href": "/industries/healthcare-life-sciences"
       },
       {
         "industry": "SaaS Software Vendor",
@@ -1009,7 +1041,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Failover Routing",
           "Vendor Diversity"
         ],
-        "image": "/webp/assets/Industries-page/industries/Telecommunications.webp"
+        "image": "/webp/assets/Industries-page/industries/Telecommunications.webp",
+        "href": "/services/software-development"
       }
     ],
     "architecture": {
@@ -1100,7 +1133,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Tabular Parsing",
           "Citation Grounding"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "href": "/industries/banking-finance"
       },
       {
         "industry": "Healthcare & Life Sciences",
@@ -1112,7 +1146,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "FDA/MHRA Compliance",
           "Zero Hallucination"
         ],
-        "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+        "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+        "href": "/industries/healthcare-life-sciences"
       },
       {
         "industry": "Retail & E-Commerce",
@@ -1124,7 +1159,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Live Stock Sync",
           "Personalised Feeds"
         ],
-        "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+        "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+        "href": "/industries/retail-ecommerce"
       },
       {
         "industry": "Manufacturing & Engineering",
@@ -1136,7 +1172,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Voice Ingest",
           "Offline Vector Cache"
         ],
-        "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+        "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+        "href":"/industries/manufacturing"
       }
     ],
     "architecture": {
@@ -1227,7 +1264,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Underwriting Agents",
           "Escalation Triggers"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "href":"/industries/banking-finance"
       },
       {
         "industry": "Insurance & Claims Management",
@@ -1239,7 +1277,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Visual Verification",
           "Fraud Cross-Check"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "href":"/industries/healthcare-life-sciences"
       },
       {
         "industry": "IT Operations & Cloud DevOps",
@@ -1251,7 +1290,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Playbook Execution",
           "Safe Rollback"
         ],
-        "image": "/webp/assets/Industries-page/industries/Telecommunications.webp"
+        "image": "/webp/assets/Industries-page/industries/Telecommunications.webp",
+        "href":"/services/it-consulting",
       },
       {
         "industry": "Logistics & Supply Chain",
@@ -1263,7 +1303,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Carrier APIs",
           "Supply Chain State"
         ],
-        "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+        "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+        "href":"/industries/retail-ecommerce"
       }
     ],
     "architecture": {
@@ -1354,7 +1395,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Competitor Scraping",
           "Real-Time Inference"
         ],
-        "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+        "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+        "href": "/industries/retail-ecommerce"
       },
       {
         "industry": "Banking & Financial Services",
@@ -1366,7 +1408,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "TensorRT",
           "Real-Time Features"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "href": "/industries/banking-finance"
       },
       {
         "industry": "Manufacturing & Industrial IoT",
@@ -1378,7 +1421,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "ONNX Runtime",
           "Quality Inspection"
         ],
-        "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+        "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+        "href": "/industries/manufacturing"
       },
       {
         "industry": "Healthcare & Life Sciences",
@@ -1390,7 +1434,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Fairness Checks",
           "Clinical Integration"
         ],
-        "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+        "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+        "href": "/industries/healthcare-life-sciences"
       }
     ],
     "architecture": {
@@ -1481,7 +1526,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Apache Iceberg",
           "FinOps Tuning"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "href": "/industries/banking-finance"
       },
       {
         "industry": "Retail & E-Commerce",
@@ -1493,7 +1539,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Snowflake Partitions",
           "Customer 360"
         ],
-        "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+        "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+        "href": "/industries/retail-ecommerce"
       },
       {
         "industry": "Healthcare & Life Sciences",
@@ -1505,7 +1552,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "HIPAA/GDPR Vaults",
           "Automated Validation"
         ],
-        "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+        "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+        "href": "/industries/healthcare-life-sciences"
       },
       {
         "industry": "Manufacturing & Industrial IoT",
@@ -1517,7 +1565,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Delta Lake",
           "Time-Series Querying"
         ],
-        "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+        "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+        "href": "/industries/manufacturing"
       }
     ],
     "architecture": {
@@ -1608,7 +1657,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Cross-Channel Sync",
           "Inventory Turnover"
         ],
-        "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+        "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+        "href": "/industries/retail-ecommerce"
       },
       {
         "industry": "Financial Services & Investment",
@@ -1620,7 +1670,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Investor Portals",
           "Row-Level Security"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "href": "/industries/banking-finance"
       },
       {
         "industry": "Healthcare & Hospital Operations",
@@ -1632,7 +1683,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Real-Time Alerts",
           "Clinical Flow"
         ],
-        "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+        "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+        "href": "/industries/healthcare-life-sciences"
       },
       {
         "industry": "Logistics & Supply Chain",
@@ -1644,7 +1696,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Route Optimisation",
           "Fuel Tracking"
         ],
-        "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+        "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+        "href": "/industries/retail-ecommerce"
       }
     ],
     "architecture": {
@@ -1735,7 +1788,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Promotional Elasticity",
           "MAPE Reduction"
         ],
-        "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+        "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+        "href": "/industries/retail-ecommerce"
       },
       {
         "industry": "Telecommunications & Subscriptions",
@@ -1747,7 +1801,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Feature Importance",
           "Retention Triggers"
         ],
-        "image": "/webp/assets/Industries-page/industries/Telecommunications.webp"
+        "image": "/webp/assets/Industries-page/industries/Telecommunications.webp",
+        "href": "/industries/telecommunications"
       },
       {
         "industry": "Manufacturing & Industrial Equipment",
@@ -1759,7 +1814,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Remaining Useful Life",
           "Sensory Anomaly"
         ],
-        "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+        "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+        "href": "/industries/manufacturing"
       },
       {
         "industry": "Banking & Financial Services",
@@ -1771,7 +1827,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Credit Scoring",
           "Early Warning Signals"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "href": "/industries/banking-finance"
       }
     ],
     "architecture": {
@@ -1862,7 +1919,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "FCA Compliance",
           "Role-Based Access"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "href": "/industries/banking-finance"
       },
       {
         "industry": "Healthcare & Life Sciences",
@@ -1874,7 +1932,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Consent Tracking",
           "HIPAA/GDPR Vaults"
         ],
-        "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+        "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+        "href": "/industries/healthcare-life-sciences"
       },
       {
         "industry": "Retail & Omni-Channel Commerce",
@@ -1886,7 +1945,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Distributed Deletion",
           "Audit Trails"
         ],
-        "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+        "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+        "href": "/industries/retail-ecommerce"
       },
       {
         "industry": "Public Sector & Education",
@@ -1898,7 +1958,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Public Transparency",
           "Classification"
         ],
-        "image": "/webp/assets/Industries-page/industries/Government-and-Public-Sector.webp"
+        "image": "/webp/assets/Industries-page/industries/Government-and-Public-Sector.webp",
+        "href": "/industries/education"
       }
     ],
     "architecture": {
@@ -1989,7 +2050,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Zero Downtime",
           "Continuous Training"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "href": "/industries/banking-finance"
       },
       {
         "industry": "Retail & E-Commerce",
@@ -2001,7 +2063,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Automated Retraining",
           "Karpenter Autoscaling"
         ],
-        "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+        "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+        "href": "/industries/retail-ecommerce"
       },
       {
         "industry": "Healthcare & Life Sciences",
@@ -2013,7 +2076,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Reproducibility",
           "FDA Versioning"
         ],
-        "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+        "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+        "href": "/industries/healthcare-life-sciences"
       },
       {
         "industry": "Autonomous Logistics",
@@ -2025,7 +2089,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Canary Groups",
           "Telemetry Drift"
         ],
-        "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+        "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+        "href": "/industries/manufacturing"
       }
     ],
     "architecture": {
@@ -2116,7 +2181,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Teller UX",
           "Sub-second Lookup"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "href": "/industries/banking-finance"
       },
       {
         "industry": "Insurance & Policy Administration",
@@ -2128,7 +2194,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "AS/400 Connectors",
           "Document AI"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "href": "/industries/banking-finance"
       },
       {
         "industry": "Manufacturing & Supply Chain",
@@ -2140,7 +2207,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Replenishment AI",
           "Non-Invasive Modernisation"
         ],
-        "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+        "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+        "href": "/industries/manufacturing"
       },
       {
         "industry": "Healthcare Systems",
@@ -2152,7 +2220,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "NHS Interoperability",
           "Zero Core Disruption"
         ],
-        "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+        "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+        "href": "/industries/healthcare-life-sciences"
       }
     ],
     "architecture": {
@@ -2243,7 +2312,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Precedent RAG",
           "Contextual Drafting"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "href": "/industries/banking-finance"
       },
       {
         "industry": "Insurance & Claims Management",
@@ -2255,7 +2325,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Invoice Parsing",
           "Automated Matching"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "href": "/industries/healthcare-life-sciences"
       },
       {
         "industry": "Retail & B2B E-Commerce",
@@ -2267,7 +2338,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "RFQ Matching",
           "Procurement AI"
         ],
-        "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+        "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+        "href": "/industries/retail-ecommerce"
       },
       {
         "industry": "Real Estate & Property Management",
@@ -2279,7 +2351,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Clause Detection",
           "Audit Trails"
         ],
-        "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+        "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+        "href": "/industries/manufacturing"
       }
     ],
     "architecture": {
@@ -2370,7 +2443,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "ACID Compliance",
           "Automated Regression"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "href": "/industries/banking-finance"
       },
       {
         "industry": "Healthcare & Life Sciences",
@@ -2382,7 +2456,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Object Decoupling",
           "Privacy Audits"
         ],
-        "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+        "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+        "href": "/industries/healthcare-life-sciences"
       },
       {
         "industry": "Manufacturing & Industrial IoT",
@@ -2394,7 +2469,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "MQTT Protocol",
           "Streaming Workers"
         ],
-        "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+        "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+        "href": "/industries/manufacturing"
       },
       {
         "industry": "Retail & E-Commerce",
@@ -2406,7 +2482,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Circuit Breakers",
           "Peak Resilience"
         ],
-        "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+        "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+        "href": "/industries/retail-ecommerce"
       }
     ],
     "architecture": {
@@ -2497,7 +2574,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Rule Extraction",
           "JSON Schemas"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "href": "/industries/banking-finance"
       },
       {
         "industry": "Banking & Financial Services",
@@ -2509,7 +2587,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Dead Code Removal",
           "Migration Scoping"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "href": "/industries/banking-finance"
       },
       {
         "industry": "Government & Public Sector",
@@ -2521,7 +2600,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Compliance Mapping",
           "Knowledge Preservation"
         ],
-        "image": "/webp/assets/Industries-page/industries/Government-and-Public-Sector.webp"
+        "image": "/webp/assets/Industries-page/industries/Government-and-Public-Sector.webp",
+        "href": "/industries/government-public-sector"
       },
       {
         "industry": "Manufacturing & Heavy Industry",
@@ -2533,7 +2613,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Protocol Reverse-Engineering",
           "Edge Integration"
         ],
-        "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+        "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+        "href": "/industries/manufacturing"
       }
     ],
     "architecture": {
@@ -2624,7 +2705,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Semantic Caching",
           "OAuth2 Integration"
         ],
-        "image": "/webp/assets/Industries-page/industries/Telecommunications.webp"
+        "image": "/webp/assets/Industries-page/industries/Telecommunications.webp",
+        "href": "/services/software-development"
       },
       {
         "industry": "Banking & Financial Services",
@@ -2636,7 +2718,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Asynchronous AI",
           "API Shielding"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "href": "/industries/banking-finance"
       },
       {
         "industry": "E-Commerce & Digital Retail",
@@ -2648,7 +2731,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Elasticsearch Integration",
           "Vector Reranking"
         ],
-        "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+        "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+        "href": "/industries/retail-ecommerce"
       },
       {
         "industry": "Healthcare Systems",
@@ -2660,7 +2744,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Zero Retention",
           "Clinical Workflows"
         ],
-        "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+        "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+        "href": "/industries/healthcare-life-sciences"
       }
     ],
     "architecture": {
@@ -2751,7 +2836,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Inventory Extraction",
           "Zero Downtime"
         ],
-        "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+        "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+        "href": "/industries/retail-ecommerce"
       },
       {
         "industry": "Banking & Financial Services",
@@ -2763,7 +2849,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "CDC Sync",
           "Go Microservices"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "href": "/industries/banking-finance"
       },
       {
         "industry": "Logistics & Fleet Management",
@@ -2775,7 +2862,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Kafka Pipelines",
           "Route Optimization"
         ],
-        "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+        "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+        "href": "/industries/manufacturing"
       },
       {
         "industry": "Telecommunications & Media",
@@ -2787,7 +2875,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Container Scaling",
           "Kubernetes Mesh"
         ],
-        "image": "/webp/assets/Industries-page/industries/Telecommunications.webp"
+        "image": "/webp/assets/Industries-page/industries/Telecommunications.webp",
+        "href": "/industries/telecommunications"
       }
     ],
     "architecture": {
@@ -2878,7 +2967,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Regression Automation",
           "Zero Leakage"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "href": "/industries/banking-finance"
       },
       {
         "industry": "Retail & E-Commerce",
@@ -2890,7 +2980,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Playwright Automation",
           "CI Stability"
         ],
-        "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+        "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+        "href": "/industries/retail-ecommerce"
       },
       {
         "industry": "Healthcare & MedTech",
@@ -2902,7 +2993,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "FDA Validation",
           "Audit-Ready Logs"
         ],
-        "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+        "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+        "href": "/industries/healthcare-life-sciences"
       },
       {
         "industry": "SaaS Enterprise Software",
@@ -2914,7 +3006,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "PR Acceleration",
           "CI Cost Reduction"
         ],
-        "image": "/webp/assets/Industries-page/industries/Telecommunications.webp"
+        "image": "/webp/assets/Industries-page/industries/Telecommunications.webp",
+        "href": "/services/software-development"
       }
     ],
     "architecture": {
@@ -3005,7 +3098,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "FCA Compliance",
           "Phased Migration Plan"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "href": "/industries/banking-finance"
       },
       {
         "industry": "Insurance & Underwriting",
@@ -3017,7 +3111,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "TCO Modeling",
           "Vendor Replacement"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "href": "/industries/banking-finance"
       },
       {
         "industry": "Retail & Consumer Tech",
@@ -3029,7 +3124,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Warehouse Ingest",
           "Peak Readiness"
         ],
-        "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+        "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+        "href": "/industries/retail-ecommerce"
       },
       {
         "industry": "Public Sector & Education",
@@ -3041,7 +3137,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Cloud Migration Plan",
           "Vendor Consolidation"
         ],
-        "image": "/webp/assets/Industries-page/industries/Government-and-Public-Sector.webp"
+        "image": "/webp/assets/Industries-page/industries/Government-and-Public-Sector.webp",
+        "href": "/industries/education"
       }
     ],
     "architecture": {
@@ -3133,7 +3230,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Multi-Region Resiliency",
         "Direct Connect / ExpressRoute"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -3145,7 +3243,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Cold Vault Archival",
         "KMS Encryption at Rest"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -3157,7 +3256,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Serverless Edge Routing",
         "FinOps Spot Orchestration"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -3169,7 +3269,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "MQTT Gateway Brokerage",
         "Time-Series Ingestion"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -3259,7 +3360,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Multi-Region Resiliency",
         "Direct Connect / ExpressRoute"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -3271,7 +3373,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Cold Vault Archival",
         "KMS Encryption at Rest"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -3283,7 +3386,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Serverless Edge Routing",
         "FinOps Spot Orchestration"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -3295,7 +3399,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "MQTT Gateway Brokerage",
         "Time-Series Ingestion"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -3385,7 +3490,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Read Replica Warmup",
         "Canary DNS Switching"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -3397,7 +3503,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Data Cleansing & Masking",
         "Azure ExpressRoute BGP"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -3409,7 +3516,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated Image Baking",
         "VPN Interconnect"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -3421,7 +3529,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Local SSD Caching",
         "Cloud Interconnect"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -3511,7 +3620,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Read Replica Warmup",
         "Canary DNS Switching"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -3523,7 +3633,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Data Cleansing & Masking",
         "Azure ExpressRoute BGP"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -3535,7 +3646,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated Image Baking",
         "VPN Interconnect"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -3547,7 +3659,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Local SSD Caching",
         "Cloud Interconnect"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -3637,7 +3750,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Route 53 Latency Routing",
         "Dedicated Direct Connect"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -3649,7 +3763,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Private Link Isolation",
         "Customer Managed Keys"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -3661,7 +3776,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "EKS Cluster Autoscaling",
         "Redis Cluster Sharding"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -3673,7 +3789,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Anthos Edge Clusters",
         "BigQuery Ingestion VPC"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -3763,7 +3880,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Route 53 Latency Routing",
         "Dedicated Direct Connect"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -3775,7 +3893,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Private Link Isolation",
         "Customer Managed Keys"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -3787,7 +3906,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "EKS Cluster Autoscaling",
         "Redis Cluster Sharding"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -3799,7 +3919,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Anthos Edge Clusters",
         "BigQuery Ingestion VPC"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -3889,7 +4010,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Defender for Cloud",
         "Log Analytics Workspace"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -3901,7 +4023,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "APIM OAuth2 Gateway",
         "Azure Key Vault HSM"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -3913,7 +4036,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Azure Functions Triggers",
         "Azure Front Door"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -3925,7 +4049,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Stream Analytics",
         "Power BI Embedded"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -4015,7 +4140,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Defender for Cloud",
         "Log Analytics Workspace"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -4027,7 +4153,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "APIM OAuth2 Gateway",
         "Azure Key Vault HSM"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -4039,7 +4166,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Azure Functions Triggers",
         "Azure Front Door"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -4051,7 +4179,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Stream Analytics",
         "Power BI Embedded"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -4141,7 +4270,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "AWS Lambda Provisioned",
         "Amazon SageMaker Serverless"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -4153,7 +4283,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "AWS WAF Bot Control",
         "AWS KMS Dedicated HSM"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -4165,7 +4296,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Aurora Serverless v2",
         "ElastiCache Cluster"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -4177,7 +4309,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "AWS Step Functions",
         "Amazon S3 Lakehouse"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -4267,7 +4400,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "AWS Lambda Provisioned",
         "Amazon SageMaker Serverless"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -4279,7 +4413,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "AWS WAF Bot Control",
         "AWS KMS Dedicated HSM"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -4291,7 +4426,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Aurora Serverless v2",
         "ElastiCache Cluster"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -4303,7 +4439,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "AWS Step Functions",
         "Amazon S3 Lakehouse"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -4393,7 +4530,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "VPC Service Controls",
         "Cloud Key Management Service"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -4405,7 +4543,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Cloud Healthcare API",
         "Customer-Managed KMS"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -4417,7 +4556,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Cloud Bigtable NoSQL",
         "Global HTTPS Load Balancer"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -4429,7 +4569,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Workload Identity",
         "Managed Prometheus"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -4519,7 +4660,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "VPC Service Controls",
         "Cloud Key Management Service"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -4531,7 +4673,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Cloud Healthcare API",
         "Customer-Managed KMS"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -4543,7 +4686,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Cloud Bigtable NoSQL",
         "Global HTTPS Load Balancer"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -4555,7 +4699,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Workload Identity",
         "Managed Prometheus"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -4645,7 +4790,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "KMS Key Rotation Verification",
         "Subnet Microsegmentation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -4657,7 +4803,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Private Endpoint Isolation",
         "Privileged Identity Management"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -4669,7 +4816,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Dynamic Rate Limiting",
         "mTLS Ingress Gateways"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -4681,7 +4829,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Sigstore / Cosign Signing",
         "Admission Controller Gates"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -4771,7 +4920,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "KMS Key Rotation Verification",
         "Subnet Microsegmentation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -4783,7 +4933,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Private Endpoint Isolation",
         "Privileged Identity Management"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -4795,7 +4946,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Dynamic Rate Limiting",
         "mTLS Ingress Gateways"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -4807,7 +4959,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Sigstore / Cosign Signing",
         "Admission Controller Gates"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -4897,7 +5050,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated Cluster Recovery",
         "Runbook Automation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -4909,7 +5063,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "High-Availability RDS",
         "Audit Compliance Vaults"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -4921,7 +5076,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Live War-Room SRE",
         "Redis Cache Monitoring"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -4933,7 +5089,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated Log Scrubbing",
         "Runbook Orchestration"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -5023,7 +5180,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated Cluster Recovery",
         "Runbook Automation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -5035,7 +5193,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "High-Availability RDS",
         "Audit Compliance Vaults"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -5047,7 +5206,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Live War-Room SRE",
         "Redis Cache Monitoring"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -5059,7 +5219,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated Log Scrubbing",
         "Runbook Orchestration"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -5149,7 +5310,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Tagging Enforcement",
         "Unit Cost per Transaction"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -5161,7 +5323,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Lifecycle Transition Rules",
         "Glacier Deep Archive"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -5173,7 +5336,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "EKS Scheduled Scaling",
         "Spot Fleet Dev Clusters"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -5185,7 +5349,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Slot Reservation Sizing",
         "Warehouse Auto-Suspend"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -5275,7 +5440,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Tagging Enforcement",
         "Unit Cost per Transaction"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -5287,7 +5453,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Lifecycle Transition Rules",
         "Glacier Deep Archive"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -5299,7 +5466,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "EKS Scheduled Scaling",
         "Spot Fleet Dev Clusters"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -5311,7 +5479,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Slot Reservation Sizing",
         "Warehouse Auto-Suspend"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -5401,7 +5570,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated SAST Gates",
         "Jira / ServiceNow Sync"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -5413,7 +5583,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated Test Reporting",
         "Immutable Artifact Storage"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -5425,7 +5596,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Self-Hosted K8s Runners",
         "Matrix Test Parallelization"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -5437,7 +5609,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "OTA Canary Rollouts",
         "Firmware Delta Packaging"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -5527,7 +5700,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated SAST Gates",
         "Jira / ServiceNow Sync"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -5539,7 +5713,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated Test Reporting",
         "Immutable Artifact Storage"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -5551,7 +5726,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Self-Hosted K8s Runners",
         "Matrix Test Parallelization"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -5563,7 +5739,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "OTA Canary Rollouts",
         "Firmware Delta Packaging"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -5653,7 +5830,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Crossplane Cloud Resources",
         "Automated Compliance Badging"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -5665,7 +5843,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Synthetic Data Mocking",
         "Auto-Tear-Down Sandboxes"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -5677,7 +5856,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "AWS Crossplane Compositions",
         "Terraform Cloud Provider"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -5689,7 +5869,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "OpenAPI Spec Registration",
         "DORA Metrics Scorecards"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -5779,7 +5960,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Crossplane Cloud Resources",
         "Automated Compliance Badging"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -5791,7 +5973,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Synthetic Data Mocking",
         "Auto-Tear-Down Sandboxes"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -5803,7 +5986,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "AWS Crossplane Compositions",
         "Terraform Cloud Provider"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -5815,7 +5999,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "OpenAPI Spec Registration",
         "DORA Metrics Scorecards"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -5905,7 +6090,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated State Locking",
         "Terratest Automated Harness"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -5917,7 +6103,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Tfsec Static Analysis",
         "Customer-Managed HSM Keys"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -5929,7 +6116,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Atlantis Pull-Request Automation",
         "Cross-Region Reconstitution"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -5941,7 +6129,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "GitOps Synchronisation",
         "Edge Hardware Abstraction"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -6031,7 +6220,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated State Locking",
         "Terratest Automated Harness"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -6043,7 +6233,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Tfsec Static Analysis",
         "Customer-Managed HSM Keys"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -6055,7 +6246,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Atlantis Pull-Request Automation",
         "Cross-Region Reconstitution"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -6067,7 +6259,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "GitOps Synchronisation",
         "Edge Hardware Abstraction"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -6157,7 +6350,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Kyverno Admission Controls",
         "Automated Node Rolling Updates"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -6169,7 +6363,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Volcano Batch Scheduling",
         "Workload Identity Isolation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -6181,7 +6376,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Karpenter Spot Provisioning",
         "Pod Disruption Budgets"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -6193,7 +6389,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Multi-Cluster Mesh",
         "GitOps Config Governance"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -6283,7 +6480,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Kyverno Admission Controls",
         "Automated Node Rolling Updates"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -6295,7 +6493,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Volcano Batch Scheduling",
         "Workload Identity Isolation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -6307,7 +6506,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Karpenter Spot Provisioning",
         "Pod Disruption Budgets"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -6319,7 +6519,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Multi-Cluster Mesh",
         "GitOps Config Governance"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -6409,7 +6610,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Cosign Admission Control",
         "Automated Penetration Scans"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -6421,7 +6623,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Snyk Dependency Scanning",
         "HashiCorp Vault Secrets"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -6433,7 +6636,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "TruffleHog CI Gate",
         "AWS Secret Manager Rotation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -6445,7 +6649,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Trivy Container Scanner",
         "Air-Gapped Vault Sync"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -6535,7 +6740,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Cosign Admission Control",
         "Automated Penetration Scans"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -6547,7 +6753,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Snyk Dependency Scanning",
         "HashiCorp Vault Secrets"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -6559,7 +6766,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "TruffleHog CI Gate",
         "AWS Secret Manager Rotation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -6571,7 +6779,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Trivy Container Scanner",
         "Air-Gapped Vault Sync"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -6661,7 +6870,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated Release Freezes",
         "Chaos Zone Simulation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -6673,7 +6883,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Multi-Region RTO Automation",
         "Blameless Post-Mortems"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -6685,7 +6896,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Database Failover Testing",
         "Downstream Degraded Modes"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -6697,7 +6909,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Message Queue Replay",
         "PagerDuty Routing"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -6787,7 +7000,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated Release Freezes",
         "Chaos Zone Simulation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -6799,7 +7013,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Multi-Region RTO Automation",
         "Blameless Post-Mortems"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -6811,7 +7026,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Database Failover Testing",
         "Downstream Degraded Modes"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -6823,7 +7039,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Message Queue Replay",
         "PagerDuty Routing"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -6913,7 +7130,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Canary Metric Thresholds",
         "Automated Rollback"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -6925,7 +7143,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Parallel Shadow Ingestion",
         "Diagnostic Accuracy Metrics"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -6937,7 +7156,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Sticky Session Draining",
         "Synthetic Cart Validation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -6949,7 +7169,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Latency Deviation Triggers",
         "GitOps Tag Automation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -7039,7 +7260,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Canary Metric Thresholds",
         "Automated Rollback"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -7051,7 +7273,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Parallel Shadow Ingestion",
         "Diagnostic Accuracy Metrics"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -7063,7 +7286,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Sticky Session Draining",
         "Synthetic Cart Validation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -7075,7 +7299,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Latency Deviation Triggers",
         "GitOps Tag Automation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -7165,7 +7390,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Grafana Tempo Backend",
         "PII Redaction Rules"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -7177,7 +7403,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Prometheus High Availability",
         "Real-Time Alert Routing"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -7189,7 +7416,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Core Web Vitals Metrics",
         "Synthetic User Canaries"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -7201,7 +7429,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Prometheus Edge Scraping",
         "Grafana Unified Alerting"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -7291,7 +7520,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Grafana Tempo Backend",
         "PII Redaction Rules"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -7303,7 +7533,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Prometheus High Availability",
         "Real-Time Alert Routing"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -7315,7 +7546,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Core Web Vitals Metrics",
         "Synthetic User Canaries"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -7327,7 +7559,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Prometheus Edge Scraping",
         "Grafana Unified Alerting"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -7417,7 +7650,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Privilege Escalation Mapping",
         "Regulatory Evidence Package"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -7429,7 +7663,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Medical Device VLAN Audit",
         "Cryptographic Key Storage"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -7441,7 +7676,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "POS Network Segmentation",
         "API Exposure Audits"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -7453,7 +7689,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "SCADA Firewall Rules",
         "Air-Gap Network Verification"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -7543,7 +7780,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Privilege Escalation Mapping",
         "Regulatory Evidence Package"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -7555,7 +7793,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Medical Device VLAN Audit",
         "Cryptographic Key Storage"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -7567,7 +7806,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "POS Network Segmentation",
         "API Exposure Audits"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -7579,7 +7819,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "SCADA Firewall Rules",
         "Air-Gap Network Verification"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -7669,7 +7910,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Privilege Escalation Mapping",
         "Regulatory Evidence Package"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -7681,7 +7923,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Medical Device VLAN Audit",
         "Cryptographic Key Storage"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -7693,7 +7936,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "POS Network Segmentation",
         "API Exposure Audits"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -7705,7 +7949,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "SCADA Firewall Rules",
         "Air-Gap Network Verification"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -7795,7 +8040,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated Kernel Livepatching",
         "ServiceNow Vulnerability Sync"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -7807,7 +8053,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "CISA KEV Integration",
         "Scheduled Maintenance Gates"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -7819,7 +8066,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Canary Node Rotation",
         "Automated Smoke Verification"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -7831,7 +8079,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Snort / Suricata IPS Rules",
         "Deep Packet Inspection"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -7921,7 +8170,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated Kernel Livepatching",
         "ServiceNow Vulnerability Sync"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -7933,7 +8183,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "CISA KEV Integration",
         "Scheduled Maintenance Gates"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -7945,7 +8196,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Canary Node Rotation",
         "Automated Smoke Verification"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -7957,7 +8209,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Snort / Suricata IPS Rules",
         "Deep Packet Inspection"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -8047,7 +8300,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated Kernel Livepatching",
         "ServiceNow Vulnerability Sync"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -8059,7 +8313,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "CISA KEV Integration",
         "Scheduled Maintenance Gates"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -8071,7 +8326,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Canary Node Rotation",
         "Automated Smoke Verification"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -8083,7 +8339,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Snort / Suricata IPS Rules",
         "Deep Packet Inspection"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -8173,7 +8430,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "BOLA / IDOR Testing",
         "Cryptographic Token Validation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -8185,7 +8443,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "SSL Certificate Pinning",
         "Biometric Authentication Bypass"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -8197,7 +8456,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Pass-the-Hash Simulation",
         "EDR Detection Validation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -8209,7 +8469,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Container Breakout Testing",
         "IAM Metadata Shielding"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -8299,7 +8560,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "BOLA / IDOR Testing",
         "Cryptographic Token Validation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -8311,7 +8573,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "SSL Certificate Pinning",
         "Biometric Authentication Bypass"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -8323,7 +8586,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Pass-the-Hash Simulation",
         "EDR Detection Validation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -8335,7 +8599,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Container Breakout Testing",
         "IAM Metadata Shielding"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -8425,7 +8690,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "SOAR Automated Playbook",
         "Memory Forensic Dump"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -8437,7 +8703,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "WAF Bot Mitigation",
         "Identity Protection Alerts"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -8449,7 +8716,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated Session Invalidation",
         "IP Geolocation Anomaly"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -8461,7 +8729,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Zeek Network Telemetry",
         "Firewall Block Orchestration"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -8551,7 +8820,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "SOAR Automated Playbook",
         "Memory Forensic Dump"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -8563,7 +8833,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "WAF Bot Mitigation",
         "Identity Protection Alerts"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -8575,7 +8846,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated Session Invalidation",
         "IP Geolocation Anomaly"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -8587,7 +8859,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Zeek Network Telemetry",
         "Firewall Block Orchestration"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -8677,7 +8950,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Conditional Access Enforcement",
         "MAM Device Compliance"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -8689,7 +8963,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Approval Workflow Routing",
         "Privilege Session Auditing"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -8701,7 +8976,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated Token Invalidation",
         "Third-Party SaaS Audit"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -8713,7 +8989,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "HashiCorp Vault Dynamic Secrets",
         "Service Principal Pruning"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -8803,7 +9080,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Conditional Access Enforcement",
         "MAM Device Compliance"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -8815,7 +9093,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Approval Workflow Routing",
         "Privilege Session Auditing"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -8827,7 +9106,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated Token Invalidation",
         "Third-Party SaaS Audit"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -8839,7 +9119,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "HashiCorp Vault Dynamic Secrets",
         "Service Principal Pruning"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -8929,7 +9210,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "KMS Customer Keys",
         "Private Link Isolation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -8941,7 +9223,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Pod Security Standards",
         "Cilium Network Policy"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -8953,7 +9236,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "GraphQL Rate Limiting",
         "mTLS Backend Verification"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -8965,7 +9249,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Admission Controller Gates",
         "Trivy Registry Scans"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -9055,7 +9340,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "KMS Customer Keys",
         "Private Link Isolation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -9067,7 +9353,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Pod Security Standards",
         "Cilium Network Policy"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -9079,7 +9366,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "GraphQL Rate Limiting",
         "mTLS Backend Verification"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -9091,7 +9379,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Admission Controller Gates",
         "Trivy Registry Scans"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -9181,7 +9470,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Policy Management Portals",
         "Access Review Automation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -9193,7 +9483,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "DPIA Risk Assessments",
         "Encryption Verification"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -9205,7 +9496,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Tokenization Architecture",
         "ASV Quarterly Scanning"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -9217,7 +9509,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "MFA Enforcement",
         "Software Vulnerability Mitigation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -9307,7 +9600,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Policy Management Portals",
         "Access Review Automation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -9319,7 +9613,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "DPIA Risk Assessments",
         "Encryption Verification"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -9331,7 +9626,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Tokenization Architecture",
         "ASV Quarterly Scanning"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -9343,7 +9639,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "MFA Enforcement",
         "Software Vulnerability Mitigation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -9433,7 +9730,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Device Health Validation",
         "Zero Lateral Traversal"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -9445,7 +9743,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "VLAN Microsegmentation",
         "Strict Ingress White-Listing"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -9457,7 +9756,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Session Recording",
         "Zero Public Bastion Ports"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -9469,7 +9769,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Granular URL Authorization",
         "Time-Bound Access Passes"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -9559,7 +9860,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Device Health Validation",
         "Zero Lateral Traversal"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -9571,7 +9873,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "VLAN Microsegmentation",
         "Strict Ingress White-Listing"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -9583,7 +9886,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Session Recording",
         "Zero Public Bastion Ports"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -9595,7 +9899,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Granular URL Authorization",
         "Time-Bound Access Passes"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -9686,7 +9991,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "gRPC Distributed Core",
         "Immutable Audit Ledger"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -9698,7 +10004,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Role-Based Access Control",
         "End-to-End Encryption"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -9710,7 +10017,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Kafka Event Streams",
         "Multi-Region Read Replicas"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -9722,7 +10030,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Linear Programming Solver",
         "ERP REST/GraphQL Adapters"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -9812,7 +10121,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "gRPC Distributed Core",
         "Immutable Audit Ledger"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -9824,7 +10134,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Role-Based Access Control",
         "End-to-End Encryption"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -9836,7 +10147,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Kafka Event Streams",
         "Multi-Region Read Replicas"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -9848,7 +10160,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Linear Programming Solver",
         "ERP REST/GraphQL Adapters"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -9938,7 +10251,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Canvas Financial Charting",
         "Strict FIDO2 WebAuthn"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -9950,7 +10264,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "WCAG 2.2 AA Accessibility",
         "Automated NHS OAuth"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -9962,7 +10277,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Edge Image Optimization",
         "Optimistic Cart Mutations"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -9974,7 +10290,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "IndexedDB Offline Cache",
         "Barcode Scanner Web APIs"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -10064,7 +10381,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Canvas Financial Charting",
         "Strict FIDO2 WebAuthn"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -10076,7 +10394,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "WCAG 2.2 AA Accessibility",
         "Automated NHS OAuth"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -10088,7 +10407,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Edge Image Optimization",
         "Optimistic Cart Mutations"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -10100,7 +10420,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "IndexedDB Offline Cache",
         "Barcode Scanner Web APIs"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -10190,7 +10511,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Certificate Pinning",
         "Biometric Quick-Pay"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -10202,7 +10524,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Local Encrypted SQLite",
         "Emergency Push Notification"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -10214,7 +10537,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Camera Barcode SDK",
         "Geofence Beacon Alerts"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -10226,7 +10550,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "High-Resolution Image Annotation",
         "Rugged Device Optimization"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -10316,7 +10641,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Certificate Pinning",
         "Biometric Quick-Pay"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -10328,7 +10654,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Local Encrypted SQLite",
         "Emergency Push Notification"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -10340,7 +10667,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Camera Barcode SDK",
         "Geofence Beacon Alerts"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -10352,7 +10680,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "High-Resolution Image Annotation",
         "Rugged Device Optimization"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -10442,7 +10771,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Customer-Managed KMS",
         "Automated Audit Logs"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -10454,7 +10784,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Tenant KMS Keys",
         "HIPAA Access Auditing"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -10466,7 +10797,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Redis Quota Throttling",
         "Tenant Fair-Share Queues"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -10478,7 +10810,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Temporal Workflow Engine",
         "Multi-Org Administration"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -10568,7 +10901,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Customer-Managed KMS",
         "Automated Audit Logs"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -10580,7 +10914,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Tenant KMS Keys",
         "HIPAA Access Auditing"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -10592,7 +10927,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Redis Quota Throttling",
         "Tenant Fair-Share Queues"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -10604,7 +10940,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Temporal Workflow Engine",
         "Multi-Org Administration"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -10694,7 +11031,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "mTLS Client Certificates",
         "OAuth2 Token Introspection"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -10706,7 +11044,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Strict Patient Identity Verification",
         "HIPAA Audit Logging"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -10718,7 +11057,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Distributed Redis Rate Limiter",
         "Idempotency Keys"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -10730,7 +11070,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Kafka Event Streaming",
         "Automatic Error Quarantine"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -10820,7 +11161,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "mTLS Client Certificates",
         "OAuth2 Token Introspection"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -10832,7 +11174,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Strict Patient Identity Verification",
         "HIPAA Audit Logging"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -10844,7 +11187,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Distributed Redis Rate Limiter",
         "Idempotency Keys"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -10856,7 +11200,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Kafka Event Streaming",
         "Automatic Error Quarantine"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -10946,7 +11291,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Debezium Change Data Capture",
         "Database-Per-Service"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -10958,7 +11304,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Circuit Breaker Fallbacks",
         "Istio Traffic Shaping"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -10970,7 +11317,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "gRPC Binary Protocol",
         "Redis Query Materialization"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -10982,7 +11330,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Local State Persistence",
         "Async Message Queues"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -11072,7 +11421,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Debezium Change Data Capture",
         "Database-Per-Service"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -11084,7 +11434,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Circuit Breaker Fallbacks",
         "Istio Traffic Shaping"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -11096,7 +11447,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "gRPC Binary Protocol",
         "Redis Query Materialization"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -11108,7 +11460,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Local State Persistence",
         "Async Message Queues"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -11198,7 +11551,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Credit Rule Engine",
         "Next.js Clean UX"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -11210,7 +11564,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Patient Engagement Metrics",
         "Interactive Assessment UI"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -11222,7 +11577,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Instant Mobile Checkout",
         "Real-Time Chat Broker"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -11234,7 +11590,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Emissions Calculation Engine",
         "Interactive Reporting Charts"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -11324,7 +11681,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Credit Rule Engine",
         "Next.js Clean UX"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -11336,7 +11694,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Patient Engagement Metrics",
         "Interactive Assessment UI"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -11348,7 +11707,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Instant Mobile Checkout",
         "Real-Time Chat Broker"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -11360,7 +11720,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Emissions Calculation Engine",
         "Interactive Reporting Charts"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -11450,7 +11811,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Go Microservices",
         "Mainframe CDC Sync"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -11462,7 +11824,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "FHIR Data Models",
         "Automated Regression Suite"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -11474,7 +11837,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Stateless Service Extraction",
         "Circuit Breaker Protection"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -11486,7 +11850,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "MQTT Event Streaming",
         "Containerized Edge Deployment"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -11576,7 +11941,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Go Microservices",
         "Mainframe CDC Sync"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -11588,7 +11954,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "FHIR Data Models",
         "Automated Regression Suite"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -11600,7 +11967,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Stateless Service Extraction",
         "Circuit Breaker Protection"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -11612,7 +11980,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "MQTT Event Streaming",
         "Containerized Edge Deployment"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -11702,7 +12071,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Target Operating Model",
         "FCA Regulatory Alignment"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -11714,7 +12084,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Interoperability Standards",
         "Data Governance Framework"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -11726,7 +12097,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Customer 360 Strategy",
         "Cloud POS Modernization"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -11738,7 +12110,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Operational Technology Integration",
         "Value Realization Matrix"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -11828,7 +12201,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Target Operating Model",
         "FCA Regulatory Alignment"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -11840,7 +12214,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Interoperability Standards",
         "Data Governance Framework"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -11852,7 +12227,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Customer 360 Strategy",
         "Cloud POS Modernization"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -11864,7 +12240,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Operational Technology Integration",
         "Value Realization Matrix"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -11954,7 +12331,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated Credit Scoring API",
         "Document Digital Ingest"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -11966,7 +12344,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "FHIR Standards Alignment",
         "Zero-Downtime Data Migration"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -11978,7 +12357,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Real-Time Cloud Inventory",
         "Offline Sync Engine"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -11990,7 +12370,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Kafka Event Mesh",
         "Automated Fleet Telemetry"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -12080,7 +12461,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated Credit Scoring API",
         "Document Digital Ingest"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -12092,7 +12474,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "FHIR Standards Alignment",
         "Zero-Downtime Data Migration"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -12104,7 +12487,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Real-Time Cloud Inventory",
         "Offline Sync Engine"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -12116,7 +12500,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Kafka Event Mesh",
         "Automated Fleet Telemetry"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -12206,7 +12591,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "OCR Financial Verification",
         "Human-in-the-Loop Review"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -12218,7 +12604,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Clinical Document Parsing",
         "Automated EHR Ingestion"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -12230,7 +12617,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "ERP Accounts Payable Sync",
         "Discrepancy Exception Alerts"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -12242,7 +12630,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated Customs API",
         "Shipping Manifest Sync"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -12332,7 +12721,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "OCR Financial Verification",
         "Human-in-the-Loop Review"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -12344,7 +12734,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Clinical Document Parsing",
         "Automated EHR Ingestion"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -12356,7 +12747,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "ERP Accounts Payable Sync",
         "Discrepancy Exception Alerts"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -12368,7 +12760,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated Customs API",
         "Shipping Manifest Sync"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -12458,7 +12851,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated Merchant Ingest",
         "FCA Compliance Auditing"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -12470,7 +12864,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "FHIR Data Ingestion",
         "Automated Insurer Gateways"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -12482,7 +12877,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Carrier Webhook Integration",
         "Instant Stripe Refund Triggers"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -12494,7 +12890,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "PLM Systems Integration",
         "Automated Compliance Ledger"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -12584,7 +12981,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated Merchant Ingest",
         "FCA Compliance Auditing"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -12596,7 +12994,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "FHIR Data Ingestion",
         "Automated Insurer Gateways"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -12608,7 +13007,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Carrier Webhook Integration",
         "Instant Stripe Refund Triggers"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -12620,7 +13020,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "PLM Systems Integration",
         "Automated Compliance Ledger"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -12710,7 +13111,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Instant Virtual Card Issuance",
         "Frictionless Mobile UX"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -12722,7 +13124,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Secure In-App Chat",
         "Automated Recovery Check-ins"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -12734,7 +13137,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Real-Time Personalization",
         "In-Store Digital Integration"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -12746,7 +13150,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Real-Time Stock Query",
         "One-Click Reordering"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -12836,7 +13241,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Instant Virtual Card Issuance",
         "Frictionless Mobile UX"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -12848,7 +13254,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Secure In-App Chat",
         "Automated Recovery Check-ins"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -12860,7 +13267,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Real-Time Personalization",
         "In-Store Digital Integration"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -12872,7 +13280,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Real-Time Stock Query",
         "One-Click Reordering"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -12962,7 +13371,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Shadow Transaction Validation",
         "Strangler Fig Routing"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -12974,7 +13384,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Secure Cloud Database",
         "HIPAA Data Migration"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -12986,7 +13397,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Kafka Event Bridge",
         "Phased Feature Cutover"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -12998,7 +13410,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "MQTT Streaming Mesh",
         "Edge Kubernetes Deployment"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -13088,7 +13501,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Shadow Transaction Validation",
         "Strangler Fig Routing"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -13100,7 +13514,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Secure Cloud Database",
         "HIPAA Data Migration"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -13112,7 +13527,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Kafka Event Bridge",
         "Phased Feature Cutover"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -13124,7 +13540,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "MQTT Streaming Mesh",
         "Edge Kubernetes Deployment"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -13214,7 +13631,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Continuous Delivery Governance",
         "Value Stream Optimization"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -13226,7 +13644,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Agile Squad Enablement",
         "Digital Regulatory Tracking"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -13238,7 +13657,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Weekly Cadence Sprints",
         "Cross-Functional Inventory Squads"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -13250,7 +13670,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Kanban Pull Systems",
         "Real-Time Telemetry Standups"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -13340,7 +13761,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Continuous Delivery Governance",
         "Value Stream Optimization"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -13352,7 +13774,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Agile Squad Enablement",
         "Digital Regulatory Tracking"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -13364,7 +13787,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Weekly Cadence Sprints",
         "Cross-Functional Inventory Squads"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -13376,7 +13800,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Kanban Pull Systems",
         "Real-Time Telemetry Standups"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -13466,7 +13891,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Hands-on Branch Bootcamps",
         "Champion Support Networks"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -13478,7 +13904,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Role-Specific Clinical Modules",
         "Real-Time Floor Support"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -13490,7 +13917,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Store Gamification",
         "Adoption Analytics Tracking"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -13502,7 +13930,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Union Leadership Engagement",
         "Instant Feedback Channels"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -13592,7 +14021,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Hands-on Branch Bootcamps",
         "Champion Support Networks"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -13604,7 +14034,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Role-Specific Clinical Modules",
         "Real-Time Floor Support"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -13616,7 +14047,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Store Gamification",
         "Adoption Analytics Tracking"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -13628,7 +14060,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Union Leadership Engagement",
         "Instant Feedback Channels"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -13718,7 +14151,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Column-Level Masking",
         "Automated Lineage Tracking"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -13730,7 +14164,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Self-Service SQL Sandboxes",
         "Secure Lakehouse Compute"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -13742,7 +14177,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Customer 360 Aggregation",
         "Automated Cost Governance"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -13754,7 +14190,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Time-Series Ingestion",
         "Automated Tiered Storage"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -13844,7 +14281,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Column-Level Masking",
         "Automated Lineage Tracking"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -13856,7 +14294,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Self-Service SQL Sandboxes",
         "Secure Lakehouse Compute"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -13868,7 +14307,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Customer 360 Aggregation",
         "Automated Cost Governance"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -13880,7 +14320,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Time-Series Ingestion",
         "Automated Tiered Storage"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -13970,7 +14411,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Dynamic Column Masking",
         "Time-Travel Audit Recovery"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -13982,7 +14424,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Clustered Column Indices",
         "BI Engine Acceleration"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -13994,7 +14437,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Auto-Suspend Virtual Warehouses",
         "Materialized Views"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -14006,7 +14450,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated SQL Transpilation",
         "Cross-Region Read Sharing"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -14096,7 +14541,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Dynamic Column Masking",
         "Time-Travel Audit Recovery"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -14108,7 +14554,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Clustered Column Indices",
         "BI Engine Acceleration"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -14120,7 +14567,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Auto-Suspend Virtual Warehouses",
         "Materialized Views"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -14132,7 +14580,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated SQL Transpilation",
         "Cross-Region Read Sharing"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -14222,7 +14671,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Point-in-Time Time Travel",
         "Encrypted S3 Vaults"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -14234,7 +14684,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Trino Distributed SQL",
         "Automated Compaction Jobs"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -14246,7 +14697,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Structured Streaming Ingest",
         "Z-Order Clustering"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -14258,7 +14710,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Databricks Auto Loader",
         "Unity Catalog Governance"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -14348,7 +14801,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Point-in-Time Time Travel",
         "Encrypted S3 Vaults"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -14360,7 +14814,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Trino Distributed SQL",
         "Automated Compaction Jobs"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -14372,7 +14827,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Structured Streaming Ingest",
         "Z-Order Clustering"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -14384,7 +14840,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Databricks Auto Loader",
         "Unity Catalog Governance"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -14474,7 +14931,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Airflow DAG Orchestration",
         "Idempotent Replay Gates"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -14486,7 +14944,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Airbyte Custom Connectors",
         "Automated Schema Tests"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -14498,7 +14957,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated Currency FX Ingest",
         "Great Expectations Gate"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -14510,7 +14970,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated Schema Evolution",
         "Data Lineage Tracking"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -14600,7 +15061,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Airflow DAG Orchestration",
         "Idempotent Replay Gates"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -14612,7 +15074,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Airbyte Custom Connectors",
         "Automated Schema Tests"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -14624,7 +15087,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated Currency FX Ingest",
         "Great Expectations Gate"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -14636,7 +15100,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated Schema Evolution",
         "Data Lineage Tracking"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -14726,7 +15191,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Sliding Time Windows",
         "Sub-Millisecond Kafka Topics"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -14738,7 +15204,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Kafka Schema Registry",
         "Zero-Loss Replication"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -14750,7 +15217,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Redis Distributed Locks",
         "Real-Time Stock Streaming"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -14762,7 +15230,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Edge Kafka Gateways",
         "Time-Series Anomaly Detection"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -14852,7 +15321,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Sliding Time Windows",
         "Sub-Millisecond Kafka Topics"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -14864,7 +15334,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Kafka Schema Registry",
         "Zero-Loss Replication"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -14876,7 +15347,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Redis Distributed Locks",
         "Real-Time Stock Streaming"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -14888,7 +15360,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Edge Kafka Gateways",
         "Time-Series Anomaly Detection"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -14978,7 +15451,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated Quarantine Tables",
         "FCA Compliance Signoff"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -14990,7 +15464,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated Physician Alerts",
         "HIPAA Lineage Audit"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -15002,7 +15477,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Pricing Circuit Breakers",
         "Automated Catalog Rollback"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -15014,7 +15490,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Time-Series Freshness Checks",
         "Automated Sensor Health Tagging"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -15104,7 +15581,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated Quarantine Tables",
         "FCA Compliance Signoff"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -15116,7 +15594,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated Physician Alerts",
         "HIPAA Lineage Audit"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -15128,7 +15607,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Pricing Circuit Breakers",
         "Automated Catalog Rollback"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -15140,7 +15620,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Time-Series Freshness Checks",
         "Automated Sensor Health Tagging"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -15230,7 +15711,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "PRA SCV Compliance",
         "Real-Time CRM Synchronization"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -15242,7 +15724,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Deterministic NHS Matching",
         "Strict Patient Privacy"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -15254,7 +15737,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Attribute Normalisation",
         "Multi-Channel Catalog Sync"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -15266,7 +15750,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "DUNS Number Verification",
         "ERP Master Data Sync"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -15356,7 +15841,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "PRA SCV Compliance",
         "Real-Time CRM Synchronization"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -15368,7 +15854,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Deterministic NHS Matching",
         "Strict Patient Privacy"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -15380,7 +15867,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Attribute Normalisation",
         "Multi-Channel Catalog Sync"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -15392,7 +15880,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "DUNS Number Verification",
         "ERP Master Data Sync"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -15482,7 +15971,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Broadcast Hash Joins",
         "Parquet ZSTD Compression"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -15494,7 +15984,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Hail Genomic Library",
         "Dynamic Cluster Autoscaling"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -15506,7 +15997,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "HNSW Index Partitioning",
         "Low-Latency GPU Inference"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -15518,7 +16010,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Parquet Partition Pruning",
         "Apache Ranger Security"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -15608,7 +16101,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Broadcast Hash Joins",
         "Parquet ZSTD Compression"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -15620,7 +16114,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Hail Genomic Library",
         "Dynamic Cluster Autoscaling"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -15632,7 +16127,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "HNSW Index Partitioning",
         "Low-Latency GPU Inference"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -15644,7 +16140,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Parquet Partition Pruning",
         "Apache Ranger Security"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -15734,7 +16231,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Dynamic OTP Bypass Mocking",
         "Allure Test Reporting"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -15746,7 +16244,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Role-Based Permission Tests",
         "Visual Regression Scans"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -15758,7 +16257,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Payment Gateway Sandboxing",
         "Visual Checkout Snapshots"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -15770,7 +16270,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Cypress Component Testing",
         "Automated Seed Database Reset"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -15860,7 +16361,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Dynamic OTP Bypass Mocking",
         "Allure Test Reporting"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -15872,7 +16374,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Role-Based Permission Tests",
         "Visual Regression Scans"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -15884,7 +16387,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Payment Gateway Sandboxing",
         "Visual Checkout Snapshots"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -15896,7 +16400,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Cypress Component Testing",
         "Automated Seed Database Reset"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -15986,7 +16491,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "P99 Latency Benchmarks",
         "Connection Pool Saturation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -15998,7 +16504,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Memory Leak Soak Testing",
         "Pod Autoscaling Validation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -16010,7 +16517,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Cart Checkout Concurrency",
         "Redis Cache Warmup"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -16022,7 +16530,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Partition Throughput Tuning",
         "Broker Resource Saturation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -16112,7 +16621,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "P99 Latency Benchmarks",
         "Connection Pool Saturation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -16124,7 +16634,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Memory Leak Soak Testing",
         "Pod Autoscaling Validation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -16136,7 +16647,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Cart Checkout Concurrency",
         "Redis Cache Warmup"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -16148,7 +16660,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Partition Throughput Tuning",
         "Broker Resource Saturation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -16238,7 +16751,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "BOLA / IDOR Assertions",
         "Automated Token Invalidation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -16250,7 +16764,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "SQL Injection Verification",
         "Audit Trail Verification"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -16262,7 +16777,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Price Parameter Manipulation",
         "CSRF Token Validation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -16274,7 +16790,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Account Lockout Verification",
         "TLS Cipher Suite Audit"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -16364,7 +16881,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "BOLA / IDOR Assertions",
         "Automated Token Invalidation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -16376,7 +16894,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "SQL Injection Verification",
         "Audit Trail Verification"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -16388,7 +16907,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Price Parameter Manipulation",
         "CSRF Token Validation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -16400,7 +16920,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Account Lockout Verification",
         "TLS Cipher Suite Audit"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -16490,7 +17011,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Consumer-Driven Contracts",
         "Strict Payload Validation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -16502,7 +17024,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Mock Patient Records",
         "WireMock Service Virtualization"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -16514,7 +17037,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Can-I-Deploy Automation",
         "Backward Compatibility"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -16526,7 +17050,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "JSON Schema Assertions",
         "Webhook Event Verification"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -16616,7 +17141,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Consumer-Driven Contracts",
         "Strict Payload Validation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -16628,7 +17154,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Mock Patient Records",
         "WireMock Service Virtualization"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -16640,7 +17167,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Can-I-Deploy Automation",
         "Backward Compatibility"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -16652,7 +17180,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "JSON Schema Assertions",
         "Webhook Event Verification"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -16742,7 +17271,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Real Device Grid Testing",
         "PIN Security Testing"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -16754,7 +17284,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Font Scaling & Dynamic Type",
         "Bluetooth Connection Testing"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -16766,7 +17297,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Camera Barcode Recognition",
         "App Cold-Start Benchmarks"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -16778,7 +17310,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Physical Key Event Handling",
         "Offline Storage Sync"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -16868,7 +17401,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Real Device Grid Testing",
         "PIN Security Testing"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -16880,7 +17414,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Font Scaling & Dynamic Type",
         "Bluetooth Connection Testing"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -16892,7 +17427,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Camera Barcode Recognition",
         "App Cold-Start Benchmarks"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -16904,7 +17440,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Physical Key Event Handling",
         "Offline Storage Sync"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -16994,7 +17531,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Multi-Tier Approval Verification",
         "FCA Regulatory Checks"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -17006,7 +17544,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Clinician Role Permutations",
         "Audit Trail Logging"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -17018,7 +17557,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Tax & Duty Calculations",
         "Multi-Currency Cart Verification"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -17030,7 +17570,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Inventory Threshold Verification",
         "Production Scheduling Gates"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -17120,7 +17661,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Multi-Tier Approval Verification",
         "FCA Regulatory Checks"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -17132,7 +17674,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Clinician Role Permutations",
         "Audit Trail Logging"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -17144,7 +17687,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Tax & Duty Calculations",
         "Multi-Currency Cart Verification"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -17156,7 +17700,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Inventory Threshold Verification",
         "Production Scheduling Gates"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -17246,7 +17791,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Parallelized Regression Runners",
         "Audited Approval Logs"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -17258,7 +17804,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Ephemeral Test Environments",
         "Automated Compliance Badging"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -17270,7 +17817,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Test Impact Analysis",
         "Flaky Test Auto-Quarantine"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -17282,7 +17830,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "CI/CD Firmware Gates",
         "Automated Release Candidate Tagging"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -17372,7 +17921,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Parallelized Regression Runners",
         "Audited Approval Logs"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -17384,7 +17934,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Ephemeral Test Environments",
         "Automated Compliance Badging"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -17396,7 +17947,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Test Impact Analysis",
         "Flaky Test Auto-Quarantine"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -17408,7 +17960,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "CI/CD Firmware Gates",
         "Automated Release Candidate Tagging"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -17498,7 +18051,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "BDD Gherkin Implementation",
         "Automated Synthetic Banking Data"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -17510,7 +18064,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Requirements Traceability",
         "Automated Test Auditing"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -17522,7 +18077,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Component Mocking",
         "Fast Unit Assertions"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -17534,7 +18090,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Telemetry Load Emulation",
         "PII-Free Test Environments"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -17624,7 +18181,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "BDD Gherkin Implementation",
         "Automated Synthetic Banking Data"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare & Life Sciences",
@@ -17636,7 +18194,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Requirements Traceability",
         "Automated Test Auditing"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail & E-Commerce",
@@ -17648,7 +18207,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Component Mocking",
         "Fast Unit Assertions"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing & Supply Chain",
@@ -17660,7 +18220,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Telemetry Load Emulation",
         "PII-Free Test Environments"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -17750,7 +18311,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Compliance Guardrails",
         "TCO Reduction"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare and Life Sciences",
@@ -17762,7 +18324,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Information Governance",
         "Zero-Trust Data"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail and E-Commerce",
@@ -17774,7 +18337,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Cart Performance",
         "CDN Edge Delivery"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing",
@@ -17786,7 +18350,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Edge Gateways",
         "Predictive Telemetry"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -17876,7 +18441,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Compliance Guardrails",
         "TCO Reduction"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare and Life Sciences",
@@ -17888,7 +18454,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Information Governance",
         "Zero-Trust Data"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail and E-Commerce",
@@ -17900,7 +18467,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Cart Performance",
         "CDN Edge Delivery"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing",
@@ -17912,7 +18480,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Edge Gateways",
         "Predictive Telemetry"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -18002,7 +18571,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Resilient Ledger",
         "PRA Compliance"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare and Life Sciences",
@@ -18014,7 +18584,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "FHIR Schema Registry",
         "Zero-Loss Auditing"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail and E-Commerce",
@@ -18026,7 +18597,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Distributed Data",
         "Sub-15ms Latency"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing",
@@ -18038,7 +18610,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Azure IoT Hub",
         "Industrial Telemetry"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -18128,7 +18701,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Resilient Ledger",
         "PRA Compliance"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare and Life Sciences",
@@ -18140,7 +18714,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "FHIR Schema Registry",
         "Zero-Loss Auditing"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail and E-Commerce",
@@ -18152,7 +18727,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Distributed Data",
         "Sub-15ms Latency"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing",
@@ -18164,7 +18740,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Azure IoT Hub",
         "Industrial Telemetry"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -18254,7 +18831,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "AWS Control Tower",
         "KMS Encryption"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare and Life Sciences",
@@ -18266,7 +18844,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Hybrid Burst",
         "Cost-Cap Automation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail and E-Commerce",
@@ -18278,7 +18857,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Spot Instance Arbitrage",
         "Idle Waste Pruning"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing",
@@ -18290,7 +18870,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "ExpressRoute Connectivity",
         "Automated DR"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -18380,7 +18961,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "AWS Control Tower",
         "KMS Encryption"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare and Life Sciences",
@@ -18392,7 +18974,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Hybrid Burst",
         "Cost-Cap Automation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail and E-Commerce",
@@ -18404,7 +18987,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Spot Instance Arbitrage",
         "Idle Waste Pruning"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing",
@@ -18416,7 +19000,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "ExpressRoute Connectivity",
         "Automated DR"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -18506,7 +19091,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Data Sovereignty",
         "Explainable AI"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare and Life Sciences",
@@ -18518,7 +19104,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Semantic Chunking",
         "Doctor-in-the-Loop"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail and E-Commerce",
@@ -18530,7 +19117,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Customer Graph",
         "Real-Time Inventory"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing",
@@ -18542,7 +19130,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Edge Inference",
         "ERP Integration"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -18632,7 +19221,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Data Sovereignty",
         "Explainable AI"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare and Life Sciences",
@@ -18644,7 +19234,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Semantic Chunking",
         "Doctor-in-the-Loop"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail and E-Commerce",
@@ -18656,7 +19247,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Customer Graph",
         "Real-Time Inventory"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing",
@@ -18668,7 +19260,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Edge Inference",
         "ERP Integration"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -18758,7 +19351,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "DORA Digital Resilience",
         "Cryptographic HSMs"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare and Life Sciences",
@@ -18770,7 +19364,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "DSP Toolkit",
         "Conditional Access"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail and E-Commerce",
@@ -18782,7 +19377,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Tokenisation",
         "Cardholder Isolation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing",
@@ -18794,7 +19390,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "OT Microsegmentation",
         "Anomaly Detection"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -18884,7 +19481,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "DORA Digital Resilience",
         "Cryptographic HSMs"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare and Life Sciences",
@@ -18896,7 +19494,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "DSP Toolkit",
         "Conditional Access"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail and E-Commerce",
@@ -18908,7 +19507,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Tokenisation",
         "Cardholder Isolation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing",
@@ -18920,7 +19520,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "OT Microsegmentation",
         "Anomaly Detection"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -19010,7 +19611,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Open Banking APIs",
         "Automated Underwriting"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare and Life Sciences",
@@ -19022,7 +19624,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Telehealth Video",
         "EHR Sync"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail and E-Commerce",
@@ -19034,7 +19637,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Real-Time Inventory",
         "Click-and-Collect"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing",
@@ -19046,7 +19650,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "ERP Connector",
         "Dynamic Pricing"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -19136,7 +19741,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Open Banking APIs",
         "Automated Underwriting"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare and Life Sciences",
@@ -19148,7 +19754,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Telehealth Video",
         "EHR Sync"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail and E-Commerce",
@@ -19160,7 +19767,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Real-Time Inventory",
         "Click-and-Collect"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing",
@@ -19172,7 +19780,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "ERP Connector",
         "Dynamic Pricing"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -19262,7 +19871,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Code Due Diligence",
         "Scalability Modeling"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare and Life Sciences",
@@ -19274,7 +19884,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Treasury Business Case",
         "Digital Health"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail and E-Commerce",
@@ -19286,7 +19897,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Logistics IT",
         "Vendor Consolidation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing",
@@ -19298,7 +19910,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "OEE Benchmarking",
         "CapEx Phasing"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -19388,7 +20001,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Code Due Diligence",
         "Scalability Modeling"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare and Life Sciences",
@@ -19400,7 +20014,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Treasury Business Case",
         "Digital Health"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail and E-Commerce",
@@ -19412,7 +20027,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Logistics IT",
         "Vendor Consolidation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing",
@@ -19424,7 +20040,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "OEE Benchmarking",
         "CapEx Phasing"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -19514,7 +20131,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Memory Profiling",
         "Zero-Lock Concurrency"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare and Life Sciences",
@@ -19526,7 +20144,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "SaMD Compliance",
         "Static Code Verification"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail and E-Commerce",
@@ -19538,7 +20157,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Database Lock Contention",
         "Cache Warmup"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing",
@@ -19550,7 +20170,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Dead Code Removal",
         "Build Acceleration"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -19640,7 +20261,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Memory Profiling",
         "Zero-Lock Concurrency"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare and Life Sciences",
@@ -19652,7 +20274,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "SaMD Compliance",
         "Static Code Verification"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail and E-Commerce",
@@ -19664,7 +20287,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Database Lock Contention",
         "Cache Warmup"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing",
@@ -19676,7 +20300,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Dead Code Removal",
         "Build Acceleration"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -19766,7 +20391,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Encrypted Laptops",
         "Sub-15m SLA"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare and Life Sciences",
@@ -19778,7 +20404,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Medical Isolation",
         "24/7 Helpdesk"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail and E-Commerce",
@@ -19790,7 +20417,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Store Network SLA",
         "Rapid Replacement"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing",
@@ -19802,7 +20430,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Active Directory",
         "Zero-Downtime Patching"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -19892,7 +20521,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Encrypted Laptops",
         "Sub-15m SLA"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare and Life Sciences",
@@ -19904,7 +20534,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Medical Isolation",
         "24/7 Helpdesk"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail and E-Commerce",
@@ -19916,7 +20547,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Store Network SLA",
         "Rapid Replacement"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing",
@@ -19928,7 +20560,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Active Directory",
         "Zero-Downtime Patching"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -20018,7 +20651,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Low-Latency SAN",
         "Microsecond Telemetry"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare and Life Sciences",
@@ -20030,7 +20664,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "SAN Tiering",
         "HIPAA/Caldicott Hardening"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail and E-Commerce",
@@ -20042,7 +20677,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Redundant Switching",
         "Fast Recovery"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing",
@@ -20054,7 +20690,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "MES Availability",
         "Industrial Patching"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -20144,7 +20781,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Low-Latency SAN",
         "Microsecond Telemetry"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare and Life Sciences",
@@ -20156,7 +20794,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "SAN Tiering",
         "HIPAA/Caldicott Hardening"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail and E-Commerce",
@@ -20168,7 +20807,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Redundant Switching",
         "Fast Recovery"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing",
@@ -20180,7 +20820,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "MES Availability",
         "Industrial Patching"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -20270,7 +20911,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "FCA Resilience",
         "Zero Downtime"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare and Life Sciences",
@@ -20282,7 +20924,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Continuous FinOps",
         "Audit-Ready Logs"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail and E-Commerce",
@@ -20294,7 +20937,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "BigQuery Telemetry",
         "Peak Traffic Defense"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing",
@@ -20306,7 +20950,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Kinesis Streams",
         "Automated Node Healing"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -20396,7 +21041,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "FCA Resilience",
         "Zero Downtime"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare and Life Sciences",
@@ -20408,7 +21054,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Continuous FinOps",
         "Audit-Ready Logs"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail and E-Commerce",
@@ -20420,7 +21067,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "BigQuery Telemetry",
         "Peak Traffic Defense"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing",
@@ -20432,7 +21080,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Kinesis Streams",
         "Automated Node Healing"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -20522,7 +21171,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Release Gates",
         "Audit-Ready CI/CD"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare and Life Sciences",
@@ -20534,7 +21184,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Synthetic Mocking",
         "HIPAA Guardrails"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail and E-Commerce",
@@ -20546,7 +21197,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Just-In-Time Compute",
         "Flash Sale Resiliency"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing",
@@ -20558,7 +21210,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Cross-Compilation",
         "Canary Rollouts"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -20648,7 +21301,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Release Gates",
         "Audit-Ready CI/CD"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare and Life Sciences",
@@ -20660,7 +21314,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Synthetic Mocking",
         "HIPAA Guardrails"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail and E-Commerce",
@@ -20672,7 +21327,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Just-In-Time Compute",
         "Flash Sale Resiliency"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing",
@@ -20684,7 +21340,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Cross-Compilation",
         "Canary Rollouts"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -20774,7 +21431,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Credential Defense",
         "Sub-5m Triage"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare and Life Sciences",
@@ -20786,7 +21444,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Ransomware Defense",
         "Hospital Workstations"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail and E-Commerce",
@@ -20798,7 +21457,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "WAF Rules Engine",
         "Checkout Security"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing",
@@ -20810,7 +21470,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Sentinel SIEM",
         "Rogue Tool Detection"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -20900,7 +21561,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Credential Defense",
         "Sub-5m Triage"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare and Life Sciences",
@@ -20912,7 +21574,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Ransomware Defense",
         "Hospital Workstations"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail and E-Commerce",
@@ -20924,7 +21587,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "WAF Rules Engine",
         "Checkout Security"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing",
@@ -20936,7 +21600,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Sentinel SIEM",
         "Rogue Tool Detection"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -21026,7 +21691,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Sub-15m L3 Response",
         "Transaction Profiling"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare and Life Sciences",
@@ -21038,7 +21704,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "High Concurrency",
         "24/7 Health Desk"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail and E-Commerce",
@@ -21050,7 +21717,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Stripe Integration",
         "Fast Bug Remediation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing",
@@ -21062,7 +21730,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Warehouse Zero-Downtime",
         "Scanner Integrations"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -21152,7 +21821,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Sub-15m L3 Response",
         "Transaction Profiling"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare and Life Sciences",
@@ -21164,7 +21834,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "High Concurrency",
         "24/7 Health Desk"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail and E-Commerce",
@@ -21176,7 +21847,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Stripe Integration",
         "Fast Bug Remediation"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing",
@@ -21188,7 +21860,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Warehouse Zero-Downtime",
         "Scanner Integrations"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -21278,7 +21951,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Zero-Data Loss",
         "Point-in-Time Recovery"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare and Life Sciences",
@@ -21290,7 +21964,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "TDE Encryption",
         "Caldicott Data Auditing"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail and E-Commerce",
@@ -21302,7 +21977,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Aurora MySQL Replicas",
         "Peak Concurrency"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing",
@@ -21314,7 +21990,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated Compression",
         "High-Throughput Ingestion"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -21404,7 +22081,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Zero-Data Loss",
         "Point-in-Time Recovery"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare and Life Sciences",
@@ -21416,7 +22094,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "TDE Encryption",
         "Caldicott Data Auditing"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail and E-Commerce",
@@ -21428,7 +22107,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Aurora MySQL Replicas",
         "Peak Concurrency"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing",
@@ -21440,7 +22120,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Automated Compression",
         "High-Throughput Ingestion"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -21530,7 +22211,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Payment Latency",
         "Error Budgets"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare and Life Sciences",
@@ -21542,7 +22224,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "SMS Gateway Alerts",
         "Patient Portal"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail and E-Commerce",
@@ -21554,7 +22237,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Grafana Cloud",
         "Checkout Funnel"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing",
@@ -21566,7 +22250,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Anomaly Detection",
         "Fleet Heartbeats"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -21656,7 +22341,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Payment Latency",
         "Error Budgets"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare and Life Sciences",
@@ -21668,7 +22354,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "SMS Gateway Alerts",
         "Patient Portal"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail and E-Commerce",
@@ -21680,7 +22367,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Grafana Cloud",
         "Checkout Funnel"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing",
@@ -21692,7 +22380,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Anomaly Detection",
         "Fleet Heartbeats"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -21782,7 +22471,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Sub-5m Response",
         "Trading Systems"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare and Life Sciences",
@@ -21794,7 +22484,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Patient Care Priority",
         "Zero System Stoppage"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail and E-Commerce",
@@ -21806,7 +22497,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Checkout Triage",
         "Instant Resolution"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing",
@@ -21818,7 +22510,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Factory Plant Network",
         "Rapid Hardware Replacement"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {
@@ -21908,7 +22601,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Sub-5m Response",
         "Trading Systems"
       ],
-      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp"
+      "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+      "href": "/industries/banking-finance"
     },
     {
       "industry": "Healthcare and Life Sciences",
@@ -21920,7 +22614,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Patient Care Priority",
         "Zero System Stoppage"
       ],
-      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp"
+      "image": "/webp/assets/Industries-page/industries/Healthcare-and-Life-Sciences.webp",
+      "href": "/industries/healthcare-life-sciences"
     },
     {
       "industry": "Retail and E-Commerce",
@@ -21932,7 +22627,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Checkout Triage",
         "Instant Resolution"
       ],
-      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp"
+      "image": "/webp/assets/Industries-page/industries/Retail-and-E-Commerce.webp",
+      "href": "/industries/retail-ecommerce"
     },
     {
       "industry": "Manufacturing",
@@ -21944,7 +22640,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
         "Factory Plant Network",
         "Rapid Hardware Replacement"
       ],
-      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp"
+      "image": "/webp/assets/Industries-page/industries/Manufacturing.webp",
+      "href": "/industries/manufacturing"
     }
   ],
   "architecture": {

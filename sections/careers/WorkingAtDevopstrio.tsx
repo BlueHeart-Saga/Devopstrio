@@ -36,7 +36,7 @@ export function WorkingAtDevopstrio() {
                 </p>
 
                 <p className="text-zinc-300 text-base sm:text-lg font-normal leading-relaxed">
-                  All official Devopstrio job postings are shared only on our official website (<span className="text-rose-400 font-semibold">devopstrio.com/careers</span>) and verified recruitment platforms.
+                  All official Devopstrio job postings are shared only on our official website (<span className="text-rose-400 font-semibold">devopstrio.co.uk/careers</span>) and verified recruitment platforms.
                 </p>
 
                 <div className="space-y-4">

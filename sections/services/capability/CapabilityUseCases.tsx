@@ -212,7 +212,7 @@ export function CapabilityUseCases({
               const desc = item.desc;
               const bullets = isCustom ? item.focusAreas : (item.bulletsMap[serviceSlug] || defaultBullets);
               const image = item.image;
-              const href = isCustom ? `/industries/${item.industry.toLowerCase().replace(/[^a-z0-9]+/g, '-')}` : `/industries/${item.slug}`;
+              const href = item.href;
 
               return (
                 <div
