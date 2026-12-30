@@ -64,7 +64,7 @@ export function OurStorySection() {
           </span>
 
           <h2 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-tight">
-            Engineering Better <span className="text-[#E11D48]">Digital Futures</span>
+            Engineering Better <span className="text-rose-500">Digital Futures</span>
           </h2>
 
           <p className="text-base sm:text-lg md:text-xl text-zinc-300 max-w-2xl mx-auto font-normal">

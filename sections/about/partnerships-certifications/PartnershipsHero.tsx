@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { ShieldCheck, ArrowDown } from "lucide-react";
 
@@ -66,50 +67,42 @@ export function PartnershipsHero() {
             Built for what&apos;s next.
           </motion.p>
 
-          {/* Partner Logos Strip - Clean Monochrome & Floating Without Stray Line */}
+          {/* Partner logos: official marks, each linking to its partnership page */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="flex flex-wrap items-center gap-5 sm:gap-7 pt-2 sm:pt-3"
+            className="flex flex-wrap items-center gap-x-6 gap-y-5 pt-2 sm:gap-x-7 sm:pt-3"
           >
-            {/* AWS - Crisp & Clean */}
-            <div className="flex items-center gap-1.5 text-zinc-300 hover:text-white transition-colors cursor-pointer group">
-              <span className="font-bold text-base sm:text-lg tracking-tight lowercase font-sans text-zinc-300 group-hover:text-white transition-colors">
-                aws
-              </span>
-              <svg className="w-4 h-2 text-zinc-400 group-hover:text-[#ff9900] transition-colors -mb-1" viewBox="0 0 24 10" fill="currentColor">
-                <path d="M2.5 1C8.5 7 15.5 7 21.5 1c.5-.4 1.2.2.8.7C16.5 8.5 7.5 8.5 1.7 1.7c-.4-.5.3-1.1.8-.7z"/>
+            <Link href="/ecosystem/partnerships/aws" className="group flex items-center gap-2.5 rounded-lg transition-opacity hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-4 focus-visible:ring-offset-black">
+              <img src="/assets/Tech_logos/AWS.svg" alt="AWS" width={888} height={521} className="h-8 w-auto sm:h-9" />
+            </Link>
+
+            <span aria-hidden="true" className="hidden h-7 w-px bg-zinc-700 sm:block" />
+
+            <Link href="/ecosystem/partnerships/microsoft" className="group flex items-center gap-2.5 rounded-lg transition-opacity hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-4 focus-visible:ring-offset-black">
+              <svg className="h-6 w-6 sm:h-7 sm:w-7" viewBox="0 0 100 100" aria-hidden="true">
+                <path fill="#F25022" d="M0 0h47.5v47.5H0z" />
+                <path fill="#7FBA00" d="M52.5 0H100v47.5H52.5z" />
+                <path fill="#00A4EF" d="M0 52.5h47.5V100H0z" />
+                <path fill="#FFB900" d="M52.5 52.5H100V100H52.5z" />
               </svg>
-            </div>
+              <span className="whitespace-nowrap text-base font-semibold text-white sm:text-lg">Microsoft</span>
+            </Link>
 
-            <div className="h-4 w-px bg-zinc-800 hidden sm:block" />
+            <span aria-hidden="true" className="hidden h-7 w-px bg-zinc-700 sm:block" />
 
-            {/* Microsoft */}
-            <div className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors cursor-pointer group">
-              <svg className="w-3.5 h-3.5 text-zinc-400 group-hover:text-white transition-colors" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M0 0h11.377v11.377H0zM12.623 0H24v11.377H12.623zM0 12.623h11.377V24H0zM12.623 12.623H24V24H12.623z" />
-              </svg>
-              <span className="text-xs sm:text-sm font-medium tracking-tight text-zinc-400 group-hover:text-white transition-colors">Microsoft</span>
-            </div>
+            <Link href="/ecosystem/partnerships/google-cloud" className="group flex items-center gap-2.5 rounded-lg transition-opacity hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-4 focus-visible:ring-offset-black">
+              <img src="/assets/Tech_logos/Google_Cloud.svg" alt="" width={1001} height={805} className="h-7 w-auto sm:h-8" />
+              <span className="whitespace-nowrap text-base font-semibold text-white sm:text-lg">Google Cloud</span>
+            </Link>
 
-            <div className="h-4 w-px bg-zinc-800 hidden sm:block" />
+            <span aria-hidden="true" className="hidden h-7 w-px bg-zinc-700 sm:block" />
 
-            {/* Google Cloud */}
-            <div className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors cursor-pointer group">
-              <svg className="w-4 h-4 text-zinc-400 group-hover:text-white transition-colors" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM19 18H6c-2.21 0-4-1.79-4-4 0-2.05 1.53-3.76 3.56-3.97l1.07-.11.5-.95C8.08 7.14 9.94 6 12 6c2.62 0 4.88 1.86 5.39 4.43l.3 1.5 1.53.11c1.56.1 2.78 1.41 2.78 2.96 0 1.65-1.35 3-3 3z"/>
-              </svg>
-              <span className="text-xs sm:text-sm font-medium tracking-tight text-zinc-400 group-hover:text-white transition-colors">Google Cloud</span>
-            </div>
-
-            <div className="h-4 w-px bg-zinc-800 hidden sm:block" />
-
-            {/* Enterprise Partners / Security Shield */}
-            <div className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors cursor-pointer group">
-              <ShieldCheck className="w-4 h-4 text-zinc-400 group-hover:text-rose-400 transition-colors" />
-              <span className="text-xs sm:text-sm font-medium tracking-tight text-zinc-400 group-hover:text-white transition-colors">Enterprise Partners</span>
-            </div>
+            <Link href="/ecosystem/partnerships" className="group flex items-center gap-2.5 rounded-lg transition-opacity hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-4 focus-visible:ring-offset-black">
+              <ShieldCheck aria-hidden="true" className="h-6 w-6 text-rose-500 sm:h-7 sm:w-7" />
+              <span className="whitespace-nowrap text-base font-semibold text-white sm:text-lg">Enterprise Partners</span>
+            </Link>
           </motion.div>
 
         </div>

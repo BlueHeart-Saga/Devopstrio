@@ -72,7 +72,7 @@ export const ClientTestimonials = () => {
           {/* Semibold Header, Subtitle Removed */}
           <div className="text-center max-w-3xl mx-auto mb-14">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white font-sans">
-              What Our <span className="text-rose-600 font-semibold">Clients Say</span>
+              What Our <span className="text-rose-500 font-semibold">Clients Say</span>
             </h2>
           </div>
 
@@ -149,7 +149,7 @@ export const ClientTestimonials = () => {
         
         <div className="text-center max-w-3xl mx-auto mb-12">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white font-sans mb-4">
-            Read Reviews, <span className="text-rose-600 font-semibold">Partner with Confidence</span>
+            Read Reviews, <span className="text-rose-500 font-semibold">Partner with Confidence</span>
           </h2>
           
           <div className="flex flex-wrap items-center justify-center gap-3 md:gap-4 text-white mt-4">

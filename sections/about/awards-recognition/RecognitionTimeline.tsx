@@ -83,7 +83,7 @@ export function RecognitionTimeline() {
         <Reveal>
           <div className="mb-14 text-center max-w-4xl mx-auto">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-tight text-white font-sans">
-              A Growing Journey of <span className="text-rose-600 font-semibold">Progress and Recognition</span>
+              A Growing Journey of <span className="text-rose-500 font-semibold">Progress and Recognition</span>
             </h2>
           </div>
         </Reveal>
@@ -99,7 +99,7 @@ export function RecognitionTimeline() {
                     {/* Content Half */}
                     <div className="w-full md:w-1/2 md:px-8 relative">
                       <div className={`flex flex-col ${isEven ? 'md:text-left' : 'md:text-right'}`}>
-                        <span className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-white via-zinc-300 to-zinc-500 mb-2 font-mono drop-shadow-[0_2px_10px_rgba(255,255,255,0.1)]">
+                        <span className="text-white text-4xl sm:text-5xl md:text-6xl font-black tracking-tighter mb-2 font-mono drop-shadow-[0_2px_10px_rgba(255,255,255,0.1)]">
                           {item.year}
                         </span>
                         <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-3 font-sans tracking-tight">

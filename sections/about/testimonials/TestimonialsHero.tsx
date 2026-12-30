@@ -95,7 +95,7 @@ export const TestimonialsHero = () => {
           className="text-4xl sm:text-6xl md:text-7xl lg:text-[76px] font-semibold text-white tracking-tight mb-8 leading-[1.05] max-w-5xl drop-shadow-2xl font-sans"
         >
           Trusted by Leaders <br className="hidden md:block"/>
-          <span className="text-rose-600 font-semibold">Across Global Industries</span>
+          <span className="text-rose-500 font-semibold">Across Global Industries</span>
         </motion.h1>
 
         <motion.p

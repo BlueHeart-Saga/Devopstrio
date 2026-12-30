@@ -33,7 +33,7 @@ export function OperatingModel() {
         <Reveal>
           <div className="mb-6">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-tight text-white font-sans">
-              The Operating Principles <span className="text-rose-600">Behind Our Delivery</span>
+              The Operating Principles <span className="text-rose-500">Behind Our Delivery</span>
             </h2>
           </div>
         </Reveal>

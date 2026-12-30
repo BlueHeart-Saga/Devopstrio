@@ -45,7 +45,7 @@ export function WhatEcosystemEnables() {
         <Reveal>
           <div className="mb-6">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-tight text-white font-sans">
-              What Our Ecosystem <span className="text-rose-600">Enables</span>
+              What Our Ecosystem <span className="text-rose-500">Enables</span>
             </h2>
           </div>
         </Reveal>

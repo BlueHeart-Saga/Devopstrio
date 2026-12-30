@@ -97,7 +97,7 @@ export function SupportFAQ() {
         {/* Top Header */}
         <Reveal className="max-w-3xl mb-14">
           <h2 className="text-3xl md:text-4xl xl:text-5xl font-semibold tracking-tight leading-tight mb-4 text-white font-sans">
-            Frequently asked <span className="bg-gradient-to-r from-rose-500 via-rose-600 to-red-600 bg-clip-text text-transparent font-semibold">questions</span>.
+            Frequently asked <span className="text-rose-500 font-semibold">questions</span>.
           </h2>
         </Reveal>
 

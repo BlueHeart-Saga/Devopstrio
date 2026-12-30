@@ -71,7 +71,7 @@ export function ClientBenefits() {
         <Reveal>
           <div className="mb-12 text-left">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-tight text-white font-sans">
-              What This Means for <span className="text-rose-600">Our Clients</span>
+              What This Means for <span className="text-rose-500">Our Clients</span>
             </h2>
           </div>
         </Reveal>

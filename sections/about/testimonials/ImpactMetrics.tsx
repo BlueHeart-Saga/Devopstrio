@@ -53,7 +53,7 @@ export const ImpactMetrics = () => {
             viewport={{ once: true }}
             className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white font-sans"
           >
-            Outcomes That <span className="text-rose-600 font-semibold">Speak for Themselves</span>
+            Outcomes That <span className="text-rose-500 font-semibold">Speak for Themselves</span>
           </motion.h2>
         </div>
 

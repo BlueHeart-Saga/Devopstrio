@@ -34,7 +34,7 @@ export function WhyRecognitionMatters() {
         <Reveal>
           <div className="mb-8">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-tight text-white font-sans">
-              What Our Recognition Means for <span className="text-rose-600 font-semibold">Clients and Partners</span>
+              What Our Recognition Means for <span className="text-rose-500 font-semibold">Clients and Partners</span>
             </h2>
           </div>
         </Reveal>

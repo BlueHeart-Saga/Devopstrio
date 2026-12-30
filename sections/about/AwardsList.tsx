@@ -451,7 +451,7 @@ export const AwardsList = () => {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 border-b border-zinc-900 pb-6">
           <Reveal>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white font-sans leading-tight">
-              Ecosystem <span className="text-rose-600 font-semibold">Accreditation & Awards</span>
+              Ecosystem <span className="text-rose-500 font-semibold">Accreditation & Awards</span>
             </h2>
           </Reveal>
 

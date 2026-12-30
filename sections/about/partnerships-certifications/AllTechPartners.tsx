@@ -44,7 +44,7 @@ export function AllTechPartners() {
         <Reveal>
           <div className="mb-6">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-tight text-white font-sans">
-              Our Tech <span className="text-rose-600">Partners</span>
+              Our Tech <span className="text-rose-500">Partners</span>
             </h2>
           </div>
         </Reveal>

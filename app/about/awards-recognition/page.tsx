@@ -66,7 +66,7 @@ export default function AwardsRecognitionPage() {
       <AwardsPillars />
 
       {/* AwardsList (Certifications, Compliance, Industry Validation) */}
-      <div className="bg-black border-t border-zinc-900/60">
+      <div id="awards-list" className="scroll-mt-24 bg-black border-t border-zinc-900/60">
         <AwardsList />
       </div>
 

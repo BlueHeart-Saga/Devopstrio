@@ -49,7 +49,7 @@ export const SuccessByService = () => {
             viewport={{ once: true }}
             className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white font-sans"
           >
-            Insights & <span className="text-rose-600 font-semibold">Success Stories</span>
+            Insights & <span className="text-rose-500 font-semibold">Success Stories</span>
           </motion.h2>
         </div>
 

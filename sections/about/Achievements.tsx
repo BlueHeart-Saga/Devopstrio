@@ -76,7 +76,7 @@ export function Achievements() {
          
           <div className="lg:col-span-5">
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-tight text-white font-sans">
-                Driving Technology Transformation Through <span className="text-rose-600 font-semibold">Innovation and Expertise</span>
+                Driving Technology Transformation Through <span className="text-rose-500 font-semibold">Innovation and Expertise</span>
               </h2>
           </div>
 

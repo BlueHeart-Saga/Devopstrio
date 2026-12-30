@@ -46,7 +46,7 @@ export const IndustriesTrust = () => {
               viewport={{ once: true }}
               className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white font-sans"
             >
-              Expertise Across <span className="text-rose-600 font-semibold">Every Sector</span>
+              Expertise Across <span className="text-rose-500 font-semibold">Every Sector</span>
             </motion.h2>
           </div>
 
@@ -100,7 +100,7 @@ export const IndustriesTrust = () => {
               viewport={{ once: true }}
               className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white font-sans"
             >
-              Strategic Partnerships &amp; <span className="text-rose-600 font-semibold">Recognition</span>
+              Strategic Partnerships &amp; <span className="text-rose-500 font-semibold">Recognition</span>
             </motion.h2>
           </div>
 

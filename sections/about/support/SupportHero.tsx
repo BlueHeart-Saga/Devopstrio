@@ -20,13 +20,13 @@ const floatingIcons = [
 
 export const SupportHero = () => {
   return (
-    <section className="relative min-h-[90vh] md:min-h-screen flex items-center justify-center overflow-hidden bg-[#050505] pt-24 pb-12">
+    <section className="relative flex items-center justify-center overflow-hidden bg-[#050505] pb-16 pt-32 md:min-h-screen md:pb-12 md:pt-24">
       {/* Background ambient lighting */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_40%,rgba(255,255,255,0.03),transparent)] pointer-events-none" />
 
-      <div className="w-full max-w-5xl mx-auto relative h-[640px] md:h-[650px] mt-10 md:mt-0">
+      <div className="relative mx-auto w-full max-w-5xl md:h-[650px]">
         
-        {/* Floating Icons (Elliptical U-Shape Curve) */}
+        {/* Tablet and up: icons curve around the text */}
         {floatingIcons.map((item, idx) => (
           <motion.div
             key={idx}
@@ -40,13 +40,11 @@ export const SupportHero = () => {
             }}
             style={{ 
               left: item.left, 
-              // On phones the curve sits below the text instead of around it.
-              ["--top" as string]: item.top,
-              ["--top-mobile" as string]: `${(74 + (parseFloat(item.top) - 20) * 0.28).toFixed(1)}%`,
+              top: item.top,
               width: `clamp(${item.size * 0.5}px, ${(item.size / 10.24).toFixed(2)}vw, ${item.size}px)`,
               aspectRatio: "1 / 1",
             }}
-            className={`absolute top-[var(--top-mobile)] md:top-[var(--top)] -translate-x-1/2 -translate-y-1/2 flex items-center justify-center text-white drop-shadow-2xl`}
+            className="absolute hidden -translate-x-1/2 -translate-y-1/2 items-center justify-center drop-shadow-2xl md:flex"
           >
             <img src={`/webp/assets/About-page/support/social/${item.img}`}
               alt={item.name}
@@ -57,7 +55,7 @@ export const SupportHero = () => {
         ))}
 
         {/* Central Text Content */}
-        <div className="absolute top-[8%] md:top-[12%] left-1/2 -translate-x-1/2 w-full max-w-[90%] md:max-w-2xl text-center z-20 flex flex-col items-center pointer-events-none">
+        <div className="relative z-20 mx-auto flex w-full max-w-[90%] flex-col items-center text-center md:pointer-events-none md:absolute md:left-1/2 md:top-[12%] md:max-w-2xl md:-translate-x-1/2">
           <motion.span
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -83,9 +81,24 @@ export const SupportHero = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-base md:text-[19px] text-zinc-400 max-w-[540px] mx-auto leading-relaxed font-medium"
           >
-            Enterprise support ensures every request lands exactly where it should, no matter the platform or device. Learn more about our <Link href="/services/managed-services" className="text-white hover:underline font-bold">managed services</Link> model.
+            Enterprise support ensures every request lands exactly where it should, no matter the platform or device. Learn more about our <Link href="/services/managed-services" className="pointer-events-auto text-white hover:underline font-bold">managed services</Link> model.
           </motion.p>
         </div>
+
+        {/* Phones: the same icons in two tidy, evenly spaced rows under the text */}
+        <ul aria-hidden="true" className="mx-auto mt-10 flex max-w-[340px] flex-wrap justify-center gap-3 px-4 md:hidden">
+          {floatingIcons.map((item) => (
+            <motion.li
+              key={item.name}
+              initial={{ opacity: 0, scale: 0.6 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ type: "spring", stiffness: 140, damping: 16, delay: item.delay / 2 }}
+              className="flex h-[52px] w-[52px] items-center justify-center rounded-2xl border border-zinc-800 bg-zinc-950"
+            >
+              <img src={`/webp/assets/About-page/support/social/${item.img}`} alt="" className="h-8 w-8 object-contain" />
+            </motion.li>
+          ))}
+        </ul>
 
       </div>
     </section>

@@ -128,7 +128,7 @@ export const CaseStudyHighlights = () => {
         {/* Semibold Header, Subtitle Removed */}
         <div className="text-center max-w-3xl mx-auto mb-10">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white font-sans">
-            Case Studies &amp; <span className="text-rose-600 font-semibold">Highlights</span>
+            Case Studies &amp; <span className="text-rose-500 font-semibold">Highlights</span>
           </h2>
         </div>
 

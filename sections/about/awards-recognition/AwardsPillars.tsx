@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { Reveal } from "@/components/ui/Reveal";
 import { ChevronRight } from "lucide-react";
 
@@ -10,11 +11,11 @@ const pillars = [
     title: "Achievement",
     subtitle: "Milestones That Matter",
     highlights: [
-      "Global Industry Recognition & Finalist Awards",
-      "ISO 9001 & Cyber Essentials Certifications",
-      "Enterprise Cloud & Data Modernization Milestone",
-      "Crown Commercial Service (CCS) Supplier Status",
-      "Multi-Category Technology Excellence Awards"
+      { label: "Global Industry Recognition & Finalist Awards", href: "/insights/awards-milestones" },
+      { label: "ISO 9001 & Cyber Essentials Certifications", href: "/about/partnerships-certifications" },
+      { label: "Enterprise Cloud & Data Modernization Milestone", href: "/services/cloud-services/cloud-migration" },
+      { label: "Crown Commercial Service (CCS) Supplier Status", href: "/industries/government-public-sector" },
+      { label: "Multi-Category Technology Excellence Awards", href: "#awards-list" }
     ]
   },
   {
@@ -22,11 +23,11 @@ const pillars = [
     title: "Excellence",
     subtitle: "Standards We Stand By",
     highlights: [
-      "Zero-Trust Security & Risk Governance Frameworks",
-      "Automated CI/CD & DevSecOps Compliance Protocols",
-      "24/7 Follow-the-Sun SRE Operational Reliability",
-      "Rigorous Software Engineering & QA Protocols",
-      "Certified High-Performance Engineering Talent"
+      { label: "Zero-Trust Security & Risk Governance Frameworks", href: "/services/cybersecurity/zero-trust-architecture" },
+      { label: "Automated CI/CD & DevSecOps Compliance Protocols", href: "/services/devops-automation/devsecops" },
+      { label: "24/7 Follow-the-Sun SRE Operational Reliability", href: "/ecosystem/global-delivery/follow-the-sun-support" },
+      { label: "Rigorous Software Engineering & QA Protocols", href: "/services/qa-testing" },
+      { label: "Certified High-Performance Engineering Talent", href: "/ecosystem/community-talent-network/certification-programs" }
     ]
   },
   {
@@ -34,11 +35,11 @@ const pillars = [
     title: "Impact",
     subtitle: "Recognition That Reflects Our Work",
     highlights: [
-      "Accelerated Time-to-Market & Cost Optimization",
-      "Mission-Critical Multi-Region Cloud Deployments",
-      "High-Throughput Enterprise AI & Data Pipelines",
-      "Trusted Partner to Healthcare & Public Sector",
-      "Long-Term Co-Owned Client Business Growth"
+      { label: "Accelerated Time-to-Market & Cost Optimization", href: "/services/cloud-services/finops-cost-optimization" },
+      { label: "Mission-Critical Multi-Region Cloud Deployments", href: "/services/cloud-services/cloud-architecture" },
+      { label: "High-Throughput Enterprise AI & Data Pipelines", href: "/services/ai-data-innovation" },
+      { label: "Trusted Partner to Healthcare & Public Sector", href: "/industries/healthcare-life-sciences" },
+      { label: "Long-Term Co-Owned Client Business Growth", href: "/about/testimonials" }
     ]
   }
 ];
@@ -108,7 +109,15 @@ export function AwardsPillars() {
                 <div
                   onMouseEnter={() => setActiveHoverId(pillar.id)}
                   onMouseLeave={() => setActiveHoverId(null)}
-                  className={`p-8 md:p-10 flex flex-col justify-between h-full relative transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] min-h-[440px] md:min-h-[480px] cursor-pointer group ${
+                  // Keyboard users open the card by tabbing to it, then reach its links.
+                  tabIndex={0}
+                  role="group"
+                  aria-label={`${pillar.title}: ${pillar.subtitle}`}
+                  onFocus={() => setActiveHoverId(pillar.id)}
+                  onBlur={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget)) setActiveHoverId(null);
+                  }}
+                  className={`p-8 md:p-10 flex flex-col justify-between h-full relative transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] md:min-h-[480px] group focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-rose-500 ${
                     isHovered
                       ? "bg-[#030303] shadow-[0_20px_50px_rgba(0,0,0,0.95)] z-20"
                       : "bg-transparent"
@@ -119,7 +128,7 @@ export function AwardsPillars() {
                     className={`transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                       isHovered
                         ? "translate-y-0 mb-6"
-                        : "translate-y-[120px] md:translate-y-[140px] mb-0"
+                        : "mb-6 md:mb-0 md:translate-y-[140px]"
                     }`}
                   >
                     <div className="mb-2 flex items-baseline justify-between">
@@ -138,28 +147,29 @@ export function AwardsPillars() {
                     </p>
                   </div>
 
-                  {/* Highlights List (Fades in on hover) */}
+                  {/* Highlights List (fades in on hover; always open on phones, which have no hover) */}
                   <div
                     className={`transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                       isHovered
                         ? "opacity-100 translate-y-0 visible"
-                        : "opacity-0 translate-y-8 invisible pointer-events-none"
+                        : "md:invisible md:translate-y-8 md:opacity-0 md:pointer-events-none"
                     }`}
                   >
                     <div className="flex flex-col border-t border-zinc-800/80">
-                      {pillar.highlights.map((item, sIdx) => (
-                        <div
-                          key={sIdx}
-                          className="group/item flex items-center justify-between py-3 border-b border-zinc-800/60 transition-all duration-300 text-sm md:text-base font-medium text-white hover:text-rose-400"
+                      {pillar.highlights.map(({ label, href }, sIdx) => (
+                        <Link
+                          key={label}
+                          href={href}
+                          className="group/item flex items-center justify-between py-3 border-b border-zinc-800/60 transition-all duration-300 text-base font-medium text-white hover:text-rose-400 focus:outline-none focus-visible:text-rose-400"
                           style={{
                             transitionDelay: isHovered ? `${sIdx * 35}ms` : '0ms'
                           }}
                         >
                           <span className="group-hover/item:translate-x-1.5 transition-all duration-300">
-                            {item}
+                            {label}
                           </span>
-                          <ChevronRight className="w-4 h-4 text-zinc-400 group-hover/item:text-rose-500 group-hover/item:translate-x-1 transition-all duration-300 shrink-0 ml-2" />
-                        </div>
+                          <ChevronRight aria-hidden="true" className="w-4 h-4 text-zinc-400 group-hover/item:text-rose-500 group-hover/item:translate-x-1 transition-all duration-300 shrink-0 ml-2" />
+                        </Link>
                       ))}
                     </div>
                   </div>

@@ -32,7 +32,7 @@ export function RecognitionIntro() {
         <Reveal>
           <div className="mb-8">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-tight text-white font-sans">
-              Recognition Is a Reflection of <span className="text-rose-600 font-semibold">Impact, Discipline, and Growth</span>
+              Recognition Is a Reflection of <span className="text-rose-500 font-semibold">Impact, Discipline, and Growth</span>
             </h2>
           </div>
         </Reveal>

@@ -34,7 +34,7 @@ export function RecognitionCategories() {
         <Reveal>
           <div className="mb-8">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-tight text-white font-sans">
-              Recognition Across the Areas <span className="text-rose-600 font-semibold">That Matter Most</span>
+              Recognition Across the Areas <span className="text-rose-500 font-semibold">That Matter Most</span>
             </h2>
           </div>
         </Reveal>

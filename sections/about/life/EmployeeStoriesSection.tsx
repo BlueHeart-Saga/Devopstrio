@@ -2,53 +2,38 @@
 
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Quote, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
+import { altFor, executiveLeaders, isPublishable } from "@/data/leadership";
 
-const stories = [
-  {
-    name: "Sarah Jenkins",
-    role: "Software Engineer",
-    path: "Intern → Software Engineer",
-    image: "/webp/assets/Home-page/client-reviews/image-169.webp",
-    quote: <>"Starting as an intern in the <Link href="/about/global-internship" className="text-rose-500 hover:underline font-bold">internship program</Link>, I was immediately given real-world problems to solve. The mentorship here didn't just teach me how to code better; it taught me how to engineer solutions that scale. Within two years, I was leading my own microservices architecture."</>
-  },
-  {
-    name: "David Chen",
-    role: "Platform Engineer",
-    path: "Developer → Platform Engineer",
-    image: "/webp/assets/Home-page/client-reviews/image-170.webp",
-    quote: <>"Devopstrio recognized my passion for infrastructure early on. They sponsored my Kubernetes certifications and gave me the autonomy to help build our internal developer platform in <Link href="/services/devops-automation" className="text-rose-500 hover:underline font-bold">DevOps automation</Link>. The growth trajectory here is limited only by your ambition."</>
-  },
-  {
-    name: "Priya Sharma",
-    role: "Engineering Team Lead",
-    path: "Associate → Team Lead",
-    image: "/webp/assets/Home-page/client-reviews/image-171.webp",
-    quote: <>"What stands out to me is the culture of ownership. When I proposed a new way to handle our CI/CD pipelines in <Link href="/services/cloud-services" className="text-rose-500 hover:underline font-bold">cloud services</Link>, leadership empowered me to build a team and execute the vision. Now I help others grow in the same way."</>
-  },
-  {
-    name: "Marcus Vance",
-    role: "Principal Cloud Architect",
-    path: "Cloud Specialist → Principal Architect",
-    image: "/webp/assets/Home-page/client-reviews/image-169.webp",
-    quote: <>"The cross-disciplinary collaboration at Devopstrio is unmatched. Working alongside top AI practitioners and SRE teams on enterprise <Link href="/services/ai-modernization" className="text-rose-500 hover:underline font-bold">AI modernization</Link> projects has allowed me to architect resilient systems used by millions daily."</>
-  },
-  {
-    name: "Elena Rostova",
-    role: "AI Operations Lead",
-    path: "AI Specialist → Ops Lead",
-    image: "/webp/assets/Home-page/client-reviews/image-170.webp",
-    quote: <>"From day one, my ideas were listened to with genuine respect. Devopstrio gave me the freedom to pioneer intelligent automated agents in our <Link href="/services/ai-data-innovation" className="text-rose-500 hover:underline font-bold">AI & Data innovation lab</Link>, turning research prototypes into high-performing client products."</>
-  },
-  {
-    name: "Vikram Malhotra",
-    role: "Lead DevSecOps Engineer",
-    path: "Security Analyst → Lead DevSecOps",
-    image: "/webp/assets/Home-page/client-reviews/image-171.webp",
-    quote: <>"Security is embedded into everything we build here. Leadership trusted me to lead zero-trust architecture initiatives across major financial client migrations in <Link href="/services/cybersecurity" className="text-rose-500 hover:underline font-bold">cybersecurity</Link>, making our engineering impact both meaningful and secure."</>
-  }
+/**
+ * Real, approved people only, taken from data/leadership.ts so names, photos and
+ * profiles always match the leadership page. To show employee quotes here, add
+ * words the named person has actually written and approved; never invent them.
+ */
+const DISPLAY_ORDER = [
+  "Rebecca Foster",
+  "Andrew Fleming",
+  "Claire Montgomery",
+  "Siddharth Menon",
+  "Kate Hancock",
+  "Jason Jennings",
+  "Ananya Ranganathan",
+  "Marcus Thorne",
+  "Sofia Bennett",
+  "Stephen Hendry",
+  "Divya Nambiar",
+  "Rajesh Subramanian",
 ];
+
+const orderOf = (name: string) => {
+  const position = DISPLAY_ORDER.indexOf(name);
+  return position === -1 ? DISPLAY_ORDER.length : position;
+};
+
+const people = executiveLeaders
+  .filter((person) => isPublishable(person) && person.image && person.bio)
+  .sort((a, b) => orderOf(a.name) - orderOf(b.name));
 
 export const EmployeeStoriesSection = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -57,24 +42,24 @@ export const EmployeeStoriesSection = () => {
   useEffect(() => {
     if (isHovered) return;
     const interval = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % stories.length);
+      setCurrentIndex((prev) => (prev + 1) % people.length);
     }, 4500);
     return () => clearInterval(interval);
   }, [isHovered]);
 
   const handleNext = () => {
-    setCurrentIndex((prev) => (prev + 1) % stories.length);
+    setCurrentIndex((prev) => (prev + 1) % people.length);
   };
 
   const handlePrev = () => {
-    setCurrentIndex((prev) => (prev - 1 + stories.length) % stories.length);
+    setCurrentIndex((prev) => (prev - 1 + people.length) % people.length);
   };
 
-  // Visible stories slice of 3
-  const visibleStories = [
-    stories[currentIndex],
-    stories[(currentIndex + 1) % stories.length],
-    stories[(currentIndex + 2) % stories.length],
+  // Three people at a time
+  const visiblePeople = [
+    people[currentIndex],
+    people[(currentIndex + 1) % people.length],
+    people[(currentIndex + 2) % people.length],
   ];
 
   return (
@@ -99,14 +84,14 @@ export const EmployeeStoriesSection = () => {
           <div className="flex items-center gap-3 shrink-0">
             <button
               onClick={handlePrev}
-              aria-label="Previous employee stories"
+              aria-label="Previous people"
               className="w-11 h-11 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-300 hover:text-white hover:border-rose-500/50 hover:bg-zinc-800 transition-all duration-300 cursor-pointer"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
             <button
               onClick={handleNext}
-              aria-label="Next employee stories"
+              aria-label="Next people"
               className="w-11 h-11 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-300 hover:text-white hover:border-rose-500/50 hover:bg-zinc-800 transition-all duration-300 cursor-pointer"
             >
               <ChevronRight className="w-5 h-5" />
@@ -114,7 +99,7 @@ export const EmployeeStoriesSection = () => {
           </div>
         </div>
 
-        {/* Stories Grid */}
+        {/* People Grid */}
         <div 
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
@@ -122,36 +107,27 @@ export const EmployeeStoriesSection = () => {
         >
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <AnimatePresence mode="popLayout">
-              {visibleStories.map((story, idx) => (
-                <motion.div
-                  key={`${story.name}-${(currentIndex + idx) % stories.length}`}
+              {visiblePeople.map((person) => (
+                <motion.article
+                  key={person.id}
                   initial={{ opacity: 0, x: 25 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -25 }}
                   transition={{ duration: 0.45, ease: "easeOut" }}
-                  className="bg-zinc-900/40 border border-zinc-800/80 rounded-3xl p-8 sm:p-9 hover:bg-zinc-900/90 hover:border-rose-500/40 transition-all duration-500 relative group flex flex-col justify-between shadow-xl"
+                  className="group flex h-full flex-col overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-950/70 transition-colors duration-300 hover:border-rose-500/40"
                 >
-                  <Quote className="absolute top-8 right-8 text-zinc-800/60 w-12 h-12 group-hover:text-rose-500/20 transition-colors" />
-                  
-                  <div>
-                    {/* Employee Bio Header */}
-                    <div className="flex items-center gap-4 mb-7">
-                      <img src={story.image}
-                        alt={story.name}
-                        className="w-16 h-16 rounded-2xl object-cover border-2 border-zinc-800 group-hover:border-rose-500/50 transition-colors shrink-0 shadow-md"
+                  <div className="aspect-[4/3] w-full overflow-hidden bg-zinc-900">
+                    <img src={person.image}
+                      alt={altFor(person)}
+                      className="block h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                       loading="lazy" />
-                      <div>
-                        <h3 className="text-white font-semibold text-xl tracking-tight leading-tight">{story.name}</h3>
-                        
-                      </div>
-                    </div>
-
-                    {/* Quote Body */}
-                    <p className="text-zinc-300 text-base sm:text-lg leading-relaxed relative z-10 font-semibold italic font-sans">
-                      {story.quote}
-                    </p>
                   </div>
-                </motion.div>
+                  <div className="flex flex-1 flex-col p-6 lg:p-7">
+                    <h3 className="text-xl font-semibold leading-tight tracking-tight text-white lg:text-2xl">{person.name}</h3>
+                    <p className="mt-1.5 text-[15px] font-medium leading-snug text-rose-400">{person.title}</p>
+                    <p className="mt-4 text-base leading-relaxed text-zinc-300 lg:text-[17px]">{person.bio}</p>
+                  </div>
+                </motion.article>
               ))}
             </AnimatePresence>
           </div>
@@ -159,11 +135,11 @@ export const EmployeeStoriesSection = () => {
 
         {/* Pagination Dots */}
         <div className="flex justify-center items-center gap-2.5 mt-12">
-          {stories.map((_, i) => (
+          {people.map((_, i) => (
             <button
               key={i}
               onClick={() => setCurrentIndex(i)}
-              aria-label={`Go to story ${i + 1}`}
+              aria-label={`Go to person ${i + 1}`}
               className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                 currentIndex === i
                   ? "w-8 bg-rose-500 shadow-[0_0_12px_rgba(244,63,94,0.6)]"
@@ -171,6 +147,16 @@ export const EmployeeStoriesSection = () => {
               }`}
             />
           ))}
+        </div>
+
+        <div className="mt-8 flex justify-center">
+          <Link
+            href="/about/leadership-team"
+            className="group inline-flex items-center gap-2 text-base font-semibold text-rose-500 transition-colors hover:text-rose-400"
+          >
+            Meet the whole team
+            <ArrowRight size={17} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
+          </Link>
         </div>
 
       </div>

@@ -283,26 +283,8 @@ export const LeadershipEnterpriseShowcase = () => {
           </motion.div>
         </div>
 
-        {/* Controls: Progress Indicator (Left) + Next/Prev Arrows (Right) */}
-        <div className="mt-8 flex items-center justify-between gap-6">
-          <div className="flex-1 max-w-xs h-1 bg-zinc-800/80 rounded-full relative overflow-hidden" aria-hidden>
-            <motion.div
-              key={`${index}-${isPaused}`}
-              className="absolute inset-y-0 left-0 bg-rose-500 rounded-full"
-              initial={{ width: 0 }}
-              animate={{ width: isPaused || reduceMotion ? 0 : "100%" }}
-              transition={{ duration: AUTOPLAY_MS / 1000, ease: "linear" }}
-            />
-            <div
-              className="absolute inset-y-0 bg-rose-500/50 rounded-full transition-all duration-500"
-              style={{
-                left: `${(index / (maxIndex + 1)) * 100}%`,
-                width: `${100 / (maxIndex + 1)}%`,
-                opacity: isPaused ? 1 : 0,
-              }}
-            />
-          </div>
-
+        {/* Controls: Next/Prev Arrows */}
+        <div className="mt-8 flex justify-end">
           <div className="flex items-center gap-3">
             {[
               { fn: prev, label: "Previous slide", Icon: ArrowLeft },

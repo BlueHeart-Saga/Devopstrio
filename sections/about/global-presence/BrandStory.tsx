@@ -26,7 +26,7 @@ export function BrandStory() {
 
                 <h2 className="text-3xl md:text-4xl xl:text-5xl font-semibold leading-tight tracking-tight mb-6 font-sans">
                   Global in Reach.
-                  <span className="block text-[#E11D48] mt-1.5">
+                  <span className="block text-rose-500 mt-1.5">
                     Grounded in Purpose.
                   </span>
                 </h2>

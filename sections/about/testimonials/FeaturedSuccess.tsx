@@ -127,7 +127,7 @@ export const FeaturedSuccess = () => {
         {/* Centered Semibold Header, Subtitle Removed */}
         <div className="text-center max-w-3xl mx-auto mb-14">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white font-sans">
-            Hear From Our <span className="text-rose-600 font-semibold">Customers</span>
+            Hear From Our <span className="text-rose-500 font-semibold">Customers</span>
           </h2>
         </div>
 

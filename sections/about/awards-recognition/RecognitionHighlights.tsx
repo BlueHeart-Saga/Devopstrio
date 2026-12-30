@@ -19,7 +19,7 @@ export function RecognitionHighlights() {
         <Reveal>
           <div className="mb-8">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-tight text-white font-sans">
-              Highlights from Our <span className="text-rose-600 font-semibold">Recognition Journey</span>
+              Highlights from Our <span className="text-rose-500 font-semibold">Recognition Journey</span>
             </h2>
           </div>
         </Reveal>
