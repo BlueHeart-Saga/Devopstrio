@@ -1,17 +1,51 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { X, MessageSquare, Mic, Send, Image as ImageIcon, Search, Home, User, ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { X, MessageSquare, Mic, Send, Search, Home, ArrowUpRight, FileText } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+
+interface EchoLink {
+  title: string;
+  href: string;
+  desc?: string;
+  kind: "page" | "article";
+}
+
+interface Message {
+  role: "user" | "bot";
+  text: string;
+  links?: EchoLink[];
+}
+
+const HELP_LINKS: EchoLink[] = [
+  { title: "Contact our team", href: "/contact", kind: "page" },
+  { title: "Browse all services", href: "/services", kind: "page" },
+];
+
+const VOICE_ERRORS: Record<string, string> = {
+  "not-allowed": "Microphone access is blocked. Allow it in your browser's site settings, then try again.",
+  "service-not-allowed": "Microphone access is blocked. Allow it in your browser's site settings, then try again.",
+  "audio-capture": "No microphone was found. Please check it's connected.",
+  "no-speech": "I didn't hear anything. Tap the microphone and try again.",
+  network: "Voice search needs an internet connection. Please try again.",
+};
 
 export function FloatingChatbot() {
   const [isOpen, setIsOpen] = useState(false);
-  const [view, setView] = useState<"home" | "chat" | "voice" | "search" | "lens">("home");
+  const [view, setView] = useState<"home" | "chat" | "voice">("home");
 
   // Chat state
-  const [messages, setMessages] = useState<{ role: "user" | "bot"; text: string }[]>([]);
+  const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const [isSearching, setIsSearching] = useState(false);
+
+  // Voice state
+  const recognitionRef = useRef<any>(null);
+  const [isListening, setIsListening] = useState(false);
+  const [voiceText, setVoiceText] = useState("");
+  const [voiceError, setVoiceError] = useState("");
+  const chatScrollRef = useRef<HTMLDivElement>(null);
   
   // Recent Searches State
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
@@ -70,7 +104,7 @@ export function FloatingChatbot() {
       if (saved) {
         setRecentSearches(JSON.parse(saved));
       } else {
-        setRecentSearches(["Optimize AWS infrastructure best practices", "Modern DevOps & Platform Engineering solutions"]);
+        setRecentSearches(["Cloud migration services", "DevOps and platform engineering"]);
       }
     } catch(e) {}
   }, []);
@@ -93,28 +127,110 @@ export function FloatingChatbot() {
     } catch (e) {}
   };
 
-  // Auto-scroll
+  // Bring the latest question to the top, so the best results are read first.
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, view]);
+    const list = chatScrollRef.current;
+    const questions = list?.querySelectorAll<HTMLElement>("[data-question]");
+    const latest = questions?.[questions.length - 1];
+    if (list && latest) {
+      const offset = latest.getBoundingClientRect().top - list.getBoundingClientRect().top + list.scrollTop;
+      list.scrollTo({ top: offset - 16, behavior: "smooth" });
+    }
+  }, [messages, isSearching, view]);
+
+  // Ask the site search and show the matching pages and articles.
+  const ask = async (question: string) => {
+    const text = question.trim();
+    if (!text || isSearching) return;
+    setView("chat");
+    setInput("");
+    saveSearch(text);
+    setMessages((prev) => [...prev, { role: "user", text }]);
+    setIsSearching(true);
+    let reply: Message;
+    try {
+      const res = await fetch("/api/echo-search", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: text }),
+      });
+      if (!res.ok) throw new Error(`Search returned ${res.status}`);
+      const { pages, articles } = (await res.json()) as { pages: EchoLink[]; articles: EchoLink[] };
+      const links = [...pages, ...articles];
+      reply = links.length
+        ? { role: "bot", text: "Here's what I found on our site:", links }
+        : { role: "bot", text: "I couldn't find a page about that. Try different words, or ask our team directly:", links: HELP_LINKS };
+    } catch {
+      reply = { role: "bot", text: "Sorry, search isn't working right now. These may help:", links: HELP_LINKS };
+    }
+    setMessages((prev) => [...prev, reply]);
+    setIsSearching(false);
+  };
 
   const handleSend = (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
-    if (!input.trim()) return;
-
-    saveSearch(input.trim());
-    setMessages((prev) => [...prev, { role: "user", text: input }]);
-    const currentInput = input;
-    setInput("");
-
-    // Simulate bot response
-    setTimeout(() => {
-      setMessages((prev) => [
-        ...prev,
-        { role: "bot", text: `I am Echo! I received your message: "${currentInput}". Our enterprise AI modules will be fully activated soon!` },
-      ]);
-    }, 1000);
+    e?.preventDefault();
+    ask(input);
   };
+
+  const stopListening = () => {
+    const recognition = recognitionRef.current;
+    recognitionRef.current = null;
+    recognition?.abort();
+    setIsListening(false);
+  };
+
+  // The browser turns speech into text; Echo then searches for it.
+  const startListening = () => {
+    stopListening();
+    setView("voice");
+    setVoiceText("");
+    setVoiceError("");
+    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      setVoiceError("This browser doesn't support voice search. Please type your question, or use Chrome or Edge.");
+      return;
+    }
+    const recognition = new SpeechRecognition();
+    recognition.lang = "en-GB";
+    recognition.interimResults = true;
+    let heard = "";
+    recognition.onstart = () => setIsListening(true);
+    recognition.onresult = (event: any) => {
+      heard = Array.from(event.results as ArrayLike<any>).map((result) => result[0].transcript).join(" ").trim();
+      setVoiceText(heard);
+    };
+    recognition.onerror = (event: any) => {
+      if (recognitionRef.current === recognition) {
+        setVoiceError(VOICE_ERRORS[event.error] ?? "Voice search didn't work. Please try again or type your question.");
+      }
+    };
+    recognition.onend = () => {
+      if (recognitionRef.current !== recognition) return; // stopped by the visitor
+      recognitionRef.current = null;
+      setIsListening(false);
+      if (heard) ask(heard);
+    };
+    recognitionRef.current = recognition;
+    try {
+      recognition.start();
+    } catch {
+      recognitionRef.current = null;
+      setVoiceError("Voice search didn't start. Please try again.");
+    }
+  };
+
+  const goHome = () => {
+    stopListening();
+    setView("home");
+  };
+
+  const closeEcho = () => {
+    stopListening();
+    setIsOpen(false);
+  };
+
+  // Never leave the microphone on after Echo is gone.
+  useEffect(() => () => recognitionRef.current?.abort(), []);
 
   return (
     <>
@@ -209,20 +325,22 @@ export function FloatingChatbot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed bottom-6 left-6 z-[100] w-[350px] sm:w-[400px] h-[600px] max-h-[85vh] bg-[#1a1b1e] rounded-[2rem] shadow-[0_30px_60px_rgba(0,0,0,0.8)] flex flex-col overflow-hidden border border-zinc-800"
+            className="fixed bottom-24 left-3 z-[100] h-[600px] max-h-[calc(100dvh-8rem)] w-[calc(100vw-1.5rem)] max-w-[400px] sm:left-6 bg-[#1a1b1e] rounded-[2rem] shadow-[0_30px_60px_rgba(0,0,0,0.8)] flex flex-col overflow-hidden border border-zinc-800"
           >
             {/* Header / Top Nav */}
             <div className="absolute top-5 right-5 z-20 flex items-center gap-2">
               {view !== "home" && (
                 <button
-                  onClick={() => setView("home")}
+                  onClick={goHome}
+                  aria-label="Echo home"
                   className="w-8 h-8 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-white transition-colors"
                 >
                   <Home size={14} />
                 </button>
               )}
               <button
-                onClick={() => setIsOpen(false)}
+                onClick={closeEcho}
+                aria-label="Close Echo"
                 className="w-8 h-8 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-white transition-colors"
               >
                 <X size={16} />
@@ -244,14 +362,14 @@ export function FloatingChatbot() {
                   >
                     <div className="grid grid-cols-2 gap-4 mb-8">
                       <button 
-                        onClick={() => setView("voice")}
-                        className="col-span-1 aspect-square rounded-[2rem] bg-emerald-400 p-6 flex flex-col justify-between items-start text-black transition-transform hover:scale-[1.02] shadow-[0_10px_20px_rgba(52,211,153,0.2)] relative overflow-hidden group"
+                        onClick={startListening}
+                        className="col-span-1 aspect-square rounded-[2rem] bg-emerald-400 p-5 flex flex-col justify-between items-start text-black transition-transform hover:scale-[1.02] shadow-[0_10px_20px_rgba(52,211,153,0.2)] relative overflow-hidden group"
                       >
                         <div className="absolute inset-0 bg-gradient-to-tr from-emerald-500 to-transparent opacity-0 group-hover:opacity-50 transition-opacity" />
-                        <div className="w-12 h-12 rounded-full bg-black/10 flex items-center justify-center relative z-10 group-hover:bg-black/20 transition-colors">
-                          <Mic size={24} />
+                        <div className="w-10 h-10 shrink-0 rounded-full bg-black/10 flex items-center justify-center relative z-10 group-hover:bg-black/20 transition-colors">
+                          <Mic size={21} />
                         </div>
-                        <span className="text-2xl font-black leading-tight text-left relative z-10">Talk<br/>with<br/>Echo</span>
+                        <span className="text-[22px] font-black leading-[1.1] text-left relative z-10">Talk<br/>with<br/>Echo</span>
                       </button>
 
                       <div className="col-span-1 flex flex-col gap-4">
@@ -263,15 +381,6 @@ export function FloatingChatbot() {
                             <Send size={16} className="-ml-0.5" />
                           </div>
                           <span className="text-[15px] font-bold">Chat With Echo</span>
-                        </button>
-                        <button 
-                          onClick={() => setView("lens")}
-                          className="flex-1 rounded-[1.5rem] bg-[#f3e8ff] p-5 flex flex-col justify-between items-start text-black transition-transform hover:scale-[1.02]"
-                        >
-                          <div className="w-8 h-8 rounded-full bg-black/5 flex items-center justify-center mb-3">
-                            <ImageIcon size={16} />
-                          </div>
-                          <span className="text-[15px] font-bold">Search By Image</span>
                         </button>
                       </div>
                     </div>
@@ -293,7 +402,7 @@ export function FloatingChatbot() {
                           recentSearches.map((search, idx) => (
                             <div 
                               key={idx} 
-                              onClick={() => { setInput(search); setView("chat"); }}
+                              onClick={() => ask(search)}
                               className="flex items-center gap-3 p-3.5 rounded-2xl bg-zinc-800/40 border border-zinc-700/50 hover:bg-zinc-800 transition-colors cursor-pointer group"
                             >
                               <div className="w-9 h-9 rounded-full bg-emerald-400/10 flex items-center justify-center text-emerald-400 group-hover:bg-emerald-400/20 transition-colors shrink-0">
@@ -311,72 +420,6 @@ export function FloatingChatbot() {
                   </motion.div>
                 )}
 
-                {/* Global Search View */}
-                {view === "search" && (
-                  <motion.div
-                    key="search"
-                    initial={{ opacity: 0, y: -10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    className="absolute inset-0 flex flex-col bg-[#1a1b1e] z-30"
-                  >
-                    <div className="p-4 pt-6 border-b border-zinc-800/60 bg-[#1a1b1e]/90 backdrop-blur-md flex items-center gap-3">
-                      <button onClick={() => setView("home")} className="w-8 h-8 rounded-full bg-zinc-800 flex items-center justify-center text-zinc-400 hover:text-white transition-colors shrink-0">
-                        <X size={16} />
-                      </button>
-                      <form className="flex-1 relative" onSubmit={(e) => { e.preventDefault(); }}>
-                        <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500" />
-                        <input 
-                          type="text" 
-                          autoFocus
-                          placeholder="Search anything..." 
-                          className="w-full bg-zinc-900 border border-zinc-700 rounded-full py-2.5 pl-11 pr-4 text-sm text-white focus:outline-none focus:border-emerald-500 shadow-inner"
-                        />
-                      </form>
-                    </div>
-                    <div className="flex-1 flex flex-col items-center justify-center text-zinc-500 p-6">
-                      <div className="w-16 h-16 rounded-full bg-zinc-800 flex items-center justify-center mb-4 border border-zinc-700/50">
-                        <Search size={24} className="text-zinc-400" />
-                      </div>
-                      <h4 className="text-white font-bold mb-1">Universal Search</h4>
-                      <p className="text-xs text-center">Find jobs, services, or insights across Devopstrio.</p>
-                    </div>
-                  </motion.div>
-                )}
-
-                {/* Google Lens / Image Search View */}
-                {view === "lens" && (
-                  <motion.div
-                    key="lens"
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.95 }}
-                    className="absolute inset-0 flex flex-col bg-[#1a1b1e] z-30"
-                  >
-                    <div className="p-4 pt-6 flex justify-between items-center z-10">
-                      <h4 className="text-white font-bold text-lg tracking-tight px-2">Image Search</h4>
-                      <button onClick={() => setView("home")} className="w-8 h-8 rounded-full bg-zinc-800 flex items-center justify-center text-zinc-400 hover:text-white">
-                        <X size={16} />
-                      </button>
-                    </div>
-                    <div className="flex-1 flex flex-col items-center justify-center p-6 -mt-10">
-                      {/* Viewfinder UI */}
-                      <div className="w-full max-w-[240px] aspect-square rounded-[2.5rem] border-2 border-dashed border-zinc-600 bg-zinc-900/50 flex flex-col items-center justify-center relative overflow-hidden group cursor-pointer hover:border-emerald-500/50 transition-colors">
-                        <motion.div 
-                          animate={{ top: ["0%", "100%", "0%"] }} 
-                          transition={{ repeat: Infinity, duration: 3, ease: "linear" }} 
-                          className="absolute left-0 w-full h-[2px] bg-emerald-400 shadow-[0_0_20px_#34d399]" 
-                        />
-                        <div className="w-14 h-14 rounded-full bg-zinc-800 flex items-center justify-center text-emerald-400 mb-4 group-hover:scale-110 transition-transform shadow-lg">
-                          <ImageIcon size={24} />
-                        </div>
-                        <span className="text-white font-bold text-base mb-1">Upload Image</span>
-                        <span className="text-[11px] text-zinc-400 font-medium">Tap or drag an image</span>
-                      </div>
-                    </div>
-                  </motion.div>
-                )}
-
                 {/* Voice Assistant View */}
                 {view === "voice" && (
                   <motion.div
@@ -386,28 +429,40 @@ export function FloatingChatbot() {
                     exit={{ opacity: 0, scale: 0.95 }}
                     className="absolute inset-0 flex flex-col items-center justify-center bg-[#1a1b1e] z-30"
                   >
-                    <div className="flex-1 flex flex-col items-center justify-center w-full relative">
-                      {/* Pulse Animations */}
-                      <div className="absolute w-40 h-40 bg-emerald-500/20 rounded-full animate-ping" style={{ animationDuration: '2.5s' }} />
-                      <div className="absolute w-56 h-56 bg-emerald-500/10 rounded-full animate-ping" style={{ animationDuration: '2.5s', animationDelay: '0.5s' }} />
-                      
-                      {/* Big Mic Button */}
-                      <div 
-                        className="relative w-28 h-28 bg-gradient-to-br from-emerald-400 to-emerald-500 rounded-full flex items-center justify-center shadow-[0_0_40px_rgba(52,211,153,0.4)] cursor-pointer hover:scale-105 transition-transform z-10" 
-                        onClick={() => setView("home")}
+                    <div className="flex-1 flex flex-col items-center justify-center w-full relative px-8">
+                      {/* Pulse only while the microphone is really on */}
+                      {isListening && (
+                        <>
+                          <div className="absolute w-40 h-40 bg-emerald-500/20 rounded-full animate-ping" style={{ animationDuration: '2.5s' }} />
+                          <div className="absolute w-56 h-56 bg-emerald-500/10 rounded-full animate-ping" style={{ animationDuration: '2.5s', animationDelay: '0.5s' }} />
+                        </>
+                      )}
+
+                      <button
+                        type="button"
+                        onClick={isListening ? () => recognitionRef.current?.stop() : startListening}
+                        aria-label={isListening ? "Stop listening and search" : "Start listening"}
+                        className="relative w-28 h-28 bg-gradient-to-br from-emerald-400 to-emerald-500 rounded-full flex items-center justify-center shadow-[0_0_40px_rgba(52,211,153,0.4)] hover:scale-105 transition-transform z-10"
                       >
                         <Mic size={48} className="text-[#0a0a0a]" />
-                      </div>
+                      </button>
 
-                      <h3 className="text-2xl font-bold text-white mt-12 mb-2 tracking-tight">Listening...</h3>
-                      <p className="text-sm text-zinc-400 font-medium">Speak into your microphone</p>
+                      <div aria-live="polite" className="relative z-10 mt-10 text-center">
+                        <h3 className="text-2xl font-bold text-white mb-2 tracking-tight">
+                          {isListening ? "Listening..." : voiceError ? "Voice search" : "Starting..."}
+                        </h3>
+                        <p className="text-[15px] leading-relaxed text-zinc-300 font-medium">
+                          {voiceError || voiceText || "Ask about our services, industries or careers"}
+                        </p>
+                      </div>
                     </div>
-                    
-                    <button 
-                      onClick={() => setView("home")}
-                      className="mb-8 w-12 h-12 rounded-full bg-zinc-900 flex items-center justify-center text-zinc-400 hover:text-white transition-colors border border-zinc-800 hover:border-zinc-700"
+
+                    <button
+                      type="button"
+                      onClick={() => { stopListening(); setView("chat"); }}
+                      className="mb-8 rounded-full border border-zinc-700 bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-emerald-500"
                     >
-                      <X size={20} />
+                      Type instead
                     </button>
                   </motion.div>
                 )}
@@ -437,19 +492,19 @@ export function FloatingChatbot() {
                     </div>
 
                     {/* Chat History */}
-                    <div className="flex-1 overflow-y-auto p-5 space-y-5">
+                    <div ref={chatScrollRef} data-lenis-prevent className="flex-1 overflow-y-auto overscroll-contain p-5 space-y-5">
                       {/* Intro Message */}
                       <div className="flex gap-3 max-w-[85%]">
                          <div className="w-8 h-8 rounded-full bg-zinc-800 flex-shrink-0 flex items-center justify-center border border-zinc-700 mt-1">
                             <img src="/webp/assets/bot/icon.webp" alt="Echo" className="w-5 h-5 object-contain" loading="lazy" />
                          </div>
                          <div className="bg-zinc-800 border border-zinc-700/50 rounded-2xl rounded-tl-sm p-4 text-sm text-zinc-300 leading-relaxed shadow-sm">
-                           Hi! I'm Echo, Devopstrio's AI assistant. How can I help you accelerate your digital transformation today?
+                           Hi! I'm Echo. Ask about our services, industries, careers or articles, and I'll find the right page for you.
                          </div>
                       </div>
 
                       {messages.map((msg, idx) => (
-                        <div key={idx} className={`flex gap-3 max-w-[85%] ${msg.role === "user" ? "ml-auto flex-row-reverse" : ""}`}>
+                        <div key={idx} data-question={msg.role === "user" ? "" : undefined} className={`flex gap-3 max-w-[85%] ${msg.role === "user" ? "ml-auto flex-row-reverse" : ""}`}>
                           {msg.role === "bot" && (
                             <div className="w-8 h-8 rounded-full bg-zinc-800 flex-shrink-0 flex items-center justify-center border border-zinc-700 mt-1">
                               <img src="/webp/assets/bot/icon.webp" alt="Echo" className="w-5 h-5 object-contain" loading="lazy" />
@@ -461,10 +516,31 @@ export function FloatingChatbot() {
                               : "bg-zinc-800 border border-zinc-700/50 text-zinc-300 rounded-tl-sm"
                           }`}>
                             {msg.text}
+                            {msg.links && (
+                              <ul className="mt-3 space-y-2">
+                                {msg.links.map((link) => (
+                                  <li key={link.href}>
+                                    <Link
+                                      href={link.href}
+                                      onClick={closeEcho}
+                                      className="flex items-start gap-2.5 rounded-xl border border-zinc-700 bg-zinc-900 p-3 transition-colors hover:border-emerald-500"
+                                    >
+                                      {link.kind === "article"
+                                        ? <FileText size={16} aria-hidden="true" className="mt-0.5 shrink-0 text-emerald-400" />
+                                        : <ArrowUpRight size={16} aria-hidden="true" className="mt-0.5 shrink-0 text-emerald-400" />}
+                                      <span className="min-w-0">
+                                        <span className="block font-semibold leading-snug text-white">{link.title}</span>
+                                        {link.desc && <span className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-zinc-400">{link.desc}</span>}
+                                      </span>
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
                           </div>
                         </div>
                       ))}
-                      <div ref={messagesEndRef} />
+                      {isSearching && <p role="status" className="pl-11 text-sm text-zinc-400">Searching our site...</p>}
                     </div>
 
                     {/* Chat Input */}
@@ -474,12 +550,14 @@ export function FloatingChatbot() {
                           type="text"
                           value={input}
                           onChange={(e) => setInput(e.target.value)}
-                          placeholder="Type your message..."
+                          placeholder="What are you looking for?"
+                          aria-label="Ask Echo"
                           className="w-full bg-zinc-900 border border-zinc-700 rounded-full pl-5 pr-14 py-3.5 text-sm text-white focus:outline-none focus:border-emerald-500 transition-colors placeholder:text-zinc-500 shadow-inner"
                         />
                         <button
                           type="submit"
-                          disabled={!input.trim()}
+                          aria-label="Search"
+                          disabled={!input.trim() || isSearching}
                           className="absolute right-2 w-10 h-10 rounded-full bg-emerald-400 text-black flex items-center justify-center disabled:opacity-50 disabled:bg-zinc-700 disabled:text-zinc-500 transition-colors shadow-md hover:scale-105 active:scale-95"
                         >
                           <Send size={16} className="-ml-0.5" />
@@ -505,18 +583,11 @@ export function FloatingChatbot() {
                     <span className="text-[10px] font-bold">Home</span>
                   </button>
                   <button 
-                    onClick={() => setView("search")}
+                    onClick={() => setView("chat")}
                     className="text-zinc-500 hover:text-white transition-colors flex flex-col items-center gap-1 group"
                   >
                     <Search size={22} className="group-hover:-translate-y-0.5 transition-transform" />
                     <span className="text-[10px] font-bold">Search</span>
-                  </button>
-                  <button 
-                    onClick={() => setView("chat")}
-                    className="text-zinc-500 hover:text-white transition-colors flex flex-col items-center gap-1 group"
-                  >
-                    <MessageSquare size={22} className="group-hover:-translate-y-0.5 transition-transform" />
-                    <span className="text-[10px] font-bold">Chat</span>
                   </button>
                 </motion.div>
               )}
