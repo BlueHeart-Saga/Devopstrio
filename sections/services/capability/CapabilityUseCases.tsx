@@ -212,7 +212,8 @@ export function CapabilityUseCases({
               const desc = item.desc;
               const bullets = isCustom ? item.focusAreas : (item.bulletsMap[serviceSlug] || defaultBullets);
               const image = item.image;
-              const href = item.href;
+              // Default industry cards have a slug instead of a link; a missing href crashes the page.
+              const href = item.href || (item.slug ? `/industries/${item.slug}` : "/industries");
 
               return (
                 <div

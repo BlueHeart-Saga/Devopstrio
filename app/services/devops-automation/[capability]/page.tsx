@@ -42,6 +42,7 @@ function getOverviewImage(serviceSlug: string): string {
 }
 
 import { generatePageMetadata, getMetadataFromPath } from "@/lib/seo-utils";
+import { getChallengePoints } from "@/data/services/challenge-points";
 
 export async function generateMetadata({ params }: PageProps) {
   const { capability } = await params;
@@ -110,11 +111,7 @@ export default function CapabilityPage({ params }: PageProps) {
     
     problemTitle: "Overcoming Delivery Delays with DevSecOps Services in UK",
     problemSubtitle: "How disconnected deployment pipelines create slower release cycles and increase application defects.",
-    problemPoints: [
-      "Inconsistent environments leading to configuration drift across development stages.",
-      "Lack of automated validation processes allowing critical security defects to reach production.",
-      "Slow, manual infrastructure builds creating deployment bottlenecks and release chaos."
-    ],
+    problemPoints: getChallengePoints("devops-automation", "devsecops"),
     
     outcomesTitle: "DevSecOps in UK for Secure Software Delivery",
     outcomesDesc: "We design, implement, automate, and optimize DevSecOps services in UK to help businesses strengthen security, improve development workflows, and deliver measurable operational value.",

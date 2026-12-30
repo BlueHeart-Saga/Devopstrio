@@ -12,16 +12,6 @@ export function AiEditorialSection() {
       className="w-full py-20 sm:py-24 lg:py-28 bg-[#020202] text-white border-b border-zinc-900/80 relative font-sans"
     >
       <div className="max-w-7xl mx-auto w-full px-6 sm:px-8 xl:px-12">
-        {/* Section Eyebrow: Editorial Brief styled consistently with other section headers */}
-        <Reveal>
-          <div className="flex items-center gap-2.5 mb-6">
-            <span className="w-2 h-2 rounded-full bg-[#E11D48]" />
-            <span className="text-xs sm:text-sm font-semibold tracking-[0.25em] uppercase text-[#E11D48]">
-              EDITORIAL BRIEF
-            </span>
-          </div>
-        </Reveal>
-
         {/* 52/48 Editorial Split Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-[52fr_48fr] gap-10 lg:gap-14 items-start">
           {/* Left Column: Editorial Content (~52%) */}
@@ -29,7 +19,7 @@ export function AiEditorialSection() {
             <Reveal>
               <h2 className="text-[28px] sm:text-[34px] lg:text-[40px] xl:text-[42px] font-semibold tracking-tight text-white leading-[1.15] mb-6">
                 Where Artificial Intelligence Meets{" "}
-                <span className="text-[#E11D48]">Real Business Needs</span>
+                <span className="text-rose-500">Real Business Needs</span>
               </h2>
             </Reveal>
 

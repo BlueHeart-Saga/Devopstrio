@@ -292,7 +292,7 @@ export const consultingCapabilities: Record<string, CapabilityDetail> = {
     slug: "cybersecurity-consulting",
     title: "Cybersecurity Consulting UK",
     metaTitle: "Cybersecurity Consulting UK | Trusted Security Experts",
-    metaDescription: "Protect your business with expert cybersecurity consulting UK companies rely on. From risk assessments to threat protection, we help you stay secure, compliant, and resilient.",
+    metaDescription: "Protect your business with expert cybersecurity consulting UK companies rely on. From risk assessments to threat protection, we keep you secure and compliant.",
     heroSubtitle: "Cybersecurity consulting UK helps businesses protect their digital systems, networks, and user accounts from cyber threats and data breaches.",
     overviewHeading: "Transforming your business with Cybersecurity Consulting UK",
     whatIsHeading: "What is Cybersecurity Consulting UK?",

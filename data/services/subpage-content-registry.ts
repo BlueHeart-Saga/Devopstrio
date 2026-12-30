@@ -347,7 +347,7 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Source Attribution",
           "Zero Retention"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "image": "/webp/assets/About-page/consulting_team.webp",
         "href": "/industries/banking-finance"
       },
       {
@@ -360,7 +360,7 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Policy Ingestion",
           "Audit Citations"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "image": "/webp/assets/Industries-page/main-usecases/transactionledgerauditing.webp",
         "href": "/industries/banking-finance"
       },
       {
@@ -622,7 +622,7 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Underwriting Ethics",
           "Fairness Metrics"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "image": "/webp/assets/Industries-page/main-usecases/transactionledgerauditing.webp",
         "href": "/industries/banking-finance"
       },
       {
@@ -871,7 +871,7 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Error Reduction",
           "Claims Turnaround"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "image": "/webp/assets/Industries-page/main-usecases/transactionledgerauditing.webp",
         "href": "/industries/banking-finance"
       },
       {
@@ -884,7 +884,7 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Cycle Acceleration",
           "Outside Counsel Savings"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "image": "/webp/assets/About-page/consulting_team.webp",
         "href": "/industries/banking-finance"
       },
       {
@@ -2194,7 +2194,7 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "AS/400 Connectors",
           "Document AI"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "image": "/webp/assets/Industries-page/main-usecases/transactionledgerauditing.webp",
         "href": "/industries/banking-finance"
       },
       {
@@ -2312,7 +2312,7 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Precedent RAG",
           "Contextual Drafting"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "image": "/webp/assets/About-page/consulting_team.webp",
         "href": "/industries/banking-finance"
       },
       {
@@ -2325,7 +2325,7 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Invoice Parsing",
           "Automated Matching"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "image": "/webp/assets/Industries-page/main-usecases/transactionledgerauditing.webp",
         "href": "/industries/healthcare-life-sciences"
       },
       {
@@ -2574,7 +2574,7 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Rule Extraction",
           "JSON Schemas"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "image": "/webp/assets/Industries-page/main-usecases/transactionledgerauditing.webp",
         "href": "/industries/banking-finance"
       },
       {
@@ -3111,7 +3111,7 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "TCO Modeling",
           "Vendor Replacement"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
+        "image": "/webp/assets/Industries-page/main-usecases/transactionledgerauditing.webp",
         "href": "/industries/banking-finance"
       },
       {

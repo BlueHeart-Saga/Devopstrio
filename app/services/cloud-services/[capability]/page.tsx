@@ -42,6 +42,7 @@ function getOverviewImage(serviceSlug: string): string {
 }
 
 import { generatePageMetadata, getMetadataFromPath } from "@/lib/seo-utils";
+import { getChallengePoints } from "@/data/services/challenge-points";
 
 export async function generateMetadata({ params }: PageProps) {
   const { capability } = await params;
@@ -106,11 +107,7 @@ export default function CapabilityPage({ params }: PageProps) {
     
     problemTitle: "Addressing Rising Cloud Costs & Downtime",
     problemSubtitle: "How unoptimized cloud migration and legacy dependencies increase operational risk.",
-    problemPoints: [
-      "Unused cloud resources increasing unnecessary spending and unexpected billing costs.",
-      "Limited redundancy across environments creating greater exposure to service interruptions.",
-      "Manual workload management making traffic spikes harder to handle efficiently."
-    ],
+    problemPoints: getChallengePoints("cloud-services", "cloud-migration"),
     
     outcomesTitle: "Business Outcomes from Cloud Migration",
     outcomesDesc: "Our UK cloud migration services provide structured planning, workload assessment, and controlled transitions across modern cloud environments.",
@@ -149,11 +146,7 @@ export default function CapabilityPage({ params }: PageProps) {
     
     problemTitle: "Addressing Cloud Security & Compliance Risks",
     problemSubtitle: "Unidentified vulnerabilities and unmanaged access rights exposing cloud environments to severe operational and compliance risks.",
-    problemPoints: [
-      "Unidentified cloud vulnerabilities reaching production without proper security validation.",
-      "Non-compliance with GDPR, HIPAA, or FSQS exposing organisations to regulatory and financial risks.",
-      "Unmanaged access rights allowing privilege escalation and unauthorised internal data access."
-    ],
+    problemPoints: getChallengePoints("cloud-services", "cloud-security"),
     
     outcomesTitle: "Key Outcomes from Cloud Security Services UK",
     outcomesDesc: "We provide comprehensive cloud security services in UK, combining continuous posture management, zero-trust IAM policies, and automated compliance auditing.",
@@ -204,11 +197,7 @@ export default function CapabilityPage({ params }: PageProps) {
     
     problemTitle: "Reducing Cloud Costs & Downtime with Cloud Architecture Services in UK",
     problemSubtitle: "How inefficient cloud environments and rigid infrastructure designs reduce performance and increase operational costs.",
-    problemPoints: [
-      "Over-allocated cloud resources causing excessive infrastructure spend and unpredictable billing issues.",
-      "Limited geo-redundant cloud architecture creating higher risks of critical service disruptions.",
-      "Slow, manual scaling processes during traffic spikes, resulting in platform slowdowns and outages."
-    ],
+    problemPoints: getChallengePoints("cloud-services", "cloud-architecture"),
     
     outcomesTitle: "Enterprise Cloud Architecture Services in UK",
     outcomesDesc: "We design, build, deploy, and optimize custom cloud architectures that improve performance, enhance productivity, and deliver measurable business value across UK enterprises.",
@@ -259,11 +248,7 @@ export default function CapabilityPage({ params }: PageProps) {
     
     problemTitle: "Addressing AWS Cloud Costs & Downtime",
     problemSubtitle: "How inefficient AWS cloud environments increase costs, downtime, and operational risk.",
-    problemPoints: [
-      "Unused AWS resources increasing monthly spending and creating unnecessary infrastructure costs.",
-      "Single-region deployments leaving critical applications exposed to unexpected service interruptions.",
-      "Manual resource adjustments during demand increases causing slower performance and operational disruption."
-    ],
+    problemPoints: getChallengePoints("cloud-services", "aws-services"),
     
     outcomesTitle: "AWS Capabilities Built for Modern Infrastructure",
     outcomesDesc: "We design, deploy, manage, and optimize AWS cloud services that improve performance, enhance productivity, and deliver measurable business value for UK businesses.",
@@ -314,11 +299,7 @@ export default function CapabilityPage({ params }: PageProps) {
     
     problemTitle: "Solving Cloud Waste & Downtime with Microsoft Azure services in UK",
     problemSubtitle: "Architectures and configurations can impact performance without optimized Microsoft Azure services in UK.",
-    problemPoints: [
-      "Over-allocated virtual infrastructure leading to unnecessary cloud costs and billing inefficiencies.",
-      "Lack of geo-redundant configurations increasing the risk of critical system downtime.",
-      "Slow, manual response processes during traffic spikes, causing platform performance issues and unresponsive states."
-    ],
+    problemPoints: getChallengePoints("cloud-services", "azure-services"),
     
     outcomesTitle: "Enterprise-Ready Azure Services in UK",
     outcomesDesc: "We design, build, deploy, and optimize custom azure services architectures that transform operations, improve productivity, and create measurable business value.",
@@ -358,11 +339,7 @@ export default function CapabilityPage({ params }: PageProps) {
       </span>
     ),
     problemSubtitle: undefined,
-    problemPoints: [
-      "Excess cloud resources increase spending and create unnecessary costs.",
-      "Poor backup and redundancy planning can lead to unexpected downtime.",
-      "Manual scaling slows performance during traffic spikes and increases service disruptions."
-    ],
+    problemPoints: getChallengePoints("cloud-services", "google-cloud-services"),
     
     outcomesTitle: (
       <span>

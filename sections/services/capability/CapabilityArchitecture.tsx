@@ -235,7 +235,7 @@ export function CapabilityArchitecture({
                     <Reveal delay={idx * 0.05} className="w-full max-w-[280px]">
                       <div className="group w-full bg-rose-950/[0.08] border border-rose-500/15 rounded-2xl p-4 hover:border-rose-500/50 hover:shadow-[0_0_25px_rgba(244,63,94,0.2)] hover:bg-rose-950/[0.18] transition-all duration-300 relative text-left backdrop-blur-sm">
                         <div className="flex items-center justify-between mb-2">
-                          <span className="text-[15px] font-black font-mono tracking-tight text-transparent bg-clip-text bg-gradient-to-br from-white via-rose-400 to-rose-600 drop-shadow-[0_2px_4px_rgba(244,63,94,0.5)]">
+                          <span className="text-rose-500 text-[15px] font-black font-mono tracking-tight drop-shadow-[0_2px_4px_rgba(244,63,94,0.5)]">
                             {numOnly}
                           </span>
                         </div>

@@ -97,7 +97,7 @@ export function LifecycleSection() {
                   <div className="relative z-10">
                     {/* Header: Large Styled Number & Icon */}
                     <div className="flex items-start justify-between mb-6">
-                      <span className="text-6xl font-mono font-black tracking-tighter leading-none text-transparent bg-clip-text bg-gradient-to-b from-rose-400/50 via-rose-500/20 to-transparent select-none drop-shadow-[0_4px_16px_rgba(225,29,72,0.25)]">
+                      <span className="text-rose-500/40 text-6xl font-mono font-black tracking-tighter leading-none select-none drop-shadow-[0_4px_16px_rgba(225,29,72,0.25)]">
                         {phase.step}
                       </span>
                       <div className="w-11 h-11 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-400 flex items-center justify-center shadow-[0_0_15px_rgba(225,29,72,0.15)] group-hover:scale-105 transition-transform duration-300">

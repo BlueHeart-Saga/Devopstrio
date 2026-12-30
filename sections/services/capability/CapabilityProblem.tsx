@@ -3,6 +3,7 @@
 import React from "react";
 import { Reveal } from "@/components/ui/Reveal";
 import { AlertCircle } from "lucide-react";
+import { getChallengePoints } from "@/data/services/challenge-points";
 
 interface CapabilityProblemProps {
   serviceSlug: string;
@@ -13,105 +14,55 @@ interface CapabilityProblemProps {
   overridePoints?: string[];
 }
 
-const problemData: Record<string, { title: string; subtitle: string; points: string[]; image: string }> = {
+const problemData: Record<string, { title: string; subtitle: string; image: string }> = {
   "ai-data-innovation": {
     title: "The AI Production Gap",
     subtitle: "Why 85% of enterprise AI initiatives fail to scale beyond localized sandbox environments.",
-    points: [
-      "Fragmented, localized models that fail to integrate into real-time transactional systems.",
-      "High compute latency during model inference causing performance drops and customer churn.",
-      "Absence of continuous evaluation, leading to rapid model decay and operational drift."
-    ],
     image: "/webp/assets/Services-Page/capability/banner/aidatainnovation.webp"
   },
   "cloud-services": {
     title: "Escalating Cloud Waste & Outages",
     subtitle: "How over-provisioned architectures and monolithic configurations drain enterprise profits.",
-    points: [
-      "Over-allocated virtual hardware driving uncontrolled cloud spend and billing anomalies.",
-      "Lack of geo-redundant configurations resulting in catastrophic system downtime.",
-      "Slow, manual response mechanisms to traffic peaks, leading to platform unresponsive states."
-    ],
     image: "/webp/assets/Services-Page/capability/banner/cloudservices.webp"
   },
   "devops-automation": {
     title: "Manual Delivery & Release Chaos",
     subtitle: "Tangled deployment pipelines resulting in sluggish release cycles and regression bugs.",
-    points: [
-      "Inconsistent environments causing configuration drift between development and production.",
-      "Absence of automated validation loops, causing critical defects to reach live environments.",
-      "Slow, manual server builds causing severe deployment bottlenecks and delays."
-    ],
     image: "/webp/assets/Services-Page/capability/banner/devopsautomation.webp"
   },
   "cybersecurity": {
     title: "Vulnerable Assets & Compliance Risks",
     subtitle: "Securing corporate assets and consumer databases against modern zero-day attacks.",
-    points: [
-      "Undetected package vulnerabilities deployed to production without validation.",
-      "Non-compliance with GDPR, HIPAA, or FSQS exposing the firm to heavy legal penalties.",
-      "Unmanaged access rights allowing privilege escalation and internal data leakage."
-    ],
     image: "/webp/assets/Services-Page/capability/banner/Cybersecurity.webp"
   },
   "software-development": {
     title: "Monolithic Software Sprawl & Tech Debt",
     subtitle: "How legacy structures and tightly coupled modules block business innovation.",
-    points: [
-      "Tightly coupled logic preventing independent feature deployment and upgrades.",
-      "Slow, unoptimized page speeds degrading overall search rankings and UX.",
-      "High overhead cost of maintaining legacy code compared to microservices."
-    ],
     image: "/webp/assets/Services-Page/capability/banner/Softwaredevelopment.webp"
   },
   "digital-transformation": {
     title: "Operational Friction & Legacy Lag",
     subtitle: "Bridging the gap between legacy paper workflows and automated cloud systems.",
-    points: [
-      "Siloed communication and paper-heavy approvals slowing transaction speeds.",
-      "Outdated database engines incapable of supporting modern API requirements.",
-      "Siloed systems leading to duplicate data processing and operations delays."
-    ],
     image: "/webp/assets/Services-Page/capability/banner/Digital_trasfrormation.webp"
   },
   "data-engineering": {
     title: "Siloed Data Clusters & High Latency",
     subtitle: "Transforming raw corporate databases into actionable, real-time analytics.",
-    points: [
-      "Slow, batch-oriented data processing delaying strategic operational reports.",
-      "No unified schema registry, creating conflicting definitions of core business KPIs.",
-      "High cloud database query costs due to unindexed, unstructured data lakes."
-    ],
     image: "/webp/assets/Services-Page/capability/banner/Data_Engineering.webp"
   },
   "managed-services": {
     title: "Operational Blindspots & Slow Incidents",
     subtitle: "Managing platform complexity without 24/7 dedicated support teams.",
-    points: [
-      "Reactive issue response due to lack of advanced telemetry dashboard alerts.",
-      "High MTTR (Mean Time to Resolution) leading to system downtime.",
-      "Inconsistent system backups and failover checks exposing data to loss."
-    ],
     image: "/webp/assets/Services-Page/capability/banner/Managed_Services.webp"
   },
   "qa-testing": {
     title: "Post-Release Regressions & Bugs",
     subtitle: "Protecting overall user experience with automated, end-to-end quality validation.",
-    points: [
-      "Inadequate test coverage leading to critical service crashes in live environments.",
-      "Slow manual testing cycles delaying product release windows.",
-      "Inconsistent layout validation causing brand damage on mobile browsers."
-    ],
     image: "/webp/assets/Services-Page/capability/banner/QAandTesting.webp"
   },
   "it-consulting": {
     title: "Architecture Bloat & Stack Overlap",
     subtitle: "Aligning software deployment roadmaps with clear corporate strategies.",
-    points: [
-      "Redundant SaaS licenses and server expenses across disconnected teams.",
-      "Vague cloud transition strategies causing delays in transformation cycles.",
-      "Complex custom-coded structures where a simpler SaaS product suffices."
-    ],
     image: "/webp/assets/Services-Page/capability/banner/IT_Consulting.webp"
   }
 };
@@ -127,7 +78,7 @@ export function CapabilityProblem({
   const data = problemData[serviceSlug] || problemData["ai-data-innovation"];
   const displayTitle = overrideTitle || data.title;
   const displaySubtitle = overrideSubtitle || data.subtitle;
-  const displayPoints = overridePoints || data.points;
+  const displayPoints = overridePoints || getChallengePoints(serviceSlug);
 
   return (
     <section id="business-problem" className="w-full bg-[#030303] text-white relative overflow-hidden py-16 border-b border-zinc-900/60">
@@ -135,7 +86,7 @@ export function CapabilityProblem({
       {/* Background glow */}
       <div className="absolute top-[20%] left-1/2 -translate-x-1/2 w-[40%] aspect-square bg-[radial-gradient(circle_at_center,rgba(244,63,94,0.02),transparent_70%)] pointer-events-none z-0" />
 
-      <div className="max-w-7xl mx-auto w-full px-12 xl:px-8 relative z-10 flex flex-col items-center">
+      <div className="max-w-7xl mx-auto w-full px-6 sm:px-12 xl:px-8 relative z-10 flex flex-col items-center">
         
         {/* 1. Centered Heading Block */}
         <div className="max-w-3xl text-center mb-10">
@@ -162,18 +113,15 @@ export function CapabilityProblem({
           </div>
         </Reveal> */}
 
-        {/* 3. Problem Points Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6 w-full border-t border-zinc-900/40 pt-10">
+        {/* 3. Problem points: equal-size cards, whatever the length of the text */}
+        <div className="grid w-full auto-rows-fr grid-cols-1 gap-5 border-t border-zinc-900/40 pt-10 md:grid-cols-3 md:gap-6">
           {displayPoints.map((point, idx) => (
-            <Reveal key={idx} delay={0.2 + idx * 0.05}>
-              <div className="bg-zinc-950/20 border border-zinc-900/60 rounded-xl p-5 hover:border-zinc-800 hover:bg-zinc-900/5 transition-all duration-300 group relative">
-                <div className="absolute top-0 right-0 w-16 h-16 bg-[radial-gradient(circle_at_center,rgba(244,63,94,0.01),transparent_75%)] pointer-events-none" />
-                
-                <div className="w-7 h-7 rounded bg-rose-950/10 border border-rose-900/10 flex items-center justify-center text-rose-500 mb-4 group-hover:bg-rose-950/20 group-hover:border-rose-500/20 transition-colors">
-                  <AlertCircle size={12} />
-                </div>
-                
-                <p className="text-base md:text-lg text-zinc-200 leading-relaxed font-semibold text-left">
+            <Reveal key={idx} delay={0.1 + idx * 0.05} className="h-full">
+              <div className="flex h-full flex-col rounded-2xl border border-zinc-800 bg-zinc-950/70 p-6 text-left transition-colors duration-300 hover:border-rose-500/40 lg:p-7">
+                <span className="mb-5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-rose-500/20 bg-rose-950/20 text-rose-500">
+                  <AlertCircle size={21} aria-hidden="true" />
+                </span>
+                <p className="text-[17px] font-medium leading-relaxed text-zinc-100 lg:text-lg lg:leading-relaxed">
                   {point}
                 </p>
               </div>

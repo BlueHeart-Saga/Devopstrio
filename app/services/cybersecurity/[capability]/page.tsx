@@ -42,6 +42,7 @@ function getOverviewImage(serviceSlug: string): string {
 }
 
 import { generatePageMetadata, getMetadataFromPath } from "@/lib/seo-utils";
+import { getChallengePoints } from "@/data/services/challenge-points";
 
 export async function generateMetadata({ params }: PageProps) {
   const { capability } = await params;
@@ -103,11 +104,7 @@ export default function CapabilityPage({ params }: PageProps) {
     
     problemTitle: "Managing Security & Compliance Risks",
     problemSubtitle: "Hidden vulnerabilities and excessive permissions create major security and regulatory exposure.",
-    problemPoints: [
-      "Hidden vulnerabilities can reach production without proper security assessment or validation.",
-      "Security assessments can uncover GDPR, HIPAA compliance gaps before they create regulatory risks.",
-      "UK security assessment services can identify excessive access privileges and reduce the risk of unauthorised data exposure."
-    ],
+    problemPoints: getChallengePoints("cybersecurity", "security-assessment"),
     
     outcomesTitle: "Enterprise Security Assessment Services",
     outcomesDesc: "We provide comprehensive security assessment services across UK businesses, identifying hidden vulnerabilities and removing excessive access permissions.",
@@ -140,11 +137,7 @@ export default function CapabilityPage({ params }: PageProps) {
     
     problemTitle: "Solving Vulnerable Assets & Compliance Risks",
     problemSubtitle: "Unchecked software vulnerabilities and unmanaged access rights exposing enterprise infrastructure to severe threat exploitation.",
-    problemPoints: [
-      "Undetected vulnerabilities reaching production without proper assessment or remediation.",
-      "Unresolved security weaknesses creating compliance risks across GDPR, HIPAA, or FSQS requirements.",
-      "Unmanaged vulnerabilities and access controls increasing the risk of privilege escalation and internal data exposure."
-    ],
+    problemPoints: getChallengePoints("cybersecurity", "vulnerability-management"),
     
     outcomesTitle: "Enterprise-Ready Vulnerability Management",
     outcomesDesc: "We provide comprehensive vulnerability management services in UK, combining automated scanning, risk prioritisation, and accelerated patch deployment.",

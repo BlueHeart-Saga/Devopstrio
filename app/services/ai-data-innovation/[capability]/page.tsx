@@ -42,6 +42,7 @@ function getOverviewImage(serviceSlug: string): string {
 }
 
 import { generatePageMetadata, getMetadataFromPath } from "@/lib/seo-utils";
+import { getChallengePoints } from "@/data/services/challenge-points";
 
 export async function generateMetadata({ params }: PageProps) {
   const { capability } = await params;
@@ -98,11 +99,7 @@ export default function CapabilityPage({ params }: PageProps) {
       </span>
     ),
     problemSubtitle: undefined,
-    problemPoints: [
-      "Separate AI models that struggle to connect with existing business applications.",
-      "Slow AI processing that affects system performance and customer experience.",
-      "Limited AI monitoring, resulting in outdated information and less accurate results."
-    ],
+    problemPoints: getChallengePoints("ai-data-innovation", "generative-ai-solutions"),
     
     outcomesTitle: (
       <span>
@@ -135,9 +132,7 @@ export default function CapabilityPage({ params }: PageProps) {
       "Avoid dependence on a single AI provider by choosing models that suit changing business needs.",
       "Improve response accuracy by connecting AI models with trusted business data and relevant information.",
       "Control ongoing AI expenses through efficient data retrieval, prompt optimisation and smarter resource usage."
-    ],
-    faqTitle: "Technical",
-    faqHighlight: "Insights"
+    ]
   } : isAgents ? {
     overviewHeading: (
       <span>
@@ -162,11 +157,7 @@ export default function CapabilityPage({ params }: PageProps) {
       </span>
     ),
     problemSubtitle: undefined,
-    problemPoints: [
-      "Disconnected, one-off models that never quite fit into your live business systems.",
-      "Slow response times when models run, leading to lag and frustrated customers.",
-      "No ongoing checks in place, so accuracy slips and results drift over time."
-    ],
+    problemPoints: getChallengePoints("ai-data-innovation", "ai-agents-automation"),
     
     outcomesTitle: (
       <span>
@@ -195,9 +186,7 @@ export default function CapabilityPage({ params }: PageProps) {
       "92% fewer breakdowns in your day-to-day automated workflows",
       "Fits neatly alongside your existing ERP systems, no rip-and-replace needed",
       "A person checks in before any high-risk data change goes through"
-    ],
-    faqTitle: "Technical",
-    faqHighlight: "clarifications"
+    ]
   } : isML ? {
     overviewHeading: (
       <span>
@@ -222,11 +211,7 @@ export default function CapabilityPage({ params }: PageProps) {
       </span>
     ),
     problemSubtitle: undefined,
-    problemPoints: [
-      "Standalone models that don't talk to your core business systems or day-to-day operations.",
-      "Slow response times that frustrate users, drive people away, and quietly cost you revenue.",
-      "No one keeps an eye on performance, so models quietly lose accuracy as your data changes."
-    ],
+    problemPoints: getChallengePoints("ai-data-innovation", "machine-learning-engineering"),
     
     outcomesTitle: (
       <span>
@@ -255,9 +240,7 @@ export default function CapabilityPage({ params }: PageProps) {
       "Delivery timelines cut by as much as 45%, with faster rollout every step of the way",
       "Full visibility across your systems, with live monitoring and alerts before small issues become big ones",
       "Thoroughly checked infrastructure, built to meet recognised SOC-2 compliance standards"
-    ],
-    faqTitle: "Technical",
-    faqHighlight: "clarifications"
+    ]
   } : isMLOps ? {
     overviewHeading: (
       <span>
@@ -282,11 +265,7 @@ export default function CapabilityPage({ params }: PageProps) {
       </span>
     ),
     problemSubtitle: undefined,
-    problemPoints: [
-      "Disconnected, one-off models that never quite fit into your live business systems.",
-      "Slow response times when models run, leading to lag and frustrated customers.",
-      "No ongoing checks in place, so accuracy slips and results drift over time."
-    ],
+    problemPoints: getChallengePoints("ai-data-innovation", "mlops-ai-operations"),
     
     outcomesTitle: (
       <span>
@@ -315,9 +294,7 @@ export default function CapabilityPage({ params }: PageProps) {
       "Faster releases, with cycle times cut by as much as 45%",
       "Full visibility across your systems, with alerts the moment something goes wrong",
       "Infrastructure aligned with SOC-2 and other key standards"
-    ],
-    faqTitle: "Technical",
-    faqHighlight: "clarifications"
+    ]
   } : undefined;
 
   const breadcrumbs = [
@@ -455,7 +432,7 @@ export default function CapabilityPage({ params }: PageProps) {
       <RelatedServices currentServiceSlug={service} />
       
       {/* 9. FAQ Section */}
-      <FAQ faqs={data.faqs} title={overrides?.faqTitle} highlight={overrides?.faqHighlight} />
+      <FAQ faqs={data.faqs} />
 
       {/* 11. CTA Section */}
       <CTA

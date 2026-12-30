@@ -41,6 +41,7 @@ function getOverviewImage(serviceSlug: string): string {
 }
 
 import { generatePageMetadata, getMetadataFromPath } from "@/lib/seo-utils";
+import { getChallengePoints } from "@/data/services/challenge-points";
 
 export async function generateMetadata({ params }: PageProps) {
   const { capability } = await params;
@@ -115,11 +116,7 @@ export default function CapabilityPage({ params }: PageProps) {
       </span>
     ),
     problemSubtitle: undefined,
-    problemPoints: [
-      "Slow, reactive fixes caused by missing real-time monitoring and alerting tools.",
-      "Lengthy resolution times (MTTR) causing avoidable downtime across critical systems.",
-      "Unreliable backups and untested failover processes leaving your data at risk."
-    ],
+    problemPoints: getChallengePoints("managed-services", "infrastructure-management"),
     
     outcomesTitle: (
       <span>
@@ -145,9 +142,7 @@ export default function CapabilityPage({ params }: PageProps) {
       "Faster release cycles, with up to 45% quicker turnaround times.",
       "Complete system visibility, backed by live incident detection alerts.",
       "Infrastructure built to align with SOC-2 and other compliance standards."
-    ],
-    faqTitle: "Technical",
-    faqHighlight: "Insights"
+    ]
   } : isCloud ? {
     overviewHeading: (
       <span>
@@ -172,11 +167,7 @@ export default function CapabilityPage({ params }: PageProps) {
       </span>
     ),
     problemSubtitle: undefined,
-    problemPoints: [
-      "Waiting for things to break instead of catching them early, with no proper monitoring in place.",
-      "Slow issue resolution that keeps your systems down longer than they need to be.",
-      "Backups and failover checks that aren't consistent, leaving your data at risk."
-    ],
+    problemPoints: getChallengePoints("managed-services", "managed-cloud"),
     
     outcomesTitle: (
       <span>
@@ -202,9 +193,7 @@ export default function CapabilityPage({ params }: PageProps) {
       "Stay ahead of security gaps before they become a problem",
       "Reliable recovery you can count on if something goes down",
       "Smaller cloud bills, thanks to right-sized infrastructure"
-    ],
-    faqTitle: "Technical",
-    faqHighlight: "Insights"
+    ]
   } : null;
 
   return (
@@ -302,7 +291,7 @@ export default function CapabilityPage({ params }: PageProps) {
       <RelatedServices currentServiceSlug={service} />
       
       {/* 9. FAQ Section */}
-      <FAQ faqs={data.faqs} title={overrides?.faqTitle} highlight={overrides?.faqHighlight} />
+      <FAQ faqs={data.faqs} />
 
       {/* 11. CTA Section */}
       <CTA

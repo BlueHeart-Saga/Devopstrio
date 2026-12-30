@@ -156,7 +156,7 @@ export const devopsCapabilities: Record<string, CapabilityDetail> = {
     slug: "kubernetes-services",
     title: "Kubernetes Services",
     metaTitle: "Managed Kubernetes Services in UK | Enterprise Kubernetes Experts",
-    metaDescription: "Optimize your cloud infrastructure with our Kubernetes Services in UK. We deliver secure Kubernetes deployments, GitOps automation, monitoring, scaling, and production-ready cluster management.",
+    metaDescription: "Optimize your cloud infrastructure with our Kubernetes Services in UK. We deliver secure deployments, GitOps automation, monitoring and scaling.",
     heroSubtitle: "Build, secure, and optimize production-ready Kubernetes environments with expert Kubernetes Services in UK, backed by proven cloud-native deployment practices.",
     challenge: "Enterprise Kubernetes environments struggle with configuration drift, unoptimized infrastructure, complex networking policies, and manual deployment bottlenecks that increase operational risk.",
     solution: "Our Kubernetes Services in UK helped organizations successfully deploy, secure, and optimize production-grade Kubernetes environments tailored to their business needs. We implemented GitOps-driven deployment workflows, streamlined container orchestration, improved application performance, and delivered more efficient infrastructure management.",
