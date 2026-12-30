@@ -1277,8 +1277,8 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Visual Verification",
           "Fraud Cross-Check"
         ],
-        "image": "/webp/assets/Industries-page/industries/Banking-and-Finance.webp",
-        "href":"/industries/healthcare-life-sciences"
+        "image": "/webp/assets/Industries-page/main-usecases/transactionledgerauditing.webp",
+        "href":"/industries/banking-finance"
       },
       {
         "industry": "IT Operations & Cloud DevOps",
@@ -1291,7 +1291,7 @@ export const subpageContentRegistry: Record<string, SubpageContent> = {
           "Safe Rollback"
         ],
         "image": "/webp/assets/Industries-page/industries/Telecommunications.webp",
-        "href":"/services/it-consulting",
+        "href":"/services/devops-automation/site-reliability-engineering",
       },
       {
         "industry": "Logistics & Supply Chain",

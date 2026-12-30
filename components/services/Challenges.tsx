@@ -100,6 +100,8 @@ export function Challenges({
               className="
                 flex
                 overflow-x-auto
+                md:flex-wrap
+                md:overflow-visible
                 border-t
                 border-zinc-900/60
                 [scrollbar-width:none]

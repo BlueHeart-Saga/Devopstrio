@@ -173,10 +173,10 @@ export function generateCapabilityDetail(
     slug: capabilitySlug,
     title: title,
     heroSubtitle: desc,
-    challenge: `Implementing production-grade ${title.toLowerCase()} systems presents recurring performance overheads, complex API integration issues, and deployment bottlenecks that slow down engineering velocity.`,
-    solution: `We establish highly-available, automated, and secure ${title.toLowerCase()} configurations. Our solutions integrate natively with your build workflows, configure custom validation checks, and set up continuous monitoring dashboards.`,
+    challenge: `Implementing production-grade ${title} presents recurring performance overheads, complex API integration issues, and deployment bottlenecks that slow down engineering velocity.`,
+    solution: `We establish highly-available, automated, and secure ${title} configurations. Our solutions integrate natively with your build workflows, configure custom validation checks, and set up continuous monitoring dashboards.`,
     features: [
-      `Automated environment deployment for ${title.toLowerCase()}`,
+      `Automated environment deployment for ${title}`,
       `Structured testing, validation, and vulnerability scans`,
       `Native compatibility with ${mainTech} and ${secTech} setups`
     ],
@@ -192,8 +192,8 @@ export function generateCapabilityDetail(
       { name: thirdTech, desc: `IaC infrastructure state management and monitoring.` }
     ],
     caseStudy: {
-      title: `Optimizing ${title.toLowerCase()} pipelines for high volume.`,
-      desc: `We partnered with a client to overhaul their ${title.toLowerCase()} lifecycle. By replacing manual workflows with secure scripts and real-time alerts, we achieved high availability and zero drift.`,
+      title: `Optimizing ${title} pipelines for high volume.`,
+      desc: `We partnered with a client to overhaul their ${title} lifecycle. By replacing manual workflows with secure scripts and real-time alerts, we achieved high availability and zero drift.`,
       metrics: [
         { value: "4.5x", label: "Workflow execution frequency" },
         { value: "0", label: "Manual deployment blockages" },

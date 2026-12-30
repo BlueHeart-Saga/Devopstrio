@@ -55,7 +55,7 @@ export function AiEditorialSection() {
                 Moving from experimental pilots to production requires establishing trusted data foundations first. By pairing strategic{" "}
                 <Link
                   href="/services/ai-consulting"
-                  className="text-white underline decoration-zinc-700 underline-offset-4 hover:decoration-[#E11D48] hover:text-[#E11D48] transition-colors"
+                  className="text-rose-500 underline decoration-rose-500/50 underline-offset-4 hover:text-rose-400 hover:decoration-rose-400 transition-colors"
                 >
                   AI consulting
                 </Link>{" "}

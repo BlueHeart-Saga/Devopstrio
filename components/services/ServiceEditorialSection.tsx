@@ -71,7 +71,7 @@ export function ServiceEditorialSection({ slug, imageSrc }: ServiceEditorialSect
                 {content.paragraph2Intro}
                 <Link
                   href={content.linkHref}
-                  className="text-white underline decoration-zinc-700 underline-offset-4 hover:decoration-[#E11D48] hover:text-[#E11D48] transition-colors"
+                  className="text-rose-500 underline decoration-rose-500/50 underline-offset-4 hover:text-rose-400 hover:decoration-rose-400 transition-colors"
                 >
                   {content.linkText}
                 </Link>

@@ -295,7 +295,7 @@ export default function CapabilityPage({ params }: PageProps) {
       <CTA
         ctaTitle="Co-create your capability"
         ctaHighlight="Deployment plan"
-        ctaDesc={`Book a detailed technical session with our principal systems engineers to deploy ${data.title.toLowerCase()}.`}
+        ctaDesc={`Book a detailed technical session with our principal systems engineers to deploy ${data.title}.`}
         ctaBtnText="Consult Capability Lead"
         backLink={`/services/${service}`}
       />
