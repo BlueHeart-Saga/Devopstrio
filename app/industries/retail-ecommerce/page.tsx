@@ -217,7 +217,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function RetailEcommercePage() {
   const mappedOverviewChallenges = data.challenges.map(c => c.title);
-  const mappedCompliance = data.compliance.map(c => `${c.title}: ${c.desc}`);
 
   return (
     <main className="min-h-screen bg-black text-white pt-16 font-sans">
@@ -274,7 +273,7 @@ export default function RetailEcommercePage() {
       />
 
       {/* 10. Compliance & Security */}
-      <IndustryCompliance compliances={mappedCompliance} />
+      <IndustryCompliance compliances={data.compliance} />
 
       {/* 11. Why Devopstrio */}
       <IndustryWhyChoose whyChoose={data.whyChoose} />

@@ -33,6 +33,10 @@ function getCorrectServiceLink(href: string): { title: string; href: string } {
 }
 
 function resolveServiceLink(item: RelatedServiceItem): RelatedServiceItem {
+  // Several pages list SRE with the generic DevOps URL, which showed DevOps twice.
+  if (/\bsre\b|reliability/i.test(item.title)) {
+    return { title: "Site Reliability Engineering (SRE)", href: "/services/devops-automation/site-reliability-engineering" };
+  }
   const corrected = getCorrectServiceLink(item.href);
   if (corrected.href) {
     return corrected;

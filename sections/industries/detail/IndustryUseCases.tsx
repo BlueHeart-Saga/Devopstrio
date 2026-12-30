@@ -193,6 +193,20 @@ export function IndustryUseCases({ useCases }: IndustryUseCasesProps) {
     extraIdx++;
   }
 
+  // Give every card its own image. Cards whose title names an image keep it;
+  // the page's own cards come last so they take whatever is still unused.
+  const cardImages: string[] = [];
+  const usedImages = new Set<string>();
+  for (let i = mergedUseCases.length - 1; i >= 0; i--) {
+    const uc = mergedUseCases[i];
+    const preferred = uc.image || getUseCaseImage(uc.title, i);
+    const image = usedImages.has(preferred)
+      ? allUseCaseImages.find((src) => !usedImages.has(src)) || preferred
+      : preferred;
+    usedImages.add(image);
+    cardImages[i] = image;
+  }
+
   const scroll = (direction: "left" | "right") => {
     if (scrollContainerRef.current) {
       const scrollAmount = 350; // Card width + gap
@@ -241,7 +255,7 @@ export function IndustryUseCases({ useCases }: IndustryUseCasesProps) {
             }}
           >
             {mergedUseCases.map((uc, idx) => {
-              const displayImage = uc.image || getUseCaseImage(uc.title, idx);
+              const displayImage = cardImages[idx];
               const targetLink = uc.link || uc.href || getUseCaseLink(uc.title);
 
               return (

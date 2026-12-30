@@ -5,7 +5,7 @@ import { ShieldCheck, Star } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 
 interface IndustryComplianceProps {
-  compliances: string[];
+  compliances: { title: string; desc: React.ReactNode }[];
 }
 
 const complianceLogos = [
@@ -57,8 +57,7 @@ export function IndustryCompliance({ compliances }: IndustryComplianceProps) {
 
               {/* Right Column: Compliance Requirements List */}
               <div className="flex flex-col gap-4 relative z-10">
-                {compliances.map((comp, idx) => {
-                  const [title, desc] = comp.includes(":") ? comp.split(":") : [comp, ""];
+                {compliances.map(({ title, desc }, idx) => {
                   return (
                     <Reveal key={idx} delay={idx * 0.05}>
                       <div className="group flex items-start gap-4 bg-[#0d0d0f] border border-white/10 p-5 rounded-[20px] hover:border-rose-500/40 hover:shadow-[0_8px_30px_rgba(225,29,72,0.12)] transition-all duration-300 relative overflow-hidden cursor-pointer">
@@ -73,12 +72,12 @@ export function IndustryCompliance({ compliances }: IndustryComplianceProps) {
 
                         <div className="relative z-10">
                           <strong className="text-lg font-bold text-white mb-1.5 group-hover:text-rose-400 transition-colors duration-300 block font-sans">
-                            {title.trim()}
+                            {title}
                           </strong>
                           
                           {desc && (
                             <p className="text-base sm:text-lg text-zinc-300 leading-relaxed font-normal">
-                              {desc.trim()}
+                              {desc}
                             </p>
                           )}
                         </div>

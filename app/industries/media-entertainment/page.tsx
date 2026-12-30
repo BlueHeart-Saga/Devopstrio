@@ -86,7 +86,7 @@ const data = {
       desc: <>Setting up automated serverless scripts to encode uploaded raw video files into web-friendly resolutions with <Link href="/services/devops-automation" className="text-[#E11D48] hover:underline">automated pipelines</Link>.</>
     },
     {
-      title: "Recommend Algorithms",
+      title: "Recommendation Algorithms",
       desc: <>Deploying real-time models suggesting relevant shows based on user viewing histories under <Link href="/services/software-development/product-engineering" className="text-[#E11D48] hover:underline">recommendation filters</Link>.</>
     }
   ],
@@ -97,6 +97,7 @@ const data = {
     },
     {
       title: "Live Sport Streaming",
+      link: "/services/cloud-services/cloud-architecture",
       result: <>Maintained stable playback for 2 million concurrent viewers with zero buffer delays through <Link href="/services/devops-automation/site-reliability-engineering" className="text-[#E11D48] hover:underline">active CDN routing</Link>.</>
     }
   ],
@@ -140,7 +141,7 @@ const data = {
       { value: "98.6%", label: "Model Matches" }
     ],
     highlights: [
-      "Migrated legacy transcoding systems to cloud-native convert engines",
+      "Migrated legacy transcoding systems to cloud-native transcoding engines",
       "Setup CloudFront CDN parameters for fast media deliveries",
       "Designed a real-time recommendation engine using vector indexes"
     ]
@@ -217,7 +218,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function MediaEntertainmentPage() {
   const mappedOverviewChallenges = data.challenges.map(c => c.title);
-  const mappedCompliance = data.compliance.map(c => `${c.title}: ${c.desc}`);
 
   return (
     <main className="min-h-screen bg-black text-white pt-16 font-sans">
@@ -274,7 +274,7 @@ export default function MediaEntertainmentPage() {
       />
 
       {/* 10. Compliance & Security */}
-      <IndustryCompliance compliances={mappedCompliance} />
+      <IndustryCompliance compliances={data.compliance} />
 
       {/* 11. Why Devopstrio */}
       <IndustryWhyChoose whyChoose={data.whyChoose} />
