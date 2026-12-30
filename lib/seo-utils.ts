@@ -62,8 +62,14 @@ export function generatePageMetadata({
     .replace(/\s+&\s+/g, " and ")
     .replace(/&amp;/gi, "and")
     .replace(/([a-zA-Z0-9])&([a-zA-Z0-9])/g, "$1 and $2");
-  if (cleanDesc.length > 155) {
-    cleanDesc = cleanDesc.substring(0, 152).trim().replace(/[\s,.-]+$/, "") + "...";
+  if (cleanDesc.length > 160) {
+    // Prefer ending on a complete sentence; otherwise cut at a word, never mid-word.
+    const clipped = cleanDesc.substring(0, 160);
+    const sentenceEnd = clipped.lastIndexOf(". ");
+    cleanDesc =
+      sentenceEnd >= 90
+        ? clipped.substring(0, sentenceEnd + 1)
+        : `${clipped.substring(0, 157).replace(/\s+\S*$/, "").replace(/[\s,.-]+$/, "")}...`;
   }
 
   const defaultKeywords = [
@@ -280,7 +286,7 @@ const ROUTE_SEO_MAP: Record<string, { title: string; description: string; keywor
   },
   "/services/cloud-services": {
     title: "Cloud Services UK | Turn Cloud Technology into Business Value",
-    description: "Unlock better IT performance with Cloud Services UK. Simplify cloud migration, strengthen infrastructure and optimise operations with solutions built for business needs.",
+    description: "Unlock better IT performance with Cloud Services UK. Simplify cloud migration, strengthen infrastructure and optimise day-to-day operations.",
     keywords: ["Cloud Services", "AWS Migration", "Azure Architecture", "GCP Consulting", "FinOps"]
   },
   "/services/cloud-services/cloud-migration": {
@@ -590,7 +596,7 @@ const ROUTE_SEO_MAP: Record<string, { title: string; description: string; keywor
     keywords: ["Google Cloud Services UK", "Google Cloud Services", "GCP Consulting UK", "Google Cloud Platform"]
   },
   "/services/cloud-services/cloud-managed-services": {
-    title: "Cloud Managed Services Services | Devopstrio",
+    title: "Cloud Managed Services | Devopstrio",
     description: "24/7 outsourced management, OS patching, and active cloud backups.",
     keywords: ["Cloud Managed Services", "Cloud Managed Services UK", "Devopstrio Services"]
   },
@@ -620,7 +626,7 @@ const ROUTE_SEO_MAP: Record<string, { title: string; description: string; keywor
     keywords: ["Infrastructure as Code", "Infrastructure as Code UK", "Devopstrio Services"]
   },
   "/services/devops-automation/kubernetes-services": {
-    title: "Kubernetes Services Services | Devopstrio",
+    title: "Kubernetes Services | Devopstrio",
     description: "Multi-tenant EKS, AKS, GKE clusters with Karpenter and service mesh.",
     keywords: ["Kubernetes Services", "Kubernetes Services UK", "Devopstrio Services"]
   },

@@ -529,8 +529,8 @@ export default function DevOpsInnovationLabPage() {
               Mission Overview
             </span>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-tight mb-5 text-white">
-              Where Delivery Engineering <br />
-              <span className="text-rose-500">Becomes Competitive Advantage</span>
+              Faster, Safer Releases <br />
+              <span className="text-rose-500">Built on Reliable Platforms</span>
             </h2>
           </Reveal>
 

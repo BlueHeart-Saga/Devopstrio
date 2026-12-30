@@ -519,8 +519,8 @@ export default function DataAnalyticsInnovationLabPage() {
               Mission Overview
             </span>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-tight mb-5 text-white">
-              Building the Data Backbone <br />
-              <span className="text-rose-500">of Modern Digital Enterprises</span>
+              Turning Raw Data Into <br />
+              <span className="text-rose-500">Decisions You Can Trust</span>
             </h2>
           </Reveal>
 
