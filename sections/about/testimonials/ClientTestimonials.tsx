@@ -182,17 +182,18 @@ export const ClientTestimonials = () => {
           
           <div className="lg:w-3/4 overflow-hidden relative w-full [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
             <motion.div 
-              className="flex gap-6 w-max"
+              className="flex w-max items-stretch"
               animate={{ x: ["0%", "-50%"] }}
               transition={{ repeat: Infinity, ease: "linear", duration: 40 }}
             >
               {marqueeReviews.map((review, idx) => (
-                <div key={idx} className="min-w-[280px] max-w-[280px] md:min-w-[320px] md:max-w-[320px] shrink-0 pt-2">
-                  <div className="bg-zinc-900 border border-zinc-800 p-6 rounded-2xl relative mb-6 shadow-xl">
-                    <p className="text-zinc-200 text-base leading-relaxed mb-4 line-clamp-4 font-sans">
+                /* Spacing is padding, not gap, so the loop repeats without a jump */
+                <div key={idx} aria-hidden={idx >= autoScrollReviews.length} className="flex w-[304px] shrink-0 flex-col pr-6 pt-2 md:w-[344px]">
+                  <div className="relative mb-5 flex flex-1 flex-col rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-xl">
+                    <p className="text-zinc-200 text-base leading-relaxed mb-5 font-sans">
                       {review.text}
                     </p>
-                    <div className="flex items-center gap-1">
+                    <div className="mt-auto flex items-center gap-1">
                       {[...Array(5)].map((_,i) => <Star key={i} className="w-4 h-4 text-emerald-400 fill-emerald-400" />)}
                     </div>
                   </div>

@@ -5,14 +5,14 @@ import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
 const industries = [
-  { image: "/webp/assets/Home-page/industries-icon/Banking.webp", name: "Banking & Finance", projects: "300+ projects", href: "/industries/banking-finance" },
-  { image: "/webp/assets/Home-page/industries-icon/Finacial.webp", name: "Financial Services", projects: "150+ projects", href: "/industries/banking-finance" },
-  { image: "/webp/assets/Home-page/industries-icon/healthcare.webp", name: "Healthcare", projects: "200+ projects", href: "/industries/healthcare-life-sciences" },
-  { image: "/webp/assets/Home-page/industries-icon/retails-ecommerce.webp", name: "Retail & E-Commerce", projects: "250+ projects", href: "/industries/retail-ecommerce" },
-  { image: "/webp/assets/Home-page/industries-icon/manufacture.webp", name: "Manufacturing", projects: "120+ projects", href: "/industries/manufacturing" },
-  { image: "/webp/assets/Home-page/industries-icon/media-entertainments.webp", name: "Media & Entertainment", projects: "100+ projects", href: "/industries/media-entertainment" },
-  { image: "/webp/assets/Home-page/industries-icon/tel-com.webp", name: "Telecommunications", projects: "90+ projects", href: "/industries/telecommunications" },
-  { image: "/webp/assets/Home-page/industries-icon/education.webp", name: "Education", projects: "80+ projects", href: "/industries/education" },
+  { image: "/webp/assets/Home-page/industries-icon/Banking.webp", name: "Banking & Finance", href: "/industries/banking-finance" },
+  { image: "/webp/assets/Home-page/industries-icon/Finacial.webp", name: "Financial Services", href: "/industries/banking-finance" },
+  { image: "/webp/assets/Home-page/industries-icon/healthcare.webp", name: "Healthcare", href: "/industries/healthcare-life-sciences" },
+  { image: "/webp/assets/Home-page/industries-icon/retails-ecommerce.webp", name: "Retail & E-Commerce", href: "/industries/retail-ecommerce" },
+  { image: "/webp/assets/Home-page/industries-icon/manufacture.webp", name: "Manufacturing", href: "/industries/manufacturing" },
+  { image: "/webp/assets/Home-page/industries-icon/media-entertainments.webp", name: "Media & Entertainment", href: "/industries/media-entertainment" },
+  { image: "/webp/assets/Home-page/industries-icon/tel-com.webp", name: "Telecommunications", href: "/industries/telecommunications" },
+  { image: "/webp/assets/Home-page/industries-icon/education.webp", name: "Education", href: "/industries/education" },
 ];
 
 const techPartners = [
@@ -61,28 +61,25 @@ export const IndustriesTrust = () => {
               >
                 <Link
                   href={ind.href}
-                  className="group flex flex-col justify-between h-full bg-zinc-950/80 border border-zinc-800 rounded-3xl p-6 sm:p-8 hover:border-rose-500/40 hover:bg-zinc-900/60 transition-all duration-300 text-center relative overflow-hidden cursor-pointer shadow-xl block"
+                  className="group flex flex-col justify-between h-full bg-zinc-950/80 border border-zinc-800 rounded-3xl p-6 hover:border-rose-500/40 hover:bg-zinc-900/60 transition-all duration-300 text-center relative overflow-hidden cursor-pointer shadow-xl block"
                 >
                   <div>
-                    <div className="mb-6 flex items-center justify-center">
+                    {/* The files have wide empty margins, so zoom in on the drawing */}
+                    <div className="mb-5 flex aspect-[3/2] w-full items-center justify-center overflow-hidden">
                       <img src={ind.image}
                         alt={ind.name}
-                        className="w-28 h-28 sm:w-32 sm:h-32 object-contain group-hover:scale-110 transition-transform duration-500"
+                        className="h-full w-full scale-[1.8] object-contain brightness-[1.7] transition-transform duration-500 group-hover:scale-[1.9]"
                       loading="lazy" />
                     </div>
 
-                    <h3 className="text-xl font-bold text-rose-500 mb-2 group-hover:text-rose-400 transition-colors uppercase tracking-wide font-sans">
+                    <h3 className="text-lg xl:text-xl font-bold text-rose-500 group-hover:text-rose-400 transition-colors uppercase tracking-wide font-sans">
                       {ind.name}
                     </h3>
-
-                    <p className="text-sm text-zinc-300 font-bold font-mono">
-                      {ind.projects}
-                    </p>
                   </div>
 
-                  <div className="border-t border-zinc-800/80 pt-4 mt-6 flex justify-center">
-                    <span className="text-xs text-rose-500 font-bold uppercase tracking-wider inline-flex items-center gap-1.5 font-mono">
-                      Explore Sector <ArrowUpRight size={14} />
+                  <div className="border-t border-zinc-800/80 pt-5 mt-5 flex justify-center">
+                    <span className="inline-flex items-center gap-2 text-base font-semibold text-white transition-colors group-hover:text-rose-400">
+                      Explore Sector <ArrowUpRight size={18} />
                     </span>
                   </div>
                 </Link>

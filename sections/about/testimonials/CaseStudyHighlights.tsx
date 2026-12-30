@@ -1,5 +1,5 @@
 "use client";
-import React, { useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { ChevronRight, ChevronLeft } from "lucide-react";
@@ -109,17 +109,38 @@ export const CaseStudyHighlights = () => {
     (cs) => activeCategory === "All" || cs.category === activeCategory
   );
 
-  const scrollLeft = () => {
-    if (carouselRef.current) {
-      carouselRef.current.scrollBy({ left: -360, behavior: "smooth" });
-    }
+  // Only show an arrow when there is something to scroll to on that side.
+  const [canScroll, setCanScroll] = useState({ left: false, right: false });
+
+  const updateArrows = useCallback(() => {
+    const el = carouselRef.current;
+    if (!el) return;
+    const left = el.scrollLeft > 8;
+    const right = el.scrollLeft + el.clientWidth < el.scrollWidth - 8;
+    setCanScroll((prev) => (prev.left === left && prev.right === right ? prev : { left, right }));
+  }, []);
+
+  useEffect(() => {
+    const el = carouselRef.current;
+    if (!el) return;
+    el.scrollTo({ left: 0 });
+    updateArrows();
+    // Cards leaving the row still take up space until their exit animation ends.
+    const settle = setTimeout(updateArrows, 400);
+    const observer = new ResizeObserver(updateArrows);
+    observer.observe(el);
+    return () => {
+      clearTimeout(settle);
+      observer.disconnect();
+    };
+  }, [activeCategory, updateArrows]);
+
+  const scrollByCard = (direction: 1 | -1) => {
+    carouselRef.current?.scrollBy({ left: direction * 360, behavior: "smooth" });
   };
 
-  const scrollRight = () => {
-    if (carouselRef.current) {
-      carouselRef.current.scrollBy({ left: 360, behavior: "smooth" });
-    }
-  };
+  const arrowClass =
+    "absolute top-1/2 z-20 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-zinc-700 bg-black/80 text-white shadow-xl backdrop-blur transition-colors hover:border-rose-500 hover:bg-rose-600 md:flex";
 
   return (
     <section id="case-studies" className="py-16 sm:py-24 bg-black relative overflow-hidden font-sans border-t border-zinc-900 scroll-mt-20">
@@ -153,7 +174,8 @@ export const CaseStudyHighlights = () => {
         <div className="relative">
           <div
             ref={carouselRef}
-            className="relative flex items-stretch overflow-x-auto gap-5 pb-8 snap-x snap-mandatory scrollbar-hide"
+            onScroll={updateArrows}
+            className="relative flex items-stretch overflow-x-auto gap-5 snap-x snap-mandatory scrollbar-hide"
           >
             <AnimatePresence mode="popLayout">
               {filteredStudies.map((study) => (
@@ -199,28 +221,20 @@ export const CaseStudyHighlights = () => {
                <div className="text-zinc-400 text-center w-full py-20 font-medium font-sans">No stories found for this category.</div>
             )}
           </div>
+
+          {/* Side arrows (phones swipe instead) */}
+          {canScroll.left && (
+            <button type="button" onClick={() => scrollByCard(-1)} aria-label="Previous stories" className={`${arrowClass} -left-3`}>
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+          )}
+          {canScroll.right && (
+            <button type="button" onClick={() => scrollByCard(1)} aria-label="More stories" className={`${arrowClass} -right-3`}>
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          )}
         </div>
         
-        {/* Navigation Arrows */}
-        {filteredStudies.length > 0 && (
-          <div className="flex gap-3 mt-4 justify-center">
-            <button 
-              onClick={scrollLeft}
-              className="w-12 h-12 rounded-full border border-zinc-800 bg-zinc-900 flex items-center justify-center text-zinc-300 hover:text-white hover:border-rose-500 transition-all duration-300"
-              aria-label="Previous"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <button 
-              onClick={scrollRight}
-              className="w-12 h-12 rounded-full border border-zinc-800 bg-zinc-900 flex items-center justify-center text-zinc-300 hover:text-white hover:border-rose-500 transition-all duration-300"
-              aria-label="Next"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </div>
-        )}
-
         {/* View All Case Studies Button */}
         <div className="mt-10 flex justify-center">
           <Link

@@ -282,10 +282,6 @@ export function IndustryUseCases({ useCases }: IndustryUseCasesProps) {
 
                   {/* Card Content */}
                   <div className="p-6 flex flex-col flex-grow text-left relative z-10">
-                    <span className="text-[11px] font-mono tracking-widest text-[#E11D48] uppercase font-semibold block mb-2">
-                      Engineering Deployment
-                    </span>
-
                     <h3 className="text-xl sm:text-2xl font-bold text-white mb-2 leading-snug group-hover:text-rose-400 transition-colors font-sans">
                       {uc.title}
                     </h3>

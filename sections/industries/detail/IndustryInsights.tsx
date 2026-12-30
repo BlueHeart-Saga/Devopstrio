@@ -72,7 +72,7 @@ export function IndustryInsights({ insights }: IndustryInsightsProps) {
         if (posts && posts.length > 0) {
           const mapped = posts.map(post => ({
             title: post.title,
-            desc: post.excerpt || "Read more about this technology update on Devopstrio.",
+            desc: post.excerpt?.trim() || "Read more about this technology update on Devopstrio.",
             link: `/insights/${post.category.slug}/${post.id}`,
             image: post.image || undefined
           }));
@@ -162,20 +162,20 @@ export function IndustryInsights({ insights }: IndustryInsightsProps) {
             const displayImage = ins.image || defaultImages[idx % defaultImages.length];
 
             return (
-              <Reveal key={idx} delay={idx * 0.05} className="flex-shrink-0 snap-start">
+              <Reveal key={idx} delay={idx * 0.05} className="flex flex-shrink-0 snap-start">
                 <Link
                   href={ins.link}
-                  className="group block w-[320px] sm:w-[350px] aspect-[3/4] bg-[#0b0b0c] border border-white/10 rounded-[24px] p-6 hover:border-rose-500/35 hover:shadow-[0_8px_32px_rgba(244,63,94,0.08)] transition-all duration-300 relative overflow-hidden cursor-pointer"
+                  className="group flex w-[290px] flex-col sm:w-[350px] bg-[#0b0b0c] border border-white/10 rounded-[24px] p-6 hover:border-rose-500/35 hover:shadow-[0_8px_32px_rgba(244,63,94,0.08)] transition-all duration-300 relative overflow-hidden cursor-pointer"
                 >
 
                   {/* Subtle Inner Glow on Hover */}
                   <div className="absolute inset-0 bg-gradient-to-br from-[#E11D48]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-0" />
 
-                  <div className="flex flex-col h-full justify-between relative z-10">
+                  <div className="flex flex-1 flex-col relative z-10">
 
                     <div>
                       {/* Double-bordered Image showcasing topic */}
-                      <div className="relative w-full aspect-[16/10] rounded-[16px] border border-white/10 p-0.5 bg-zinc-950 overflow-hidden group-hover:border-rose-500/20 transition-all duration-300 mb-6">
+                      <div className="relative w-full aspect-[16/10] rounded-[16px] border border-white/10 p-0.5 bg-zinc-950 overflow-hidden group-hover:border-rose-500/20 transition-all duration-300 mb-5">
                         <img src={displayImage}
                           alt={ins.title}
                           className="w-full h-full object-cover rounded-[14px] transition-transform duration-700 group-hover:scale-[1.03] select-none pointer-events-none"
@@ -183,19 +183,22 @@ export function IndustryInsights({ insights }: IndustryInsightsProps) {
                       </div>
 
                       {/* Title */}
-                      <h4 className="text-lg font-semibold text-white mb-2 leading-snug group-hover:text-[#E11D48] transition-colors duration-300">
+                      <h4 className="text-lg font-semibold text-white mb-3 leading-snug group-hover:text-[#E11D48] transition-colors duration-300">
                         {ins.title}
                       </h4>
                     </div>
 
-                    <div>
-                      {/* Description */}
-                      {/* <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-normal line-clamp-3">
-                        {ins.desc}
-                      </p> */}
+                    <div className="flex flex-1 flex-col">
+                      {/* Subtitle */}
+                      {ins.desc && (
+                        <p className="text-base text-zinc-300 leading-relaxed font-normal line-clamp-3">
+                          {ins.desc}
+                        </p>
+                      )}
+                      <div className="h-5 shrink-0" />
 
                       {/* Read Article Indicator Footer */}
-                      <div className="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-zinc-400 group-hover:text-white transition-colors duration-300">
+                      <div className="mt-auto pt-4 border-t border-white/5 flex items-center justify-between text-zinc-400 group-hover:text-white transition-colors duration-300">
                         <span className="text-xs uppercase font-semibold tracking-wider">
                           Read Article
                         </span>
