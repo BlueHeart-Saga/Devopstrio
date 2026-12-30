@@ -72,7 +72,7 @@ const deliveryTeamData: DeliveryTeamMember[] = [
   },
   {
     id: "del-10",
-    name: "Sakaishwarya",
+    name: "Saka Iswarya",
     role: "UI/UX Designer",
     image: "/webp/assets/About-page/leadership/v2/sakaiswarya.webp",
   },
@@ -118,7 +118,7 @@ const deliveryTeamData: DeliveryTeamMember[] = [
   // Row 5 (17 to 18)
   {
     id: "del-17",
-    name: "Chrintha",
+    name: "Chrisntha",
     role: "Developer",
     image: "/webp/assets/About-page/leadership/v2/chrintha.webp",
   },

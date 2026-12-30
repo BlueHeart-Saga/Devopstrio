@@ -153,7 +153,7 @@ export const CaseStudyHighlights = () => {
         <div className="relative">
           <div
             ref={carouselRef}
-            className="relative flex items-stretch overflow-x-auto gap-5 pb-8 snap-x snap-mandatory hide-scrollbar"
+            className="relative flex items-stretch overflow-x-auto gap-5 pb-8 snap-x snap-mandatory scrollbar-hide"
           >
             <AnimatePresence mode="popLayout">
               {filteredStudies.map((study) => (

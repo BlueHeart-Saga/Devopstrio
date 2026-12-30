@@ -24,7 +24,7 @@ export const SupportHero = () => {
       {/* Background ambient lighting */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_40%,rgba(255,255,255,0.03),transparent)] pointer-events-none" />
 
-      <div className="w-full max-w-5xl mx-auto relative h-[500px] md:h-[650px] mt-10 md:mt-0">
+      <div className="w-full max-w-5xl mx-auto relative h-[640px] md:h-[650px] mt-10 md:mt-0">
         
         {/* Floating Icons (Elliptical U-Shape Curve) */}
         {floatingIcons.map((item, idx) => (
@@ -40,11 +40,13 @@ export const SupportHero = () => {
             }}
             style={{ 
               left: item.left, 
-              top: item.top,
-              width: item.size,
-              height: item.size,
+              // On phones the curve sits below the text instead of around it.
+              ["--top" as string]: item.top,
+              ["--top-mobile" as string]: `${(74 + (parseFloat(item.top) - 20) * 0.28).toFixed(1)}%`,
+              width: `clamp(${item.size * 0.5}px, ${(item.size / 10.24).toFixed(2)}vw, ${item.size}px)`,
+              aspectRatio: "1 / 1",
             }}
-            className={`absolute -translate-x-1/2 -translate-y-1/2 flex items-center justify-center text-white drop-shadow-2xl`}
+            className={`absolute top-[var(--top-mobile)] md:top-[var(--top)] -translate-x-1/2 -translate-y-1/2 flex items-center justify-center text-white drop-shadow-2xl`}
           >
             <img src={`/webp/assets/About-page/support/social/${item.img}`}
               alt={item.name}
@@ -71,7 +73,7 @@ export const SupportHero = () => {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="text-4xl md:text-5xl lg:text-[64px] font-bold text-white mb-6 leading-[1.1] tracking-tight"
           >
-            Route issues to the<br className="hidden md:block" />
+            Route issues to the{" "}<br className="hidden md:block" />
             right place, every time
           </motion.h1>
 

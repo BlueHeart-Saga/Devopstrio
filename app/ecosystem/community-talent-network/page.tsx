@@ -46,9 +46,7 @@ export default function CommunityTalentNetworkPage() {
       <CommunityEcosystem />
 
       {/* 03. Engineering Guilds & Growth Framework */}
-      <div id="guilds" className="scroll-mt-20">
-        <CommunityGrowthFramework />
-      </div>
+      <CommunityGrowthFramework />
 
       {/* 04. Success Stories */}
       <div id="success-stories" className="scroll-mt-20">

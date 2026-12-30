@@ -13,7 +13,7 @@ export function GlobalCommunityImpact() {
       tag: "ACADEMIA",
       desc: "Partnering with top technical universities for hands-on cloud labs, final-year capstone projects, and direct internship pipelines.",
       stat: "15+ Partner Universities",
-      link: "/ecosystem/community-talent-network"
+      link: "/ecosystem/community-talent-network/university-programs"
     },
     {
       title: "Open Source Code Asset Hub",
@@ -29,7 +29,7 @@ export function GlobalCommunityImpact() {
       tag: "INNOVATION",
       desc: "Annual engineering hackathons awarding innovation grants, cloud credits, and direct career acceleration opportunities.",
       stat: "$50K+ Grants Awarded",
-      link: "/ecosystem/community-talent-network"
+      link: "/ecosystem/community-talent-network/engineering-community"
     },
     {
       title: "Women in Tech Mentorship",
@@ -37,7 +37,7 @@ export function GlobalCommunityImpact() {
       tag: "LEADERSHIP",
       desc: "Dedicated 1-on-1 mentorship connecting senior principal architects with rising female leaders across cloud and DevOps.",
       stat: "200+ Mentorship Hours",
-      link: "/ecosystem/community-talent-network"
+      link: "/ecosystem/community-talent-network/talent-network"
     }
   ];
 
@@ -89,6 +89,7 @@ export function GlobalCommunityImpact() {
                   </span> */}
                   <a
                     href={init.link}
+                    aria-label={`Open ${init.title}`}
                     className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-zinc-400 hover:text-white transition-colors"
                   >
                     <ArrowUpRight className="w-3.5 h-3.5" />

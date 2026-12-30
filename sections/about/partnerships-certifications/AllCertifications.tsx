@@ -83,7 +83,7 @@ export function AllCertifications() {
           {displayedCertifications.map((item, idx) => (
             <div
               key={`${item.title}-${idx}`}
-              className="w-full h-36 sm:h-40 md:h-44 border-r border-b border-zinc-800/80 bg-zinc-950/60 flex flex-col items-center justify-between p-4 sm:p-5 relative overflow-hidden group cursor-pointer hover:bg-zinc-900/80 hover:border-rose-500/40 transition-all duration-300"
+              className="w-full h-36 sm:h-40 md:h-44 border-r border-b border-zinc-800/80 bg-zinc-950/60 flex flex-col items-center justify-between p-4 sm:p-5 relative overflow-hidden group hover:border-rose-500/40 transition-all duration-300"
             >
               {/* Hover Ambient Glow */}
               <div className="absolute inset-0 bg-gradient-to-b from-rose-500/10 via-transparent to-rose-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />

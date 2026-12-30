@@ -41,7 +41,7 @@ export function BrandStory() {
                 </div>
 
                 <a
-                  href="/about"
+                  href="/about/leadership-team#executive-leadership"
                   className="inline-flex items-center gap-2 text-white font-semibold text-base group/link w-fit"
                 >
                   Our Leadership Team

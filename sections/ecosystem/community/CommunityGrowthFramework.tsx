@@ -38,7 +38,7 @@ export function CommunityGrowthFramework() {
   ];
 
   return (
-    <section id="guilds" className="w-full py-24 bg-black text-white border-b border-zinc-900 relative overflow-hidden">
+    <section id="framework" className="scroll-mt-20 w-full py-24 bg-black text-white border-b border-zinc-900 relative overflow-hidden">
       {/* Background Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-rose-600/[0.015] rounded-full blur-[140px] pointer-events-none" />
 
@@ -59,7 +59,7 @@ export function CommunityGrowthFramework() {
         </Reveal>
 
         {/* Guilds Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto mb-16">
+        <div id="guilds" className="scroll-mt-28 grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto mb-16">
           {guilds.map((guild, idx) => (
             <Reveal key={guild.title} delay={idx * 0.1}>
               <div className="group flex flex-col justify-between bg-zinc-950/40 border border-white/5 hover:border-rose-500/30 rounded-3xl p-8 transition-all duration-300 h-full backdrop-blur-md">

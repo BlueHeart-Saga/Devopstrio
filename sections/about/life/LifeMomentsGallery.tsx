@@ -25,6 +25,12 @@ type FlattenedMoment = {
   year: string;
 };
 
+// Uploaded photos are full-size camera files, so request a resized copy.
+const eventImage = (src: string, width: 640 | 1600) =>
+  src.startsWith("https://marketingstorein.blob.core.windows.net/devopstrio/uploads/")
+    ? `/api/events/image?src=${encodeURIComponent(src)}&w=${width}`
+    : src;
+
 // 3D Book / Paper-Turn Animation Variants
 const bookPageVariants: Variants = {
   enter: (direction: number) => ({
@@ -250,7 +256,7 @@ export const LifeMomentsGallery = () => {
               <div className="relative aspect-[16/10] w-full rounded-[1.25rem] overflow-hidden bg-zinc-950">
                 {/* Image */}
                 <Image 
-                  src={item.src} 
+                  src={eventImage(item.src, 640)} 
                   alt={item.title || item.category || "Event Image"} 
                   fill 
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -390,7 +396,7 @@ export const LifeMomentsGallery = () => {
                   {/* Photo Display */}
                   <div className="relative w-full flex-1 bg-black overflow-hidden flex items-center justify-center">
                     <Image
-                      src={currentMoment.src}
+                      src={eventImage(currentMoment.src, 1600)}
                       alt={currentMoment.title || currentMoment.category}
                       fill
                       className="object-contain"
