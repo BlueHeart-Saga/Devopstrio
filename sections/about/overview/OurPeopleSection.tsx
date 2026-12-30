@@ -341,7 +341,7 @@ export function OurPeopleSection() {
                           </div>
 
                           {/* Bottom Border / Polaroid Info Area that smoothly expands on hover revealing Signature Name */}
-                          <div className="w-full grid grid-rows-[0fr] group-hover:grid-rows-[1fr] opacity-0 group-hover:opacity-100 transition-all duration-300 ease-out">
+                          <div className="w-full">
                             <div className="overflow-hidden pt-2 sm:pt-2.5 pb-1 flex items-center justify-center">
                               <h4
                                 style={{ fontFamily: "'Caveat', 'Alex Brush', 'Kaushan Script', cursive" }}

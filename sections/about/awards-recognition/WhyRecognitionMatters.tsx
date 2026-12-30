@@ -50,8 +50,7 @@ export function WhyRecognitionMatters() {
                   {point.title}
                 </h3>
                 
-                {/* Description Text (Only visible on hover) */}
-                <div className="opacity-0 max-h-0 overflow-hidden group-hover:opacity-100 group-hover:max-h-48 group-hover:mt-3 transition-all duration-300 ease-in-out">
+                <div className="mt-3">
                   <p className="text-zinc-300 text-base font-normal leading-relaxed font-sans">
                     {point.description}
                   </p>

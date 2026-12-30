@@ -233,8 +233,13 @@ const bgWaves: Record<string, string> = {
 export function CategoriesGrid() {
   const [activeTab, setActiveTab] = useState("ai-data-innovation");
 
-  // Auto cycle tabs every 6 seconds
+  const [isReading, setIsReading] = useState(false);
+
+  // Auto cycle tabs every 6 seconds on desktop, but never while someone is
+  // reading the cards. On smaller screens the stacked cards differ in height
+  // between tabs, so switching by itself would make the page jump.
   useEffect(() => {
+    if (isReading || !window.matchMedia("(min-width: 1024px)").matches) return;
     const timer = setTimeout(() => {
       const currentIndex = richServiceCategories.findIndex(
         (cat) => cat.id === activeTab
@@ -244,7 +249,7 @@ export function CategoriesGrid() {
     }, 6000);
 
     return () => clearTimeout(timer);
-  }, [activeTab]);
+  }, [activeTab, isReading]);
 
   // Smooth scroll active tab pill into view in the horizontal container without triggering page-level scrolling
   useEffect(() => {
@@ -317,7 +322,13 @@ export function CategoriesGrid() {
         </div>
 
         {/* Categories Main Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 items-stretch">
+        <div
+          className="grid grid-cols-1 lg:grid-cols-4 gap-6 items-stretch"
+          onMouseEnter={() => setIsReading(true)}
+          onMouseLeave={() => setIsReading(false)}
+          onFocus={() => setIsReading(true)}
+          onBlur={() => setIsReading(false)}
+        >
 
           {/* Left Tall Card (Col 1, Spans entire height / 2 rows on desktop) */}
           <Reveal className="lg:col-span-1 h-full">
@@ -345,13 +356,9 @@ export function CategoriesGrid() {
                 <h3 className="text-2xl md:text-3xl font-semibold text-white tracking-tight leading-snug mb-4 group-hover/tall:text-rose-400 transition-colors font-sans">
                   Grow your business with trustworthy {selectedCategory.name}
                 </h3>
-                <div className="grid grid-rows-[0fr] group-hover/tall:grid-rows-[1fr] opacity-0 group-hover/tall:opacity-100 transition-all duration-300 ease-in-out">
-                  <div className="overflow-hidden">
-                    <p className="text-zinc-200 text-sm md:text-base font-medium leading-relaxed pb-2 transform translate-y-2 group-hover/tall:translate-y-0 transition-transform duration-300 ease-in-out">
-                      {selectedCategory.desc}
-                    </p>
-                  </div>
-                </div>
+                <p className="text-base font-medium leading-relaxed text-zinc-200">
+                  {selectedCategory.desc}
+                </p>
               </div>
 
               {/* Card bottom button */}
@@ -374,7 +381,7 @@ export function CategoriesGrid() {
           <div className="lg:col-span-3 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {selectedCategory.items.slice(0, 6).map((item, idx) => (
               <Reveal key={item.name} delay={idx * 0.04} className="h-full">
-                <div className="group/card flex flex-col justify-between bg-zinc-950/40 border border-white/10 hover:border-rose-500/30 hover:bg-zinc-950/70 rounded-2xl p-6 md:p-7 transition-all duration-300 min-h-[180px] md:min-h-[200px] h-full relative overflow-hidden backdrop-blur-md shadow-[0_8px_32px_0_rgba(0,0,0,0.37)]">
+                <div className="group/card flex flex-col justify-between bg-zinc-950/40 border border-white/10 hover:border-rose-500/30 hover:bg-zinc-950/70 rounded-2xl p-6 md:p-7 transition-all duration-300 min-h-[180px] md:min-h-[200px] lg:min-h-[254px] h-full relative overflow-hidden backdrop-blur-md shadow-[0_8px_32px_0_rgba(0,0,0,0.37)]">
 
                   {/* Subtle color highlight glow on hover */}
                   <div className="absolute inset-0 bg-gradient-to-br from-rose-600/0 via-rose-600/0 to-rose-600/5 opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 pointer-events-none" />
@@ -384,13 +391,9 @@ export function CategoriesGrid() {
                     <h4 className="text-lg md:text-xl font-semibold text-rose-500 group-hover:text-rose-400 transition-colors mb-2.5">
                       {item.name}
                     </h4>
-                    <div className="grid grid-rows-[0fr] group-hover/card:grid-rows-[1fr] opacity-0 group-hover/card:opacity-100 transition-all duration-300 ease-in-out">
-                      <div className="overflow-hidden">
-                        <p className="text-sm md:text-base text-zinc-300 font-normal leading-relaxed pb-4 transform translate-y-2 group-hover/card:translate-y-0 transition-transform duration-300 ease-in-out">
-                          {item.desc}
-                        </p>
-                      </div>
-                    </div>
+                    <p className="pb-5 text-base font-normal leading-relaxed text-zinc-300">
+                      {item.desc}
+                    </p>
                   </div>
 
                   {/* Link action details */}

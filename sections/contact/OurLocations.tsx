@@ -138,7 +138,7 @@ export function OurLocations() {
                     </span>
 
                     {/* Address Details & Map Button - Appears On Hover */}
-                    <div className="max-h-0 opacity-0 group-hover:max-h-64 group-hover:opacity-100 transition-all duration-500 ease-in-out overflow-hidden flex flex-col items-center">
+                    <div className="flex flex-col items-center">
                       <div className="pt-3 pb-4 text-base sm:text-lg text-zinc-200 font-normal leading-relaxed max-w-[320px]">
                         {office.details.split('\n').map((line, i) => (
                           <React.Fragment key={i}>

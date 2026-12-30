@@ -1847,14 +1847,6 @@ export function DetailedServices({ hideExploreButton = false }: DetailedServices
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-4xl mx-auto mb-12">
-          <Reveal>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-rose-500/20 bg-rose-500/10 mb-4 shadow-[0_0_15px_rgba(225,29,72,0.1)]">
-              <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
-              <span className="text-xs font-semibold uppercase tracking-wider text-rose-400">
-                INTEGRATIONS & CAPABILITIES ECOSYSTEM
-              </span>
-            </div>
-          </Reveal>
           <Reveal delay={0.1}>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white mb-4">
               EVOLVE Your Enterprise with{" "}
@@ -1956,11 +1948,9 @@ export function DetailedServices({ hideExploreButton = false }: DetailedServices
 
                   <ul className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
                     {items.map((item) => (
-                      // Fixed-height slot keeps the grid stable; the card inside grows on hover and floats over its neighbours.
-                      <li key={`${item.category}-${item.name}`} className="relative h-[200px]">
+                      <li key={`${item.category}-${item.name}`} className="h-full">
                         <article
-                          tabIndex={0}
-                          className="group/card absolute inset-x-0 top-0 min-h-full cursor-default rounded-xl border border-zinc-800 bg-[#080808] p-5 outline-none transition-all duration-200 hover:z-20 hover:border-zinc-600 hover:bg-zinc-950 hover:shadow-[0_16px_40px_rgba(0,0,0,0.75)] focus-visible:z-20 focus-visible:border-rose-500/60 focus-visible:bg-zinc-950"
+                          className="h-full rounded-xl border border-zinc-800 bg-[#080808] p-5 transition-colors duration-200 hover:border-zinc-600 hover:bg-zinc-950"
                         >
                           <div className="flex items-start justify-between gap-3">
                             <div className="w-11 h-11 rounded-lg bg-white border border-zinc-200 flex items-center justify-center shrink-0 shadow-sm p-2">
@@ -1979,10 +1969,10 @@ export function DetailedServices({ hideExploreButton = false }: DetailedServices
                             </div>
                           </div>
 
-                          <h5 className="mt-4 text-base font-semibold text-white line-clamp-2 group-hover/card:line-clamp-none group-focus-visible/card:line-clamp-none">
+                          <h5 className="mt-4 text-base font-semibold text-white ">
                             {item.name}
                           </h5>
-                          <p className="mt-2 text-xs text-zinc-400 font-normal leading-relaxed line-clamp-2 group-hover/card:line-clamp-none group-focus-visible/card:line-clamp-none">
+                          <p className="mt-2 text-sm text-zinc-300 font-normal leading-relaxed ">
                             {item.desc}
                           </p>
                         </article>

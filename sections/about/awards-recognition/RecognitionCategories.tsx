@@ -51,8 +51,7 @@ export function RecognitionCategories() {
                     {cat.title}
                   </h3>
                   
-                  {/* Description Text (Only visible on hover) */}
-                  <div className="opacity-0 max-h-0 overflow-hidden group-hover:opacity-100 group-hover:max-h-48 group-hover:mt-2 transition-all duration-300 ease-in-out">
+                  <div className="mt-2">
                     <p className="text-zinc-300 text-base leading-relaxed font-normal font-sans">
                       {cat.description}
                     </p>

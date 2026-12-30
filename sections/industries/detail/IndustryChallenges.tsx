@@ -26,7 +26,7 @@ export function IndustryChallenges({ challenges }: IndustryChallengesProps) {
           </h2>
         </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
           {challenges.map((chal, idx) => (
             <Reveal key={idx} delay={idx * 0.05} className="h-full">
               <div className="group h-full bg-zinc-950/40 backdrop-blur-md border border-zinc-800/60 hover:border-rose-500/50 rounded-2xl p-7 lg:p-8 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_20px_50px_rgba(225,29,72,0.12)] flex flex-col justify-between relative overflow-hidden cursor-pointer">
@@ -52,8 +52,7 @@ export function IndustryChallenges({ challenges }: IndustryChallengesProps) {
                   </h4>
                 </div>
 
-                {/* Description Revealed ONLY on Hover (Expandable Accordion Animation) */}
-                <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] opacity-0 group-hover:opacity-100 transition-all duration-500 ease-in-out">
+                <div>
                   <div className="overflow-hidden pt-4">
                     <div className="text-zinc-300 text-base sm:text-lg leading-relaxed font-normal border-t border-zinc-800/80 pt-3">
                       {chal.desc}

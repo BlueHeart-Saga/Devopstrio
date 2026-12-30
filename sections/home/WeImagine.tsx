@@ -98,7 +98,7 @@ export function WeImagine() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
           {cards.map((card) => (
             <Reveal key={card.title} delay={card.delay} className="h-full">
-              <div className="relative rounded-[24px] border border-zinc-800/80 bg-[#0A0A0A] p-6 md:p-8 flex flex-col justify-between group h-full shadow-lg overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-zinc-700 min-h-[390px] md:min-h-[420px] cursor-pointer">
+              <div className="relative rounded-[24px] border border-zinc-800/80 bg-[#0A0A0A] p-6 md:p-8 flex flex-col justify-between group h-full shadow-lg overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-zinc-700  cursor-pointer">
                 
                 {/* Expanding Image Layer with Glassmorphism */}
                 <div className="absolute inset-0 z-0 [clip-path:circle(0%_at_100%_100%)] group-hover:[clip-path:circle(150%_at_100%_100%)] transition-all duration-700 ease-in-out pointer-events-none">
@@ -120,16 +120,16 @@ export function WeImagine() {
                 {/* Content Layer */}
                 <div className="relative z-10 flex flex-col justify-between h-full">
                   
-                  {/* Title Glides UP to Top on Hover */}
-                  <div className="transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] transform group-hover:translate-y-0 translate-y-[120px] md:translate-y-[135px]">
+                  {/* Title */}
+                  <div className="mb-5">
                     <h3 className="text-xl md:text-2xl font-bold text-white tracking-tight leading-snug group-hover:text-rose-400 transition-colors duration-300">
                       {card.title}
                     </h3>
                   </div>
 
-                  {/* Description & Bullet Points Slide UP & Fade in on Hover */}
-                  <div className="transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] transform group-hover:translate-y-0 group-hover:opacity-100 translate-y-10 opacity-0 pointer-events-none group-hover:pointer-events-auto">
-                    <p className="text-zinc-100 text-sm md:text-base leading-relaxed mb-5 font-normal group-hover:text-white transition-colors duration-500">
+                  {/* Description and bullet points */}
+                  <div className="flex flex-1 flex-col justify-between">
+                    <p className="text-zinc-200 text-base leading-relaxed mb-5 font-normal group-hover:text-white transition-colors duration-500">
                       {card.desc}
                     </p>
 

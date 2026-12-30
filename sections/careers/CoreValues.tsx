@@ -79,8 +79,7 @@ export function CoreValues() {
                       </span>
                     </div>
 
-                    {/* Description revealed smoothly ONLY on hover */}
-                    <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-all duration-400 ease-in-out opacity-0 group-hover:opacity-100 mt-0 group-hover:mt-3.5">
+                    <div className="mt-3.5">
                       <div className="overflow-hidden">
                         <p className="text-sm sm:text-base md:text-lg text-zinc-200 font-semibold leading-relaxed m-0 pt-1">
                           {val.desc}

@@ -400,9 +400,8 @@ export function ExcellenceFramework() {
                       </h4>
                     </div>
 
-                    {/* Short 2-line description visible smoothly on hover */}
                     <div className="relative z-10 mt-auto pt-3">
-                      <p className="text-xs sm:text-[13px] text-zinc-400 font-normal leading-relaxed line-clamp-2 transition-all duration-300 opacity-90 sm:opacity-0 sm:group-hover/card:opacity-100 sm:translate-y-1 sm:group-hover/card:translate-y-0 group-hover/card:text-zinc-200">
+                      <p className="text-sm md:text-base text-zinc-300 font-normal leading-relaxed">
                         {pt.desc}
                       </p>
                     </div>

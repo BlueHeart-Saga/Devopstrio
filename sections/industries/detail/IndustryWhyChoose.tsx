@@ -122,8 +122,7 @@ export function IndustryWhyChoose({ whyChoose }: IndustryWhyChooseProps) {
                       {why.title}
                     </h3>
                     
-                    {/* Description Revealed ONLY on Hover */}
-                    <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] opacity-0 group-hover:opacity-100 transition-all duration-500 ease-in-out">
+                    <div>
                       <div className="overflow-hidden pt-3">
                         <div className="text-base sm:text-lg text-zinc-300 leading-relaxed font-normal border-t border-white/10 pt-3">
                           {why.desc}

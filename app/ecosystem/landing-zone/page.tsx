@@ -1023,18 +1023,12 @@ Direct Contacts:
                           </div>
                         </div>
 
-                        {/* Title & Description Container (Fixed Height Smooth Swap on Hover) */}
-                        <div className="relative min-h-[85px] md:min-h-[92px] flex items-center my-2 overflow-hidden">
-                          {/* Normal State: Repo Title */}
-                          <h3 className="text-xl md:text-2xl font-semibold text-white group-hover:text-rose-400 transition-all duration-300 tracking-tight leading-snug absolute inset-0 flex items-start group-hover:opacity-0 group-hover:-translate-y-2 pointer-events-none">
-                            {repo.name}
-                          </h3>
-
-                          {/* Hover State: 2-line Sub-content Description */}
-                          <p className="text-zinc-300 text-sm md:text-base font-normal leading-relaxed line-clamp-3 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300 absolute inset-0 flex items-start">
-                            {repo.desc}
-                          </p>
-                        </div>
+                        <h3 className="text-xl md:text-2xl font-semibold text-white group-hover:text-rose-400 transition-colors duration-300 tracking-tight leading-snug mb-3">
+                          {repo.name}
+                        </h3>
+                        <p className="text-zinc-300 text-base font-normal leading-relaxed line-clamp-3 mb-5">
+                          {repo.desc}
+                        </p>
                       </div>
 
                       {/* Card Bottom Meta & Action Buttons */}

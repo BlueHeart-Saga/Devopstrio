@@ -111,9 +111,9 @@ export function LifecycleSection() {
                     </h3>
 
                     {/* Step Description */}
-                    <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] opacity-0 group-hover:opacity-100 transition-all duration-300 ease-in-out">
+                    <div>
                       <div className="overflow-hidden">
-                        <p className="text-sm sm:text-base text-zinc-300 font-medium leading-relaxed pt-1 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300 ease-in-out">
+                        <p className="text-sm sm:text-base text-zinc-300 font-medium leading-relaxed pt-1">
                           {phase.desc}
                         </p>
                       </div>

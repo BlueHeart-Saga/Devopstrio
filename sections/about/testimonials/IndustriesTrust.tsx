@@ -20,8 +20,8 @@ const techPartners = [
   { name: "AWS", logo: "/webp/assets/Devopstrio_Partners/aws.webp", href: "/ecosystem/partnerships/aws" },
   { name: "Google Cloud", logo: "/assets/Tech-icons/google-cloud-logo_svgstack_com_28371780931185.svg", href: "/ecosystem/partnerships/google-cloud" },
   { name: "Oracle", logo: "/assets/Tech-icons/oracle-logo_svgstack_com_28991780931429.svg", href: "/ecosystem/partnerships/oracle" },
-  { name: "Docker", logo: "/assets/Tech-icons/docker-logo_svgstack_com_28191780931128.svg", href: "/ecosystem/technologies" },
-  { name: "Linux", logo: "/assets/Tech-icons/linux-logo_svgstack_com_28711780931364.svg", href: "/ecosystem/technologies" },
+  { name: "Docker", logo: "/assets/Tech-icons/docker-logo_svgstack_com_28191780931128.svg", href: "/ecosystem/technology-stack" },
+  { name: "Linux", logo: "/assets/Tech-icons/linux-logo_svgstack_com_28711780931364.svg", href: "/ecosystem/technology-stack" },
 ];
 
 const certifications = [

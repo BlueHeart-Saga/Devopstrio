@@ -21,9 +21,13 @@ export function EcosystemPillars() {
   const domainsList = Object.values(ecosystemDomains);
   const [activeTab, setActiveTab] = useState(domainsList[0]?.slug || "partnerships");
 
-  // Auto cycle tabs every 6 seconds
+  const [isReading, setIsReading] = useState(false);
+
+  // Auto cycle tabs every 6 seconds on desktop, but never while someone is
+  // reading the cards or on small screens, where the page would jump.
   useEffect(() => {
-    if (domainsList.length === 0) return;
+    if (domainsList.length === 0 || isReading) return;
+    if (!window.matchMedia("(min-width: 1024px)").matches) return;
     const timer = setTimeout(() => {
       const currentIndex = domainsList.findIndex((dom) => dom.slug === activeTab);
       const nextIndex = (currentIndex + 1) % domainsList.length;
@@ -31,7 +35,7 @@ export function EcosystemPillars() {
     }, 6000);
 
     return () => clearTimeout(timer);
-  }, [activeTab, domainsList]);
+  }, [activeTab, domainsList, isReading]);
 
   // Smooth scroll active tab pill into view horizontally without page scroll
   useEffect(() => {
@@ -91,7 +95,13 @@ export function EcosystemPillars() {
         </div>
 
         {/* Pillars Main Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 items-stretch">
+        <div
+          className="grid grid-cols-1 lg:grid-cols-4 gap-6 items-stretch"
+          onMouseEnter={() => setIsReading(true)}
+          onMouseLeave={() => setIsReading(false)}
+          onFocus={() => setIsReading(true)}
+          onBlur={() => setIsReading(false)}
+        >
 
           {/* Left Tall Card (Col 1) */}
           <Reveal className="lg:col-span-1 h-full">
@@ -122,9 +132,9 @@ export function EcosystemPillars() {
                   Explore {selectedDomain.title}
                 </h3>
                 {selectedDomain.subtitle && (
-                  <div className="grid grid-rows-[0fr] group-hover/tall:grid-rows-[1fr] opacity-0 group-hover/tall:opacity-100 transition-all duration-300 ease-in-out">
+                  <div>
                     <div className="overflow-hidden">
-                      <p className="text-zinc-200 text-sm md:text-base font-medium leading-relaxed pb-2 transform translate-y-2 group-hover/tall:translate-y-0 transition-transform duration-300 ease-in-out">
+                      <p className="text-zinc-200 text-base font-medium leading-relaxed pb-2">
                         {selectedDomain.subtitle}
                       </p>
                     </div>
@@ -152,7 +162,7 @@ export function EcosystemPillars() {
           <div className="lg:col-span-3 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {selectedDomain.subpages.slice(0, 6).map((subpage, idx) => (
               <Reveal key={subpage.slug} delay={idx * 0.04} className="h-full">
-                <div className="group/card flex flex-col justify-between bg-zinc-950/40 border border-white/10 hover:border-rose-500/30 hover:bg-zinc-950/70 rounded-2xl p-6 md:p-7 transition-all duration-300 min-h-[180px] md:min-h-[200px] h-full relative overflow-hidden backdrop-blur-md shadow-[0_8px_32px_0_rgba(0,0,0,0.37)]">
+                <div className="group/card flex flex-col justify-between bg-zinc-950/40 border border-white/10 hover:border-rose-500/30 hover:bg-zinc-950/70 rounded-2xl p-6 md:p-7 transition-all duration-300 min-h-[180px] md:min-h-[200px] lg:min-h-[254px] h-full relative overflow-hidden backdrop-blur-md shadow-[0_8px_32px_0_rgba(0,0,0,0.37)]">
 
                   {/* Subtle color highlight glow on hover */}
                   <div className="absolute inset-0 bg-gradient-to-br from-rose-600/0 via-rose-600/0 to-rose-600/5 opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 pointer-events-none" />
@@ -163,9 +173,9 @@ export function EcosystemPillars() {
                       {subpage.title}
                     </h4>
                     {subpage.description && (
-                      <div className="grid grid-rows-[0fr] group-hover/card:grid-rows-[1fr] opacity-0 group-hover/card:opacity-100 transition-all duration-300 ease-in-out">
+                      <div>
                         <div className="overflow-hidden">
-                          <p className="text-sm md:text-base text-zinc-300 font-normal leading-relaxed pb-4 transform translate-y-2 group-hover/card:translate-y-0 transition-transform duration-300 ease-in-out">
+                          <p className="text-base text-zinc-300 font-normal leading-relaxed pb-4">
                             {subpage.description}
                           </p>
                         </div>

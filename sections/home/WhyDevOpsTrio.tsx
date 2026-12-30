@@ -234,13 +234,13 @@ export function WhyDevopstrio({
                 style={{ top: `${100 + idx * 30}px`, zIndex: idx }}
               >
                 <Reveal delay={0}>
-                  <Link href={point.href} className="relative rounded-[24px] border border-zinc-800/80 bg-[#0A0A0A] overflow-hidden flex flex-col aspect-[16/10] group shadow-[0_15px_35px_rgba(0,0,0,0.5)] transition-colors duration-500 hover:border-zinc-700 cursor-pointer block">
+                  <Link href={point.href} className="relative rounded-[24px] border border-zinc-800/80 bg-[#0A0A0A] overflow-hidden flex flex-col min-h-[340px] group shadow-[0_15px_35px_rgba(0,0,0,0.5)] transition-colors duration-500 hover:border-zinc-700 cursor-pointer block">
 
                     {/* Base Image Layer (Always visible, blurs slightly on hover) */}
                     <div className="absolute inset-0 z-0 transition-all duration-700 ease-in-out group-hover:blur-md group-hover:scale-105">
                       <Image src={point.image} alt={point.title} fill sizes="(max-width: 768px) 100vw, 400px" className="object-cover" />
                       <div className={`absolute inset-0 bg-gradient-to-br ${point.gradient} opacity-20 mix-blend-overlay`} />
-                      <div className="absolute inset-0 bg-black/30 group-hover:bg-black/60 transition-colors duration-700" />
+                      <div className="absolute inset-0 bg-black/60 group-hover:bg-black/70 transition-colors duration-700" />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80" />
                     </div>
 
@@ -248,8 +248,8 @@ export function WhyDevopstrio({
                     <div className="absolute inset-0 z-10 [clip-path:circle(0%_at_100%_100%)] group-hover:[clip-path:circle(150%_at_100%_100%)] transition-all duration-700 ease-in-out pointer-events-none bg-gradient-to-tl from-rose-950/80 to-zinc-950/80 backdrop-blur-sm" />
 
                     {/* Content */}
-                    <div className="relative z-20 p-8 flex flex-col h-full pointer-events-none justify-end">
-                      <div className="transition-all duration-500 ease-in-out translate-y-8 group-hover:translate-y-0">
+                    <div className="relative z-20 p-6 sm:p-8 flex flex-col flex-1 pointer-events-none justify-end">
+                      <div>
                         {/* <span className="text-xs font-semibold tracking-[0.2em] uppercase text-rose-500 mb-4 block drop-shadow-md">
                           REASON {point.num}
                         </span> */}
@@ -257,12 +257,12 @@ export function WhyDevopstrio({
                           {point.title}
                         </h3>
 
-                        <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-all duration-500 ease-in-out">
+                        <div>
                           <div className="overflow-hidden">
-                            <p className="text-zinc-200 text-lg font-bold leading-relaxed font-medium line-clamp-4 drop-shadow-md mb-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
+                            <p className="text-zinc-100 text-base font-medium leading-relaxed drop-shadow-md mb-6">
                               {point.desc}
                             </p>
-                            <div className="flex justify-end opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-200">
+                            <div className="flex justify-end">
                               <div className="w-8 h-8 rounded-full bg-rose-500 border border-rose-500 flex items-center justify-center text-white drop-shadow-md">
                                 <ArrowUpRight size={14} />
                               </div>
@@ -288,13 +288,13 @@ export function WhyDevopstrio({
                 style={{ top: `${100 + idx * 30}px`, zIndex: idx }}
               >
                 <Reveal delay={0}>
-                  <Link href={point.href} className="relative rounded-[24px] border border-zinc-800/80 bg-[#0A0A0A] overflow-hidden flex flex-col aspect-[16/10] group shadow-[0_15px_35px_rgba(0,0,0,0.5)] transition-colors duration-500 hover:border-zinc-700 cursor-pointer block">
+                  <Link href={point.href} className="relative rounded-[24px] border border-zinc-800/80 bg-[#0A0A0A] overflow-hidden flex flex-col min-h-[340px] group shadow-[0_15px_35px_rgba(0,0,0,0.5)] transition-colors duration-500 hover:border-zinc-700 cursor-pointer block">
 
                     {/* Base Image Layer (Always visible, blurs slightly on hover) */}
                     <div className="absolute inset-0 z-0 transition-all duration-700 ease-in-out group-hover:blur-md group-hover:scale-105">
                       <Image src={point.image} alt={point.title} fill sizes="(max-width: 768px) 100vw, 400px" className="object-cover" />
                       <div className={`absolute inset-0 bg-gradient-to-br ${point.gradient} opacity-20 mix-blend-overlay`} />
-                      <div className="absolute inset-0 bg-black/30 group-hover:bg-black/60 transition-colors duration-700" />
+                      <div className="absolute inset-0 bg-black/60 group-hover:bg-black/70 transition-colors duration-700" />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80" />
                     </div>
 
@@ -302,8 +302,8 @@ export function WhyDevopstrio({
                     <div className="absolute inset-0 z-10 [clip-path:circle(0%_at_100%_100%)] group-hover:[clip-path:circle(150%_at_100%_100%)] transition-all duration-700 ease-in-out pointer-events-none bg-gradient-to-tl from-rose-950/80 to-zinc-950/80 backdrop-blur-sm" />
 
                     {/* Content */}
-                    <div className="relative z-20 p-8 flex flex-col h-full pointer-events-none justify-end">
-                      <div className="transition-all duration-500 ease-in-out translate-y-8 group-hover:translate-y-0">
+                    <div className="relative z-20 p-6 sm:p-8 flex flex-col flex-1 pointer-events-none justify-end">
+                      <div>
                         {/* <span className="text-xs font-semibold tracking-[0.2em] uppercase text-rose-500 mb-4 block drop-shadow-md">
                           REASON {point.num}
                         </span> */}
@@ -311,12 +311,12 @@ export function WhyDevopstrio({
                           {point.title}
                         </h3>
 
-                        <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-all duration-500 ease-in-out">
+                        <div>
                           <div className="overflow-hidden">
-                            <p className="text-zinc-200 text-lg font-semibold leading-relaxed font-medium line-clamp-4 drop-shadow-md mb-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
+                            <p className="text-zinc-100 text-base font-medium leading-relaxed drop-shadow-md mb-6">
                               {point.desc}
                             </p>
-                            <div className="flex justify-end opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-200">
+                            <div className="flex justify-end">
                               <div className="w-8 h-8 rounded-full bg-rose-500 border border-rose-500 flex items-center justify-center text-white drop-shadow-md">
                                 <ArrowUpRight size={14} />
                               </div>

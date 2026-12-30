@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { Reveal } from "@/components/ui/Reveal";
 
 interface OverviewPillar {
@@ -28,7 +28,6 @@ const overviewPillars: OverviewPillar[] = [
 ];
 
 export function CompanyOverviewPillars() {
-  const [activeHoverId, setActiveHoverId] = useState<string | null>(null);
 
   return (
     <section className="w-full pt-0 pb-0 bg-[#030303] text-white relative overflow-hidden font-sans">
@@ -40,45 +39,15 @@ export function CompanyOverviewPillars() {
         {/* 3 Pillar Cards Grid Container */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border-t border-b border-zinc-800/80 divide-y md:divide-y-0 md:divide-x divide-zinc-800/80 bg-zinc-950/30 backdrop-blur-md rounded-2xl overflow-hidden min-h-[340px] md:min-h-[380px] transition-all duration-500">
           {overviewPillars.map((pillar, idx) => {
-            const isHovered = activeHoverId === pillar.id;
-
             return (
               <Reveal key={pillar.id} delay={idx * 0.08} className="h-full">
-                <div
-                  onMouseEnter={() => setActiveHoverId(pillar.id)}
-                  onMouseLeave={() => setActiveHoverId(null)}
-                  className={`p-6 sm:p-8 md:p-10 flex flex-col justify-center items-center text-center h-full relative transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] min-h-[340px] md:min-h-[380px] cursor-pointer group ${
-                    isHovered
-                      ? "bg-[#030303] shadow-[0_20px_50px_rgba(0,0,0,0.95)] z-20"
-                      : "bg-transparent"
-                  }`}
-                >
-                  {/* Initial Default Content (Title Only) — Hidden when Hovered */}
-                  <div
-                    className={`transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] flex flex-col items-center justify-center text-center ${
-                      isHovered
-                        ? "opacity-0 scale-95 pointer-events-none absolute inset-x-6 sm:inset-x-8 md:inset-x-10"
-                        : "opacity-100 scale-100 relative"
-                    }`}
-                  >
-                    <h3 className="text-4xl md:text-5xl xl:text-6xl font-semibold tracking-tight text-white font-sans">
-                      {pillar.title}
-                    </h3>
-                  </div>
-
-                  {/* Hover Quote Only — Revealed on Hover without Border Box Wrap */}
-                  <div
-                    className={`transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] flex items-center justify-center text-center ${
-                      isHovered
-                        ? "opacity-100 scale-100 relative z-10"
-                        : "opacity-0 scale-95 pointer-events-none absolute inset-x-6 sm:inset-x-8 md:inset-x-10"
-                    }`}
-                  >
-                    <p className="text-base sm:text-lg md:text-xl italic text-rose-100 font-semibold leading-relaxed font-sans drop-shadow-md">
-                      &ldquo;{pillar.quote}&rdquo;
-                    </p>
-                  </div>
-
+                <div className="flex h-full flex-col items-center px-6 py-10 text-center transition-colors duration-500 hover:bg-[#030303] sm:px-8 md:px-10 md:py-16">
+                  <h3 className="mb-6 text-4xl font-semibold tracking-tight text-white font-sans md:text-5xl">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-base font-medium italic leading-relaxed text-zinc-200 font-sans sm:text-lg">
+                    &ldquo;{pillar.quote}&rdquo;
+                  </p>
                 </div>
               </Reveal>
             );
