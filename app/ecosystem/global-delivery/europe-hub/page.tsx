@@ -144,7 +144,7 @@ export default function EuropeDeliveryHubPage() {
         title={
           <>
             Europe Delivery <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-teal-700">
+            <span className="text-rose-500">
               Hub
             </span>
           </>

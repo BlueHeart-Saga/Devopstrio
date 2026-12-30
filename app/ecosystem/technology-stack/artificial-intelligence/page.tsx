@@ -903,7 +903,7 @@ export default function AITechnologyStackPage() {
         title={
           <>
             Artificial <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-500 to-rose-700">
+            <span className="text-rose-500">
               Intelligence
             </span>
           </>

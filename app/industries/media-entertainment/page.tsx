@@ -149,7 +149,7 @@ const data = {
   compliance: [
     {
       title: "DRM Protection Alignment",
-      desc: <>Configuring Widevine, FairPlay, and PlayReady licenses to satisfy studio copyright rules under <Link href="/services/cybersecurity" className="text-[#E11D48] hover:underline">studio rules</Link>.</>
+      desc: <>Configuring Widevine, FairPlay, and PlayReady licenses so content meets <Link href="/services/cybersecurity" className="text-[#E11D48] hover:underline">studio copyright rules</Link>.</>
     },
     {
       title: "GDPR Consent Registries",

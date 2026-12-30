@@ -56,7 +56,7 @@ export function MeetOurTeam() {
             </span>
           </div>
           <h2 className="text-3xl font-bold tracking-tight leading-tight">
-            Meet our <span className="text-white font-bold bg-gradient-to-r from-red-600 via-rose-600 to-rose-500 bg-clip-text text-transparent">practices leaders</span>.
+            Meet our <span className="text-rose-500 font-bold">practices leaders</span>.
           </h2>
         </Reveal>
  

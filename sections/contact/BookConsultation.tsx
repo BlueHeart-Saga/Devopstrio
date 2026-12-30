@@ -144,15 +144,8 @@ export function BookConsultation() {
             {/* Left Column: Portrait Rectangle Card with minimal, neat content */}
             <div className="lg:col-span-5 xl:col-span-5 flex flex-col justify-start">
               
-              {/* Badge & Title */}
+              {/* Title */}
               <div className="mb-6">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/20 text-xs font-semibold uppercase tracking-[0.15em] text-rose-400 mb-4">
-                  <span
-                    aria-hidden="true"
-                    className="h-1.5 w-1.5 rounded-full bg-rose-500"
-                  />
-                  Let&apos;s connect
-                </div>
                 <h2
                   id="consultation-title"
                   className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-white leading-tight"
@@ -166,7 +159,7 @@ export function BookConsultation() {
               <div className="rounded-[24px] border border-zinc-800 bg-[#0d0e14] p-6 sm:p-7 flex flex-col shadow-xl">
                 {/* Executive Profile: Siddharth Menon */}
                 <div className="flex items-center gap-3.5 mb-5">
-                  <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-full overflow-hidden border-2 border-rose-500/30 bg-zinc-900 shadow-md shrink-0 relative">
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border-2 border-rose-500/30 bg-zinc-900 shadow-md shrink-0 relative">
                     <Image
                       src="/webp/assets/About-page/leadership/v2/dev_emp_012.webp"
                       alt="Portrait of Siddharth Menon"

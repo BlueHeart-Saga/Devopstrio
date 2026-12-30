@@ -227,7 +227,7 @@ export function IndustryUseCases({ useCases }: IndustryUseCasesProps) {
         {/* Section Header */}
         <Reveal className="mb-12">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight text-white font-sans">
-            Domain <span className="text-[#E11D48] font-semibold">capabilities in action</span>
+            Domain <span className="text-rose-500 font-semibold">capabilities in action</span>
           </h2>
         </Reveal>
 

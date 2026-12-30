@@ -319,7 +319,7 @@ const ThreatWorkflow = () => {
                   <div>
                     {/* Header: Large Styled Number & Icon */}
                     <div className="flex items-start justify-between mb-6">
-                      <span className="text-6xl font-mono font-black tracking-tighter leading-none text-transparent bg-clip-text bg-gradient-to-b from-rose-500/30 via-rose-500/15 to-transparent select-none drop-shadow-[0_4px_16px_rgba(225,29,72,0.25)]">
+                      <span className="text-rose-500/40 text-6xl font-mono font-black tracking-tighter leading-none select-none drop-shadow-[0_4px_16px_rgba(225,29,72,0.25)]">
                         {step.step}
                       </span>
                       <div className="w-10 h-10 rounded-2xl bg-rose-600/10 text-rose-500 flex items-center justify-center">
@@ -894,7 +894,7 @@ export default function SecurityPlatformPage() {
         title={
           <>
             Devopstrio <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-500 via-rose-400 to-red-600 font-bold">
+            <span className="text-rose-500 font-bold">
               Enterprise Security Platform
             </span>
           </>

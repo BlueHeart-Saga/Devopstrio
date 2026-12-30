@@ -39,7 +39,7 @@ export function SREHeroOverview() {
         title={
           <>
             Site Reliability <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-emerald-500 to-teal-500">
+            <span className="text-rose-500">
               Engineering
             </span>
           </>

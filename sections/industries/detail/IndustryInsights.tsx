@@ -130,7 +130,7 @@ export function IndustryInsights({ insights }: IndustryInsightsProps) {
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 mb-12">
           <Reveal>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight text-white font-sans">
-              Featured industry <span className="text-[#E11D48] font-semibold">research papers</span>
+              Featured industry <span className="text-rose-500 font-semibold">research papers</span>
             </h2>
           </Reveal>
 

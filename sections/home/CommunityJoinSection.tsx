@@ -319,21 +319,22 @@ export function CommunityJoinSection() {
       {/* Background ambient lighting */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[450px] bg-rose-600/5 rounded-full blur-[140px] pointer-events-none" />
 
-      {/* Decorative top-left arrow image (Matching Reference Style, hidden on mobile to avoid text clash) */}
-      <div className="hidden sm:block absolute top-10 sm:top-14 md:top-16 left-4 sm:left-8 z-20 pointer-events-none select-none">
-        <img src="/webp/assets/components/top-to-buttom-side-Arrowmid.webp"
-          alt="Top connector arrow"
-          className="w-12 sm:w-16 md:w-20 h-auto object-contain opacity-75 filter drop-shadow-[0_0_12px_rgba(244,63,94,0.35)]"
-        loading="lazy" />
-      </div>
-
       <div className="max-w-6xl xl:max-w-7xl mx-auto w-full px-3 sm:px-6 relative z-10">
         
         {/* Section Header (Left Aligned) */}
         <div className="text-left max-w-3xl mb-8 sm:mb-12 relative z-10">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-white leading-tight font-sans">
-            Our customers speak
-          </h2>
+          <div className="flex items-start gap-3 md:gap-4">
+            {/* Decorative arrow, kept beside the title at every screen width (hidden on phones).
+                The negative margin lets it hang down towards the mosaic without pushing it. */}
+            <img src="/webp/assets/components/top-to-buttom-side-Arrowmid.webp"
+              alt=""
+              aria-hidden="true"
+              className="hidden sm:block shrink-0 w-12 md:w-16 h-auto mt-2 md:mt-3 -mb-12 md:-mb-14 object-contain opacity-75 pointer-events-none select-none filter drop-shadow-[0_0_12px_rgba(244,63,94,0.35)]"
+              loading="lazy" />
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-white leading-tight font-sans">
+              Our customers speak
+            </h2>
+          </div>
         </div>
 
         {/* Outer Rounded Stadium / Oval Container for Compact Mosaic Wall */}

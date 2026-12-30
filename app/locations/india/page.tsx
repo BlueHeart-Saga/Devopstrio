@@ -97,7 +97,7 @@ export default function IndiaNationalHubPage() {
 
       {/* 1. Hero Block */}
       <LocationHero
-        title={<>Managed Cloud Services Near Me in <span className="bg-gradient-to-r from-red-600 via-rose-600 to-rose-500 bg-clip-text text-transparent">India</span></>}
+        title={<>Managed Cloud Services Near Me in <span className="text-rose-500">India</span></>}
         subtitle="Devopstrio provides managed cloud infrastructure support for businesses across India, covering Azure, AWS, monitoring, migration and security services across our national practice directory."
         locationName="India"
         countryCode="india"

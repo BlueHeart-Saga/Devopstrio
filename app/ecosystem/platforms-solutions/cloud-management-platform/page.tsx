@@ -431,7 +431,7 @@ export default function CloudManagementPlatformPage() {
         title={
           <>
             Devopstrio <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-500 via-rose-400 to-red-600 font-bold">
+            <span className="text-rose-500 font-bold">
               Cloud Management Platform
             </span>
           </>
@@ -826,7 +826,7 @@ export default function CloudManagementPlatformPage() {
               </span>
             </div>
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight leading-tight mb-4">
-              Questions we get <span className="text-white font-bold bg-gradient-to-r from-red-655 via-rose-600 to-rose-500 bg-clip-text text-transparent">asked every day</span>.
+              Questions we get <span className="text-rose-500 font-bold">asked every day</span>.
             </h2>
           </Reveal>
 

@@ -28,7 +28,7 @@ export function EcosystemOverview() {
 
                 <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight tracking-tight mb-8">
                   Connecting Global Technology,
-                  <span className="block text-[#E11D48] mt-1">
+                  <span className="block text-rose-500 mt-1">
                     Talent &amp; Strategic Alliances
                   </span>
                 </h2>

@@ -89,7 +89,7 @@ export function IndustryFAQ({ faqs }: IndustryFAQProps) {
             KNOWLEDGE BASE & FAQ
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight text-white font-sans leading-tight mb-4">
-            Technical <span className="bg-gradient-to-r from-red-500 via-rose-500 to-rose-400 bg-clip-text text-transparent font-semibold">clarifications</span>
+            Technical <span className="text-rose-500 font-semibold">clarifications</span>
           </h2>
           <p className="text-zinc-300 text-base sm:text-lg md:text-xl leading-relaxed font-normal">
             Everything you need to know about our engineering standards, architecture models, compliance frameworks, and deployment SLA guarantees.

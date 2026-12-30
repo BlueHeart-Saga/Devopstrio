@@ -30,7 +30,7 @@ export function IndustriesIntro() {
 
             <Reveal delay={0.05}>
               <h2 className="text-2xl md:text-3xl font-bold tracking-tight leading-tight text-white">
-                We bridge the gap between <span className="text-[#E11D48]">complex software design</span> and domain-specific regulatory constraints.
+                We bridge the gap between <span className="text-rose-500">complex software design</span> and domain-specific regulatory constraints.
               </h2>
             </Reveal>
           </div>

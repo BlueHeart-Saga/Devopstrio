@@ -39,7 +39,7 @@ export function DevSecOpsHeroOverview() {
         title={
           <>
             DevSecOps <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-rose-500 to-red-700">
+            <span className="text-rose-500">
               Engineering
             </span>
           </>

@@ -1041,12 +1041,7 @@ function Advantage() {
               <div className={big} style={{ color: "#0E0F12" }}>BUILD.</div>
               <div
                 className={big}
-                style={{
-                  background: "linear-gradient(90deg,#39466A,#3C6684)",
-                  WebkitBackgroundClip: "text",
-                  backgroundClip: "text",
-                  color: "transparent",
-                }}
+                style={{ color: "#3C6684" }}
               >
                 MANAGE.
               </div>

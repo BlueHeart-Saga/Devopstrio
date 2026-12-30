@@ -44,7 +44,7 @@ export function FAQ({
           )}
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight leading-tight">
             {title}{" "}
-            <span className="font-semibold bg-gradient-to-r from-red-500 via-rose-500 to-rose-400 bg-clip-text text-transparent">
+            <span className="text-rose-500 font-semibold">
               {highlight}
             </span>
           </h2>

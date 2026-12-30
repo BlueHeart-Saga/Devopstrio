@@ -69,7 +69,7 @@ export function Hero({ badge, title, subtitle, stats, breadcrumbs, cta, imageSrc
                     <>
                       {remainingText}
                       <br />
-                      <span className="text-[#E11D48] whitespace-nowrap">{lastWord}</span>
+                      <span className="text-rose-500 whitespace-nowrap">{lastWord}</span>
                     </>
                   ) : (
                     title

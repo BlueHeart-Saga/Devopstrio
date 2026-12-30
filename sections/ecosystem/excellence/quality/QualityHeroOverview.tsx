@@ -28,7 +28,7 @@ export function QualityHeroOverview() {
         title={
           <>
             Quality <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-500">
+            <span className="text-rose-500">
               Engineering
             </span>
           </>

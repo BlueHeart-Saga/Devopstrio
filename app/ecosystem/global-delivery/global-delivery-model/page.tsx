@@ -178,7 +178,7 @@ export default function GlobalDeliveryModelPage() {
         title={
           <>
             Global Delivery <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-cyan-700">
+            <span className="text-rose-500">
               Model
             </span>
           </>

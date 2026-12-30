@@ -44,7 +44,7 @@ export function TrustBanner() {
             <Reveal>
               <h3 className="text-xl md:text-2xl xl:text-3xl font-bold leading-tight tracking-tight text-white">
                 Trusted by the world's most
-                <span className="block text-[#E11D48] mt-1">
+                <span className="block text-rose-500 mt-1">
                   innovative enterprises.
                 </span>
               </h3>

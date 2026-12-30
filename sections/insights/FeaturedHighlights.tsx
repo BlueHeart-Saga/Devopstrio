@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { Clock, ArrowUpRight, ArrowRight, ChevronRight } from "lucide-react";
+import { Clock, ArrowUpRight, ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { TransformedPost } from "@/lib/insightsApi";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -11,28 +11,80 @@ interface FeaturedHighlightsProps {
   posts: TransformedPost[];
 }
 
+const TOP_VIEWED = 4;
+const RANDOM_PICKS = 4;
+
+/**
+ * Cards for the carousel: the most-viewed posts mixed with random picks from the
+ * rest, so older articles surface too and not only the newest ones.
+ */
+function pickCarouselPosts(posts: TransformedPost[], excludeId?: string): TransformedPost[] {
+  const byViews = posts
+    .filter((p) => p.id !== excludeId)
+    .sort((a, b) => (b.views || 0) - (a.views || 0));
+  const top = byViews.slice(0, TOP_VIEWED);
+
+  const pool = byViews.slice(TOP_VIEWED);
+  const random: TransformedPost[] = [];
+  while (random.length < RANDOM_PICKS && pool.length > 0) {
+    random.push(...pool.splice(Math.floor(Math.random() * pool.length), 1));
+  }
+
+  // Alternate: most viewed, random, most viewed, random...
+  return Array.from({ length: Math.max(top.length, random.length) })
+    .flatMap((_, i) => [top[i], random[i]])
+    .filter(Boolean);
+}
+
 export function FeaturedHighlights({ posts }: FeaturedHighlightsProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  React.useEffect(() => {
-    const interval = setInterval(() => {
-      if (scrollRef.current) {
-        const { scrollLeft, scrollWidth, clientWidth } = scrollRef.current;
-        // If reached the end, scroll back to start, else scroll right by roughly one card width
-        if (scrollLeft + clientWidth >= scrollWidth - 20) {
-          scrollRef.current.scrollTo({ left: 0, behavior: "smooth" });
-        } else {
-          scrollRef.current.scrollBy({ left: 340, behavior: "smooth" });
-        }
-      }
-    }, 4000);
-    return () => clearInterval(interval);
+  const [isPaused, setIsPaused] = useState(false);
+
+  // The card we are on or sliding towards, so quick clicks each count.
+  const indexRef = useRef(0);
+  const settleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const measure = () => {
+    const track = scrollRef.current;
+    const card = track?.firstElementChild as HTMLElement | null;
+    if (!track || !card) return null;
+    const cardStep = card.offsetWidth + parseFloat(getComputedStyle(track).columnGap || "0");
+    return { track, cardStep, maxIndex: Math.round((track.scrollWidth - track.clientWidth) / cardStep) };
+  };
+
+  // Move exactly one card; wrap round at either end.
+  const step = useCallback((direction: 1 | -1) => {
+    const m = measure();
+    if (!m) return;
+    const next = indexRef.current + direction;
+    indexRef.current = next > m.maxIndex ? 0 : next < 0 ? m.maxIndex : next;
+    m.track.scrollTo({ left: indexRef.current * m.cardStep, behavior: "smooth" });
   }, []);
 
+  // After a swipe (or a slide) settles, carry on from the card in view.
+  const handleScroll = () => {
+    if (settleTimer.current) clearTimeout(settleTimer.current);
+    settleTimer.current = setTimeout(() => {
+      const m = measure();
+      if (m) indexRef.current = Math.round(m.track.scrollLeft / m.cardStep);
+    }, 150);
+  };
+  useEffect(() => () => {
+    if (settleTimer.current) clearTimeout(settleTimer.current);
+  }, []);
+
+  useEffect(() => {
+    if (isPaused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setInterval(() => step(1), 4500);
+    return () => clearInterval(timer);
+  }, [isPaused, step]);
+
   const featuredHighlights = posts.filter(p => p.featured);
-  // We need at least 1 main post and a few scroll posts
   const mainPost = featuredHighlights.length > 0 ? featuredHighlights[0] : posts[0];
-  const scrollPosts = featuredHighlights.length > 1 ? featuredHighlights.slice(1, 6) : posts.slice(1, 6);
+  // Picked once per load of the posts, so the cards don't reshuffle while browsing.
+  const mainPostId = mainPost?.id;
+  const scrollPosts = useMemo(() => pickCarouselPosts(posts, mainPostId), [posts, mainPostId]);
 
   if (!mainPost) return null;
 
@@ -60,22 +112,29 @@ export function FeaturedHighlights({ posts }: FeaturedHighlightsProps) {
         </Reveal>
       </div>
 
-      {/* Top Carousel Scroll */}
-      <div className="w-full relative mb-12 pb-6">
-        <div ref={scrollRef} className="flex overflow-x-auto gap-6 px-12 xl:px-8 snap-x snap-mandatory scrollbar-hide pb-8 pt-4" style={{ scrollBehavior: 'smooth' }}>
+      {/* Card carousel: 3 cards on desktop, 2 on tablet, 1 on phones (matches the homepage) */}
+      <div
+        className="relative mx-auto mb-12 w-full max-w-7xl px-6 pb-6 sm:px-12 xl:px-8"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        onFocus={() => setIsPaused(true)}
+        onBlur={() => setIsPaused(false)}
+        onTouchStart={() => setIsPaused(true)}
+      >
+        <div ref={scrollRef} onScroll={handleScroll} className="flex items-stretch gap-6 overflow-x-auto snap-x snap-mandatory scrollbar-hide pt-2 pb-4">
           {scrollPosts.map((post, idx) => {
             const imageSrc = (post as any).image || getFallbackImage(idx);
             return (
               <Link
                 key={post.id}
                 href={`/insights/${post.category.slug}/${post.slug || post.id}`}
-                className="snap-center shrink-0 w-[280px] sm:w-[320px] md:w-[380px] flex flex-col bg-[#0a0a0a] border border-zinc-800 rounded-3xl p-3 group cursor-pointer transition-all duration-500 hover:-translate-y-2 hover:border-zinc-600 hover:shadow-[0_20px_40px_rgba(225,29,72,0.08)]"
+                className="snap-start shrink-0 w-full md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] flex flex-col bg-[#0a0a0a] border border-zinc-800 rounded-3xl p-3 group cursor-pointer transition-all duration-500 hover:-translate-y-1 hover:border-zinc-600 hover:shadow-[0_20px_40px_rgba(225,29,72,0.08)]"
               >
                 {/* Inset Image */}
-                <div className="w-full h-48 md:h-52 overflow-hidden rounded-2xl mb-5">
+                <div className="w-full aspect-[16/9] shrink-0 overflow-hidden rounded-2xl mb-5 bg-zinc-900">
                   <img src={imageSrc}
                     alt={post.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-90 group-hover:opacity-100"
+                    className="block w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105 opacity-90 group-hover:opacity-100"
                   loading="lazy" />
                 </div>
 
@@ -108,14 +167,24 @@ export function FeaturedHighlights({ posts }: FeaturedHighlightsProps) {
           })}
         </div>
 
-        {/* View All Button */}
-        <div className="flex justify-center mt-4">
-          <Link
-            href="#insights-library"
-            className="inline-flex items-center gap-3 px-7 py-3.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-zinc-900 border border-zinc-800 text-white hover:bg-zinc-800 transition-colors hover:border-rose-500/50"
+        {/* Controls */}
+        <div className="mt-6 flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => step(-1)}
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-zinc-700 text-white transition-all duration-300 hover:border-rose-500 hover:bg-rose-500/10 active:scale-95"
+            aria-label="Previous article"
           >
-            Explore all insights <div className="w-5 h-5 rounded-full bg-rose-600 flex items-center justify-center"><ArrowRight size={12} className="text-white" /></div>
-          </Link>
+            <ArrowLeft size={16} />
+          </button>
+          <button
+            type="button"
+            onClick={() => step(1)}
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-zinc-700 text-white transition-all duration-300 hover:border-rose-500 hover:bg-rose-500/10 active:scale-95"
+            aria-label="Next article"
+          >
+            <ArrowRight size={16} />
+          </button>
         </div>
       </div>
 

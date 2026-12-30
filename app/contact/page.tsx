@@ -79,7 +79,7 @@ export default function ContactPage() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(244,63,94,0.05),transparent_50%)] pointer-events-none" />
         <Reveal>
           <h1 className="text-4xl md:text-6xl font-light tracking-tight mb-4 text-white">
-            Contact <span className="font-bold text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-rose-500">Devopstrio</span>
+            Contact <span className="text-rose-500 font-bold">Devopstrio</span>
           </h1>
           <p className="text-zinc-400 font-medium max-w-xl mx-auto">
             Connect directly with our senior engineering architects and global delivery leads.

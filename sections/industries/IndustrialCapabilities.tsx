@@ -45,7 +45,7 @@ export function IndustrialCapabilities() {
         {/* Section Header */}
         <Reveal className="mb-14 text-center">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight text-white font-sans">
-            Regulatory security by <span className="text-[#E11D48] font-semibold">default</span>
+            Regulatory security by <span className="text-rose-500 font-semibold">default</span>
           </h2>
         </Reveal>
 

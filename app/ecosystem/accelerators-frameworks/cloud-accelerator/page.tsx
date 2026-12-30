@@ -565,7 +565,7 @@ export default function CloudAcceleratorPage() {
         title={
           <>
             Devopstrio <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-500 via-rose-400 to-red-600">
+            <span className="text-rose-500">
               Cloud Accelerator
             </span>
           </>
@@ -1192,7 +1192,7 @@ export default function CloudAcceleratorPage() {
                 className="p-8 bg-zinc-950/80 border border-zinc-800 rounded-3xl hover:border-rose-500/40 transition-all duration-300 flex flex-col justify-between space-y-4 group shadow-xl"
               >
                 <div>
-                  <span className={`text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r ${benefit.highlight} tracking-tight block mb-3`}>
+                  <span className={`text-rose-500 text-4xl md:text-5xl font-black tracking-tight block mb-3`}>
                     {benefit.value}
                   </span>
                   <h3 className="text-lg font-bold text-white mb-2">

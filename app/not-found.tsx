@@ -74,9 +74,7 @@ export default function NotFound() {
             style={{
               transform: `translate(${glitchOffset}px, ${glitchOffset}px)`,
               textShadow: "0 0 40px rgba(239,68,68,0.4)",
-              background: "linear-gradient(180deg, #FFFFFF 0%, #3F3F46 100%)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
+              color: "#FFFFFF",
             }}
           >
             404

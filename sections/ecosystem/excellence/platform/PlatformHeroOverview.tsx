@@ -28,7 +28,7 @@ export function PlatformHeroOverview() {
         title={
           <>
             Platform <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-blue-500 to-indigo-500">
+            <span className="text-rose-500">
               Engineering
             </span>
           </>

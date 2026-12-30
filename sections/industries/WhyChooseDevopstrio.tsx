@@ -40,7 +40,7 @@ export function WhyChooseDevopstrio() {
         {/* Section Header */}
         <Reveal className="mb-14">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight text-white font-sans">
-            Why leading enterprises <span className="text-[#E11D48] font-semibold">partner with Devopstrio</span>
+            Why leading enterprises <span className="text-rose-500 font-semibold">partner with Devopstrio</span>
           </h2>
         </Reveal>
 

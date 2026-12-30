@@ -700,7 +700,7 @@ export default function AutomationPlatformPage() {
         title={
           <>
             Devopstrio <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-500 via-rose-400 to-red-600 font-bold">
+            <span className="text-rose-500 font-bold">
               Enterprise Automation Platform
             </span>
           </>

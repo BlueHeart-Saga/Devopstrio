@@ -155,7 +155,7 @@ export function IndustryTechStack({ techs }: IndustryTechStackProps) {
           <div className="lg:col-span-5 text-left">
             <Reveal>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight leading-tight text-white font-sans mb-6">
-                Target tech <span className="text-[#E11D48] font-semibold">frameworks</span>
+                Target tech <span className="text-rose-500 font-semibold">frameworks</span>
               </h2>
             </Reveal>
           </div>
@@ -198,7 +198,7 @@ export function IndustryTechStack({ techs }: IndustryTechStackProps) {
         <div className="border-t border-white/5 pt-20 w-full text-center">
           <Reveal className="mb-12">
             <h3 className="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight text-white font-sans">
-              Supported Partner &amp; <span className="text-[#E11D48] font-semibold">Integration Ecosystem</span>
+              Supported Partner &amp; <span className="text-rose-500 font-semibold">Integration Ecosystem</span>
             </h3>
           </Reveal>
 

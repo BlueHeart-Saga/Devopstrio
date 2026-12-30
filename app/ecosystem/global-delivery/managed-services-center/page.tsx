@@ -176,7 +176,7 @@ export default function ManagedServicesCenterPage() {
         title={
           <>
             Managed Services <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-purple-700">
+            <span className="text-rose-500">
               Center
             </span>
           </>

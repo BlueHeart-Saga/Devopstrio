@@ -181,7 +181,7 @@ export default function GlobalLocationsHubPage() {
 
       {/* 1. Hero Block */}
       <LocationHero
-        title={<>Managed Cloud Services <span className="bg-gradient-to-r from-red-600 via-rose-600 to-rose-500 bg-clip-text text-transparent">Worldwide</span></>}
+        title={<>Managed Cloud Services <span className="text-rose-500">Worldwide</span></>}
         subtitle="Explore Devopstrio's worldwide cloud-native engineering, 24/7 managed SRE, and AI innovation directory across the United Kingdom, India, and the United States."
         locationName="Worldwide"
         breadcrumbs={breadcrumbs}

@@ -242,7 +242,7 @@ export function IndustryCaseStudy({
         {/* Section Header */}
         <Reveal className="mb-12">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight text-white font-sans">
-            Our Case Study Proven <span className="text-[#E11D48] font-semibold">milestone achievements</span>
+            Our Case Study Proven <span className="text-rose-500 font-semibold">milestone achievements</span>
           </h2>
         </Reveal>
 

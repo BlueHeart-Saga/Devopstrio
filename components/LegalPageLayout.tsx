@@ -228,7 +228,7 @@ export function LegalPageLayout({
               >
                 <Reveal delay={0.02 * idx}>
                   <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight mb-6 flex items-center gap-3.5">
-                    <span className="text-xs font-mono font-bold text-rose-400 w-8 h-8 rounded-lg bg-rose-500/10 border border-rose-500/25 flex items-center justify-center flex-shrink-0 shadow-sm">
+                    <span className="text-xs font-mono font-bold text-rose-500 w-8 h-8 rounded-lg bg-rose-500/10 border border-rose-500/25 flex items-center justify-center flex-shrink-0 shadow-sm">
                       {String(idx + 1).padStart(2, "0")}
                     </span>
                     <span>{section.title}</span>

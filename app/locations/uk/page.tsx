@@ -94,7 +94,7 @@ export default function UKNationalHubPage() {
 
       {/* 1. Hero Block */}
       <LocationHero
-        title={<>Cloud Services Near Me in <span className="bg-gradient-to-r from-red-600 via-rose-600 to-rose-500 bg-clip-text text-transparent">the United Kingdom</span></>}
+        title={<>Cloud Services Near Me in <span className="text-rose-500">the United Kingdom</span></>}
         subtitle="Explore cloud services for UK businesses, including Azure, AWS, cloud migration, infrastructure management and security solutions across our complete national practice directory."
         locationName="United Kingdom"
         countryCode="uk"

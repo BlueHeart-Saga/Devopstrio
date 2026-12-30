@@ -328,7 +328,7 @@ export default function SaaSPlatformsPage() {
         title={
           <>
             Enterprise SaaS Platforms <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-rose-500 to-rose-600 font-bold">
+            <span className="text-rose-500 font-bold">
               Built for Modern Businesses
             </span>
           </>

@@ -46,7 +46,7 @@ export function EngagementSLA() {
           <div className="lg:col-span-5 relative z-10">
             <Reveal>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight leading-tight text-white font-sans">
-                Guaranteed operational <span className="text-[#E11D48] font-semibold">stability</span>
+                Guaranteed operational <span className="text-rose-500 font-semibold">stability</span>
               </h2>
             </Reveal>
           </div>

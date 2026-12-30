@@ -73,7 +73,7 @@ export function OurLocations() {
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 mb-8">
             <div className="max-w-2xl">
               <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight leading-tight">
-                Visit Our <span className="text-white font-semibold bg-gradient-to-r from-red-600 via-rose-600 to-rose-500 bg-clip-text text-transparent">Global Offices</span>.
+                Visit Our <span className="text-rose-500 font-semibold">Global Offices</span>.
               </h2>
             </div>
 

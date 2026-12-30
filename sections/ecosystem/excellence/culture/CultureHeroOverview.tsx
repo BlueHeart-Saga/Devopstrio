@@ -49,7 +49,7 @@ export function CultureHeroOverview() {
         title={
           <>
             Engineering <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-500 via-pink-500 to-purple-600">
+            <span className="text-rose-500">
               Culture
             </span>
           </>

@@ -50,7 +50,7 @@ export function InnovationPipeline() {
                 <div>
                   {/* Large step number + icon row */}
                   <div className="flex items-start justify-between mb-6">
-                    <span className="text-5xl md:text-6xl font-mono font-black tracking-tighter leading-none text-transparent bg-clip-text bg-gradient-to-b from-rose-500/40 via-rose-500/20 to-transparent select-none drop-shadow-[0_4px_16px_rgba(225,29,72,0.25)]">
+                    <span className="text-rose-500/40 text-5xl md:text-6xl font-mono font-black tracking-tighter leading-none select-none drop-shadow-[0_4px_16px_rgba(225,29,72,0.25)]">
                       {stage.id}
                     </span>
                     <div className="w-12 h-12 rounded-2xl bg-rose-600/10 border border-rose-500/20 text-rose-500 flex items-center justify-center group-hover:border-rose-500/40 transition-colors">

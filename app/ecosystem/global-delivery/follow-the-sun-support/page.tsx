@@ -164,7 +164,7 @@ export default function FollowTheSunSupportPage() {
         title={
           <>
             Follow-the-Sun <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-500 to-amber-600">
+            <span className="text-rose-500">
               Support
             </span>
           </>

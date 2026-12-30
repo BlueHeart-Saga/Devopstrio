@@ -59,7 +59,7 @@ export function FAQ() {
             </span> */}
           </div>
           <h2 className="text-3xl md:text-4xl font-semibold tracking-tight leading-tight mb-4">
-            Questions we get <span className="text-white font-semibold bg-gradient-to-r from-red-655 via-rose-600 to-rose-500 bg-clip-text text-transparent">asked every day</span>.
+            Questions we get <span className="text-rose-500 font-semibold">asked every day</span>.
           </h2>
           <p className="text-zinc-300 text-base sm:text-lg md:text-xl font-semibold leading-relaxed">
             Everything you need to know before we start working together. Can&apos;t find what you&apos;re looking for? Our team responds to every question — usually within the hour.

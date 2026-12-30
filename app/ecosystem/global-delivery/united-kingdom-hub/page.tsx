@@ -145,7 +145,7 @@ export default function UnitedKingdomHubPage() {
         title={
           <>
             United Kingdom <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-800">
+            <span className="text-rose-500">
               Hub
             </span>
           </>

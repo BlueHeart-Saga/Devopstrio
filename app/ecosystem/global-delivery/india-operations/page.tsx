@@ -149,7 +149,7 @@ export default function IndiaEngineeringCenterPage() {
         title={
           <>
             India Engineering <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-amber-700">
+            <span className="text-rose-500">
               Center
             </span>
           </>

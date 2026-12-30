@@ -25,7 +25,7 @@ export function IndustryOutcomes({ outcomes }: IndustryOutcomesProps) {
         {/* Section Header */}
         <Reveal className="mb-14">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight text-white font-sans">
-            Quantifiable <span className="text-[#E11D48] font-semibold">operational value</span>
+            Quantifiable <span className="text-rose-500 font-semibold">operational value</span>
           </h2>
         </Reveal>
 

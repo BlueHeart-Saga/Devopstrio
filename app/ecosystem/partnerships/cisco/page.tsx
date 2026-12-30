@@ -383,7 +383,7 @@ export default function CiscoPartnershipPage() {
 
             <h1 className="mt-8 text-5xl font-bold leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl">
               <span className="block">Cisco Enterprise</span>
-              <span className="block bg-gradient-to-r from-rose-500 via-rose-400 to-rose-300 bg-clip-text text-transparent">
+              <span className="text-rose-500 block">
                 Ecosystem
               </span>
             </h1>

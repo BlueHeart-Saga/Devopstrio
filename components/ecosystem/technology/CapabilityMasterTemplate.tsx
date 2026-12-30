@@ -174,7 +174,7 @@ export function CapabilityMasterTemplate({ data }: { data: CapabilityPageData })
             className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white max-w-4xl mx-auto leading-[1.1]"
           >
             {data.pillarName} <br className="hidden sm:inline" />
-            <span className="bg-gradient-to-r from-rose-500 via-rose-400 to-rose-300 bg-clip-text text-transparent">
+            <span className="text-rose-500">
               {data.title}
             </span>
           </motion.h1>

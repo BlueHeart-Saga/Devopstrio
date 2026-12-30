@@ -55,7 +55,7 @@ export function EngineeringLifecycle() {
                   <div>
                     {/* Large watermark number + icon row */}
                     <div className="flex items-start justify-between mb-6">
-                      <span className="text-6xl font-mono font-black tracking-tighter leading-none text-transparent bg-clip-text bg-gradient-to-b from-rose-500/30 via-rose-500/15 to-transparent select-none drop-shadow-[0_4px_16px_rgba(225,29,72,0.25)] transition-all duration-300 group-hover:from-rose-500/40">
+                      <span className="text-rose-500/40 text-6xl font-mono font-black tracking-tighter leading-none select-none drop-shadow-[0_4px_16px_rgba(225,29,72,0.25)] transition-all duration-300">
                         {stage.step}
                       </span>
                       <div className="w-10 h-10 rounded-2xl bg-rose-600/10 border border-rose-500/15 text-rose-500 flex items-center justify-center transition-colors duration-300 group-hover:border-rose-500/35 group-hover:bg-rose-600/20">

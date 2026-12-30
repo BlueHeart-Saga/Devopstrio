@@ -38,7 +38,7 @@ export function IndustrialFaq() {
         {/* Section Header */}
         <Reveal className="mb-14 text-center">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight text-white font-sans">
-            Common industrial <span className="text-[#E11D48] font-semibold">queries</span>
+            Common industrial <span className="text-rose-500 font-semibold">queries</span>
           </h2>
         </Reveal>
 

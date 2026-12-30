@@ -47,7 +47,7 @@ export function IndustryFocusAreas({ focusAreas }: IndustryFocusAreasProps) {
         {/* Section Header */}
         <Reveal className="mb-14">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight text-white font-sans">
-            Specialized <span className="text-[#E11D48] font-semibold">capability groups</span>
+            Specialized <span className="text-rose-500 font-semibold">capability groups</span>
           </h2>
         </Reveal>
 

@@ -97,7 +97,7 @@ export default function USNationalHubPage() {
 
       {/* 1. Hero Block */}
       <LocationHero
-        title={<>Cloud Services Near Me in <span className="bg-gradient-to-r from-red-600 via-rose-600 to-rose-500 bg-clip-text text-transparent">the United States</span></>}
+        title={<>Cloud Services Near Me in <span className="text-rose-500">the United States</span></>}
         subtitle="Explore cloud services for US enterprises, including multi-cloud architecture, cloud migration, security and managed infrastructure solutions across our complete practice directory."
         locationName="United States"
         countryCode="us"

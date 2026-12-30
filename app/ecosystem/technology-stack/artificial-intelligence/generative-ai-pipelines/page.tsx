@@ -327,7 +327,7 @@ export default function GenerativeAIPipelinesPage() {
             className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white max-w-4xl mx-auto leading-[1.1]"
           >
             Enterprise <br className="hidden sm:inline" />
-            <span className="bg-gradient-to-r from-rose-500 via-rose-400 to-rose-300 bg-clip-text text-transparent">
+            <span className="text-rose-500">
               Generative AI Pipelines
             </span>
           </motion.h1>

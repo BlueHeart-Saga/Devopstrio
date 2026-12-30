@@ -226,7 +226,7 @@ export function ImperativesBanner() {
               <div className="my-auto relative z-10">
                 <h3 className="text-base font-bold tracking-tight text-white leading-snug font-sans uppercase">
                   {current.coverTitleLine1 || "AI IMPACT"}<br />
-                  <span className="text-rose-400">{current.coverTitleLine2 || "IMPERATIVES"}</span>
+                  <span className="text-rose-500">{current.coverTitleLine2 || "IMPERATIVES"}</span>
                 </h3>
                 <div className="h-[3px] w-10 bg-rose-600 mt-2.5 rounded-full" />
               </div>

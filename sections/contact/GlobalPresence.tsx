@@ -1,10 +1,31 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Reveal } from "@/components/ui/Reveal";
 import { ArrowUpRight } from "lucide-react";
 
-const locations = [
+interface OfficeLocation {
+  id: string;
+  city: string;
+  label: string;
+  role: string;
+  flag: string;
+  x: number;
+  y: number;
+  mapUrl: string;
+  /** Side of the pin the tag sits on. */
+  tag: "top" | "right" | "bottom";
+  /** Where the map is too small for every tag: move it below the pin, or hide it. */
+  compactTag?: "below" | "hidden";
+  /**
+   * Where the detail card opens on large screens, measured from the pin.
+   * Each spot is chosen so the card never covers a pin or another tag;
+   * recheck all six if a location is added or moved.
+   */
+  card: string;
+}
+
+const locations: OfficeLocation[] = [
   {
     id: "london",
     city: "London",
@@ -13,6 +34,8 @@ const locations = [
     flag: "🇬🇧",
     x: 47.2,
     y: 37.1,
+    tag: "top",
+    card: "right-[calc(50%+76px)] bottom-[calc(100%+12px)]",
     mapUrl: "https://www.google.com/maps/place/Devopstrio+ltd/@51.5245288,-0.1367657,14z/data=!3m1!5s0x4875cee4157f1139:0xd249cf37df391616!4m10!1m2!2m1!1sdevopstrio+ltd+uk!3m6!1s0x48760b08b17623d1:0x6617df320c1480ed!8m2!3d51.5272553!4d-0.0887416!15sChFkZXZvcHN0cmlvIGx0ZCB1a5IBEHNvZnR3YXJlX2NvbXBhbnngAQA!16s%2Fg%2F11s90s3cf8",
   },
   {
@@ -23,6 +46,9 @@ const locations = [
     flag: "🇬🇧",
     x: 47.3,
     y: 38.3,
+    tag: "right",
+    compactTag: "hidden",
+    card: "left-[calc(100%+172px)] -bottom-2.5",
     mapUrl: "https://www.google.com/maps/place/Devopstrio+Ltd/@51.5217329,-0.1816995,14z/data=!3m1!5s0x48761b2a2ad5bccd:0x14f0e4cbfee2283a!4m10!1m2!2m1!1sdevopstrio+ltd+uk!3m6!1s0x48761bf02b1933c7:0x47453e7d1b549278!8m2!3d51.5217329!4d-0.1435907!15sChFkZXZvcHN0cmlvIGx0ZCB1a5IBHWNvbXB1dGVyX3N1cHBvcnRfYW5kX3NlcnZpY2Vz4AEA!16s%2Fg%2F11zcnb2t_d",
   },
   {
@@ -33,6 +59,9 @@ const locations = [
     flag: "🇺🇸",
     x: 27.6,
     y: 46.6,
+    tag: "top",
+    compactTag: "below",
+    card: "left-1/2 -translate-x-1/2 top-[calc(100%+14px)]",
     mapUrl: "https://maps.google.com/?q=522+Aventura+Dr,+Mt+Juliet,+TN+37122",
   },
   {
@@ -43,6 +72,8 @@ const locations = [
     flag: "🇮🇳",
     x: 65.2,
     y: 56.4,
+    tag: "top",
+    card: "left-[calc(50%+84px)] bottom-[calc(100%+20px)]",
     mapUrl: "https://maps.app.goo.gl/vdAe8XAb242GweER9",
   },
   {
@@ -53,7 +84,8 @@ const locations = [
     flag: "🇮🇳",
     x: 65.9,
     y: 57,
-    labelPosition: "right",
+    tag: "right",
+    card: "left-[calc(50%+84px)] top-[calc(100%+22px)]",
     mapUrl: "https://maps.app.goo.gl/8pytBuRQstcSHqtR7",
   },
   {
@@ -64,13 +96,37 @@ const locations = [
     flag: "🇮🇳",
     x: 65.7,
     y: 58,
-    labelPosition: "bottom",
+    tag: "bottom",
+    card: "left-1/2 -translate-x-1/2 top-[calc(100%+68px)]",
     mapUrl: "https://maps.app.goo.gl/gsrJPp7h2zbzQTPP9",
   },
 ];
 
-// Which pins show their label pill by default (others only on hover)
-const defaultVisible = new Set(["london", "tennessee", "bengaluru", "chennai", "thoothukudi"]);
+const tagPosition: Record<OfficeLocation["tag"], string> = {
+  top: "bottom-full mb-2.5 left-1/2 -translate-x-1/2",
+  right: "left-full ml-2.5 top-1/2 -translate-y-1/2",
+  bottom: "top-full mt-2.5 left-1/2 -translate-x-1/2",
+};
+
+const tagArrow: Record<OfficeLocation["tag"], string> = {
+  top: "-bottom-[5px] left-1/2 -translate-x-1/2 border-r border-b",
+  right: "-left-[5px] top-1/2 -translate-y-1/2 border-l border-b",
+  bottom: "-top-[5px] left-1/2 -translate-x-1/2 border-l border-t",
+};
+
+function DetailCard({ loc }: { loc: OfficeLocation }) {
+  return (
+    <div className="w-60 rounded-2xl border border-rose-500/40 bg-zinc-950 p-4 text-left shadow-[0_20px_50px_rgba(0,0,0,0.9)] animate-in fade-in duration-200">
+      <div className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-rose-400">{loc.label}</div>
+      <div className="mb-1 text-lg font-semibold leading-tight text-white">{loc.city}</div>
+      <div className="mb-3 text-xs font-medium leading-relaxed text-zinc-300">{loc.role}</div>
+      <div className="flex items-center justify-between border-t border-zinc-800 pt-2.5 text-xs font-semibold text-rose-400">
+        <span>Open on Maps</span>
+        <ArrowUpRight size={14} aria-hidden="true" />
+      </div>
+    </div>
+  );
+}
 
 interface GlobalPresenceProps {
   title?: React.ReactNode;
@@ -78,6 +134,22 @@ interface GlobalPresenceProps {
 
 export function GlobalPresence({ title }: GlobalPresenceProps) {
   const [active, setActive] = useState<string | null>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const open = (id: string) => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    setActive(id);
+  };
+  // A short delay lets the pointer cross the gap between a tag and its card.
+  const close = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setActive(null), 150);
+  };
+  useEffect(() => () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+  }, []);
+
+  const activeLocation = locations.find((loc) => loc.id === active);
 
   const headerTitle = title || (
     <>
@@ -119,10 +191,10 @@ export function GlobalPresence({ title }: GlobalPresenceProps) {
           <div className="relative w-full overflow-hidden shadow-2xl">
 
             {/* Map image background with edge-to-edge display */}
-            <div className="relative w-full h-[380px] sm:h-[500px] md:h-[600px] lg:h-[680px] overflow-hidden">
+            <div className="relative w-full h-[270px] sm:h-[500px] md:h-[600px] lg:h-[680px] overflow-hidden">
               <img src="/webp/assets/Contact-page/map/image1.webp"
                 alt="World map showing Devopstrio office locations"
-                className="w-full h-full object-cover sm:object-contain opacity-90"
+                className="w-full h-full object-contain opacity-90"
                 draggable={false}
               loading="lazy" />
 
@@ -130,10 +202,12 @@ export function GlobalPresence({ title }: GlobalPresenceProps) {
               <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_50%,#030303_95%)] pointer-events-none" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#030303]/90 via-transparent to-[#030303]/40 pointer-events-none" />
 
-              {/* ── Location Pins ────────────────────────────────────────── */}
-              {locations.map(loc => {
+              {/* ── Location Pins ──────────────────────────────────────────
+                  This layer has the map image's own proportions, so the pins stay on
+                  the right countries at every screen size. */}
+              <div className="absolute inset-x-0 top-1/2 -translate-y-1/2" style={{ aspectRatio: "2400 / 1261" }}>
+              {locations.map((loc) => {
                 const isActive = active === loc.id;
-                const showLabel = isActive || defaultVisible.has(loc.id);
 
                 return (
                   <a
@@ -141,90 +215,62 @@ export function GlobalPresence({ title }: GlobalPresenceProps) {
                     href={loc.mapUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="absolute -translate-x-1/2 -translate-y-1/2 group cursor-pointer z-20 focus:outline-none"
+                    aria-label={`${loc.city}, ${loc.label}. Open on Google Maps`}
+                    className={`group absolute h-6 w-6 -translate-x-1/2 -translate-y-1/2 cursor-pointer focus:outline-none ${
+                      isActive ? "z-30" : "z-20"
+                    }`}
                     style={{ left: `${loc.x}%`, top: `${loc.y}%` }}
-                    onMouseEnter={() => setActive(loc.id)}
-                    onMouseLeave={() => setActive(null)}
-                    title={`Open ${loc.city} office on Google Maps`}
+                    onMouseEnter={() => open(loc.id)}
+                    onMouseLeave={close}
+                    onFocus={() => open(loc.id)}
+                    onBlur={close}
                   >
-                    {/* Location Pin PNG Icon */}
-                    <div className="relative flex items-center justify-center">
-                      <img src="/webp/assets/components/location-pin.webp"
-                        alt=""
-                        aria-hidden="true"
-                        className={`relative z-10 transition-all duration-300 filter drop-shadow-[0_0_10px_rgba(244,63,94,0.7)] ${
-                          isActive
-                            ? "w-7 h-7 sm:w-8 sm:h-8 scale-110"
-                            : "w-5 h-5 sm:w-6 sm:h-6 opacity-90 group-hover:opacity-100 group-hover:scale-110"
-                        }`}
+                    {/* Pin: grows with scale only, so its tag never shifts */}
+                    <img src="/webp/assets/components/location-pin.webp"
+                      alt=""
+                      aria-hidden="true"
+                      className={`relative z-10 h-6 w-6 transition-transform duration-300 filter drop-shadow-[0_0_10px_rgba(244,63,94,0.7)] ${
+                        isActive ? "scale-[1.35]" : ""
+                      }`}
                       loading="lazy" />
-                    </div>
 
-                    {/* Label Pill - bg-rose-500 Background with Flag Bold & City SemiBold */}
-                    {loc.labelPosition === "right" ? (
-                      <div
-                        className={`absolute left-full top-1/2 -translate-y-1/2 ml-2.5 transition-all duration-300 whitespace-nowrap z-30 flex items-center ${
-                          showLabel ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-2 pointer-events-none"
+                    {/* Tag */}
+                    <span
+                      className={`absolute ${tagPosition[loc.tag]} ${loc.compactTag === "below" ? "max-sm:bottom-auto max-sm:top-full max-sm:mb-0 max-sm:mt-2" : ""} ${loc.compactTag === "hidden" ? "hidden lg:flex" : "flex"} items-center gap-1.5 whitespace-nowrap rounded-lg border px-2 py-1 text-white shadow-lg transition-colors duration-200 sm:gap-2 sm:rounded-xl sm:px-3 sm:py-1.5 ${
+                        isActive
+                          ? "border-white bg-rose-600"
+                          : "border-rose-400 bg-rose-500 group-focus-visible:border-white"
+                      }`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={`absolute h-2.5 w-2.5 rotate-45 transition-colors duration-200 ${tagArrow[loc.tag]} ${loc.compactTag === "below" ? "max-sm:-top-[5px] max-sm:bottom-auto max-sm:border-0" : ""} ${
+                          isActive ? "border-white bg-rose-600" : "border-rose-400 bg-rose-500"
                         }`}
-                      >
-                        {/* Arrow pointing LEFT */}
-                        <div className="w-2.5 h-2.5 rotate-45 -mr-[5px] z-10 border-l border-b bg-rose-500 border-rose-400" />
-                        <div className={`flex items-center gap-2 px-3.5 py-2 rounded-xl border border-rose-400 bg-rose-500 text-white shadow-lg transition-all duration-300 ${
-                          isActive ? "scale-105 border-white/50" : ""
-                        }`}>
-                          <span className="text-base sm:text-lg leading-none font-bold">{loc.flag}</span>
-                          <span className="text-sm sm:text-base font-semibold text-white tracking-wide">{loc.city}</span>
-                        </div>
-                      </div>
-                    ) : loc.labelPosition === "bottom" ? (
-                      <div
-                        className={`absolute top-full mt-2.5 left-1/2 -translate-x-1/2 transition-all duration-300 whitespace-nowrap z-30 ${
-                          showLabel ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2 pointer-events-none"
-                        }`}
-                      >
-                        {/* Arrow pointing UP */}
-                        <div className="w-2.5 h-2.5 rotate-45 mx-auto -mb-[5px] border-l border-t bg-rose-500 border-rose-400" />
-                        <div className={`flex items-center gap-2 px-3.5 py-2 rounded-xl border border-rose-400 bg-rose-500 text-white shadow-lg transition-all duration-300 ${
-                          isActive ? "scale-105 border-white/50" : ""
-                        }`}>
-                          <span className="text-base sm:text-lg leading-none font-bold">{loc.flag}</span>
-                          <span className="text-sm sm:text-base font-semibold text-white tracking-wide">{loc.city}</span>
-                        </div>
-                      </div>
-                    ) : (
-                      <div
-                        className={`absolute bottom-full mb-3 left-1/2 -translate-x-1/2 transition-all duration-300 whitespace-nowrap z-30 ${
-                          showLabel ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2 pointer-events-none"
-                        }`}
-                      >
-                        <div className={`flex items-center gap-2 px-3.5 py-2 rounded-xl border border-rose-400 bg-rose-500 text-white shadow-lg transition-all duration-300 ${
-                          isActive ? "scale-105 border-white/50" : ""
-                        }`}>
-                          <span className="text-base sm:text-lg leading-none font-bold">{loc.flag}</span>
-                          <span className="text-sm sm:text-base font-semibold text-white tracking-wide">{loc.city}</span>
-                        </div>
-                        {/* Arrow pointing DOWN */}
-                        <div className="w-2.5 h-2.5 rotate-45 mx-auto -mt-[5px] border-r border-b bg-rose-500 border-rose-400" />
-                      </div>
-                    )}
+                      />
+                      <span aria-hidden="true" className="relative text-xs font-bold leading-none sm:text-base">{loc.flag}</span>
+                      <span className="relative text-xs font-semibold tracking-wide sm:text-[15px]">{loc.city}</span>
+                    </span>
 
-                    {/* Expanded Detail Card on Hover */}
+                    {/* Detail card beside its tag (large screens) */}
                     {isActive && (
-                      <div className={`absolute ${loc.labelPosition === "bottom" ? "bottom-full mb-12" : "top-full mt-4"} left-1/2 -translate-x-1/2 z-40 animate-fadeIn`}>
-                        <div className="bg-zinc-950 border border-zinc-800 rounded-2xl p-4 shadow-[0_20px_50px_rgba(0,0,0,0.9)] text-left min-w-[200px] backdrop-blur-xl">
-                          <div className="text-xs font-semibold text-rose-400 uppercase tracking-wider mb-1.5 font-sans">{loc.label}</div>
-                          <div className="text-base sm:text-lg font-semibold text-white leading-tight mb-1 font-sans">{loc.city}</div>
-                          <div className="text-xs font-semibold text-zinc-300 mb-3 font-sans">{loc.role}</div>
-                          <div className="pt-2.5 border-t border-zinc-800/80 flex items-center justify-between text-xs font-semibold text-rose-400 group-hover:text-rose-300 font-sans">
-                            <span>Open on Maps</span>
-                            <ArrowUpRight size={14} />
-                          </div>
-                        </div>
+                      <div className={`absolute hidden lg:block ${loc.card}`}>
+                        <DetailCard loc={loc} />
                       </div>
                     )}
                   </a>
                 );
               })}
+
+              </div>
+
+              {/* Smaller screens have no room beside the tags, so the card opens
+                  in the empty corner of the map instead. */}
+              {activeLocation && (
+                <div className="pointer-events-none absolute bottom-4 left-4 z-30 hidden sm:block lg:hidden">
+                  <DetailCard loc={activeLocation} />
+                </div>
+              )}
             </div>
           </div>
         </Reveal>

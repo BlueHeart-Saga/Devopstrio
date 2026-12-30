@@ -29,7 +29,7 @@ export function EcosystemHero() {
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-semibold tracking-tight leading-[1.12] text-white mb-8">
                 The Ecosystem Behind
                 <br />
-                <span className="text-[#E11D48]">Exceptional Technology.</span>
+                <span className="text-rose-500">Exceptional Technology.</span>
               </h1>
             </Reveal>
 
