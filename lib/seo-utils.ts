@@ -286,12 +286,12 @@ const ROUTE_SEO_MAP: Record<string, { title: string; description: string; keywor
   },
   "/services/cloud-services": {
     title: "Cloud Services UK | Turn Cloud Technology into Business Value",
-    description: "Unlock better IT performance with Cloud Services UK. Simplify cloud migration, strengthen infrastructure and optimise day-to-day operations.",
+    description: "Unlock better IT performance with Cloud Services UK. Simplify cloud migration, strengthen infrastructure and optimise operations with tailored solutions.",
     keywords: ["Cloud Services", "AWS Migration", "Azure Architecture", "GCP Consulting", "FinOps"]
   },
   "/services/cloud-services/cloud-migration": {
     title: "Cloud Migration Services UK | Move to the Cloud with Confidence",
-    description: "Make your cloud transition seamless with Cloud Migration Services UK. Move workloads securely, modernise infrastructure and minimise disruption to business operations.",
+    description: "Make your cloud transition seamless with Cloud Migration Services UK. Move workloads securely, modernise infrastructure and minimise business disruption.",
     keywords: ["Cloud Migration Services UK", "UK Cloud Migration", "Cloud Migration Specialists UK", "Workload Transition", "Hybrid Cloud Adoption"]
   },
   "/services/cloud-services/cloud-architecture": {
@@ -301,7 +301,7 @@ const ROUTE_SEO_MAP: Record<string, { title: string; description: string; keywor
   },
   "/services/cloud-services/aws-services": {
     title: "AWS Services UK | Unlock More Power from Your Cloud",
-    description: "Get more from AWS with expert AWS Services UK. Strengthen cloud security, optimise infrastructure and improve performance with solutions tailored to your business needs.",
+    description: "Get more from AWS with expert AWS Services UK. Strengthen cloud security, optimise infrastructure and improve performance with tailored solutions.",
     keywords: ["AWS Services UK", "AWS Cloud Services UK", "AWS Consulting UK", "Amazon Web Services UK"]
   },
   "/services/cloud-services/cloud-security": {
@@ -311,12 +311,12 @@ const ROUTE_SEO_MAP: Record<string, { title: string; description: string; keywor
   },
   "/services/cybersecurity/security-assessment-services-uk": {
     title: "Security Assessment Services UK | Devopstrio",
-    description: "Security assessment services UK to identify vulnerabilities, review security controls, and address compliance risks across applications, networks, and cloud environments.",
+    description: "Security assessment services UK to identify vulnerabilities, review security controls and address compliance risks across applications, networks and cloud.",
     keywords: ["Security Assessment Services UK", "Security Assessment UK", "Vulnerability Review", "Compliance Risk Assessment"]
   },
   "/services/cybersecurity/security-assessment": {
     title: "Security Assessment Services UK | Devopstrio",
-    description: "Security assessment services UK to identify vulnerabilities, review security controls, and address compliance risks across applications, networks, and cloud environments.",
+    description: "Security assessment services UK to identify vulnerabilities, review security controls and address compliance risks across applications, networks and cloud.",
     keywords: ["Security Assessment Services UK", "Security Assessment UK", "Vulnerability Review", "Compliance Risk Assessment"]
   },
   "/services/cybersecurity/vulnerability-management-services-uk": {
@@ -356,7 +356,7 @@ const ROUTE_SEO_MAP: Record<string, { title: string; description: string; keywor
   },
   "/services/managed-services": {
     title: "MSP UK | Secure Managed Services for Businesses",
-    description: "Discover MSP UK services designed for secure and efficient business operations. Get managed service provider support and tailored solutions for your organisation.",
+    description: "Discover MSP UK services designed for secure and efficient business operations. Get managed service provider support tailored to your organisation.",
     keywords: ["MSP UK", "Managed Services", "Managed Service Provider UK", "IT Support UK", "Managed IT Services", "24/7 SRE", "Cluster Operations", "Database Support", "Incident Recovery"]
   },
   "/services/managed-services/infrastructure-management": {
@@ -506,12 +506,12 @@ const ROUTE_SEO_MAP: Record<string, { title: string; description: string; keywor
   },
   "/services/it-consulting/cybersecurity-consulting": {
     title: "Cybersecurity Consulting UK | Trusted Security Experts",
-    description: "Protect your business with expert cybersecurity consulting UK companies rely on. From risk assessments to threat protection, we help you stay secure, compliant, and resilient.",
+    description: "Protect your business with expert cybersecurity consulting UK companies rely on. From risk assessments to threat protection, we keep you secure and compliant.",
     keywords: ["Cybersecurity Consulting UK", "Cybersecurity Experts", "Threat Protection", "Risk Assessments", "SOC 2 ISO 27001"]
   },
   "/services/software-development/saas-product-development": {
     title: "SaaS Product Development UK | Custom Cloud Software Solutions",
-    description: "Expert SaaS product development UK teams trust from MVP to enterprise scale. We design, build, and grow secure, multi-tenant SaaS platforms tailored to your business.",
+    description: "Expert SaaS product development UK teams trust from MVP to enterprise scale. We design, build and grow secure, multi-tenant SaaS platforms for you.",
     keywords: ["SaaS Product Development UK", "Custom Cloud Software Solutions", "Multi-Tenant SaaS", "MVP Development", "SaaS Engineering UK"]
   },
   "/services/qa-testing/api-testing": {
@@ -597,7 +597,7 @@ const ROUTE_SEO_MAP: Record<string, { title: string; description: string; keywor
   },
   "/services/cloud-services/cloud-managed-services": {
     title: "Cloud Managed Services | Devopstrio",
-    description: "24/7 outsourced management, OS patching, and active cloud backups.",
+    description: "Cloud managed services from Devopstrio: 24/7 outsourced cloud management, operating system patching and active backups to keep your platforms reliable.",
     keywords: ["Cloud Managed Services", "Cloud Managed Services UK", "Devopstrio Services"]
   },
   "/services/cloud-services/finops-cost-optimization": {
@@ -626,7 +626,7 @@ const ROUTE_SEO_MAP: Record<string, { title: string; description: string; keywor
     keywords: ["Infrastructure as Code", "Infrastructure as Code UK", "Devopstrio Services"]
   },
   "/services/devops-automation/kubernetes-services": {
-    title: "Kubernetes Services | Devopstrio",
+    title: "Kubernetes Services UK | Managed Clusters",
     description: "Multi-tenant EKS, AKS, GKE clusters with Karpenter and service mesh.",
     keywords: ["Kubernetes Services", "Kubernetes Services UK", "Devopstrio Services"]
   },
@@ -667,7 +667,7 @@ const ROUTE_SEO_MAP: Record<string, { title: string; description: string; keywor
   },
   "/services/cybersecurity/identity-access-management": {
     title: "Identity and Access Management Services | UK",
-    description: "Secure your business with Identity and Access Management Services. Implement Zero Trust, passwordless authentication and access controls to protect enterprise identities.",
+    description: "Secure your business with Identity and Access Management Services. Implement Zero Trust, passwordless authentication and strong access controls.",
     keywords: ["Identity & Access Management", "Identity & Access Management UK", "Devopstrio Services"]
   },
   "/services/cybersecurity/cloud-security-services-in-uk": {
@@ -773,48 +773,48 @@ const ROUTE_SEO_MAP: Record<string, { title: string; description: string; keywor
     keywords: ["Landing Zone", "Terraform Blueprints", "SOC-2 Baseline", "Multi-Region Peering"]
   },
   "/ecosystem/platforms-solutions/saas-platforms": {
-    title: "Enterprise SaaS Platforms | Multi-Tenant Products",
-    description: "Deploy and scale multi-tenant subscription applications, billing systems, and business platforms built by Devopstrio.",
+    title: "Enterprise SaaS Platforms | Our Products",
+    description: "Explore Devopstrio's SaaS products for HR, healthcare, education, property, legal services, online stores, e-signatures and creator marketing.",
     keywords: ["SaaS Platforms", "Multi-Tenant Products", "Enterprise Software", "Digital Portals"]
   },
   "/ecosystem/platforms-solutions/saas-platforms/esigniva": {
-    title: "eSigniva Platform | Zero-Trust Digital Signatures",
-    description: "Enterprise document signing platform featuring biometric authentication, legal compliance, and smart AI workflow routing.",
+    title: "eSigniva | Electronic Signature Platform",
+    description: "eSigniva brings e-signatures and document workflows together. Send documents, collect signatures and keep every agreement moving online.",
     keywords: ["eSigniva", "Zero-Trust Signatures", "AI Document Intelligence", "Legal E-Sign"]
   },
   "/ecosystem/platforms-solutions/saas-platforms/brio": {
-    title: "Brio Platform | AI Creator & Influencer Engine",
-    description: "AI creator campaign and influencer marketing platform automating campaign analytics, tracking, and content attribution.",
+    title: "Brio | Influencer Marketing Platform",
+    description: "Brio connects brands with the right creators. Discover influencers, run campaigns, manage content, agreements and payments, and track results.",
     keywords: ["Brio Platform", "Influencer Engine", "Creator Analytics", "Campaign Automation"]
   },
   "/ecosystem/platforms-solutions/saas-platforms/campix": {
-    title: "Campix Platform | Multi-Channel Campaign Grid",
-    description: "Enterprise campaign automation platform streamlining multi-channel outreach, telemetry, and conversion analytics.",
+    title: "Campix | School and College Management",
+    description: "Campix brings academics, administration, communication, student management and analytics together in one platform for educational institutions.",
     keywords: ["Campix Platform", "Campaign Automation", "Outreach Grid", "Marketing Operations"]
   },
   "/ecosystem/platforms-solutions/saas-platforms/caresuite": {
-    title: "CareSuite Platform | HIPAA Health Telemetry Suite",
-    description: "HIPAA-compliant patient telemetry and health operations suite powering remote monitoring and encrypted health records.",
+    title: "CareSuite | Hospital Management Platform",
+    description: "CareSuite connects patients, doctors, appointments, medical records, pharmacy, laboratory and hospital operations in one secure platform.",
     keywords: ["CareSuite", "HIPAA Health Grid", "Patient Telemetry", "EHR Vault"]
   },
   "/ecosystem/platforms-solutions/saas-platforms/homela": {
-    title: "HomeLa Platform | Smart Real Estate Ecosystem",
-    description: "Smart real estate management portal unifying property listings, tenant portals, and automated maintenance workflows.",
+    title: "Homela | Find Homes Across the UK",
+    description: "Homela helps people find flats, apartments and houses across the UK with property search, personal recommendations and location insights.",
     keywords: ["HomeLa", "Real Estate Tech", "Property Ecosystem", "Tenant Portal"]
   },
   "/ecosystem/platforms-solutions/saas-platforms/humanex": {
-    title: "HumanEx Platform | Next-Gen HR & Workforce Analytics",
-    description: "Next-generation HR management and workforce analytics grid optimizing employee onboarding, performance, and retention.",
+    title: "Humanex | HR and Workforce Management",
+    description: "Humanex brings the whole HR lifecycle into one platform: recruitment, onboarding, attendance, payroll and everyday employee management.",
     keywords: ["HumanEx", "HR Tech", "Workforce Analytics", "Employee Grid"]
   },
   "/ecosystem/platforms-solutions/saas-platforms/justivon": {
-    title: "Justivon Platform | Legal Contract Intelligence",
-    description: "Legal-tech contract intelligence suite delivering automated clause extraction, risk scoring, and legal document review.",
+    title: "Justivon | Find a Verified Solicitor",
+    description: "Justivon connects you with verified solicitors for immigration, family, criminal, property, corporate and employment matters, and books appointments.",
     keywords: ["Justivon", "Legal Tech", "Contract Intelligence", "Clause Extraction"]
   },
   "/ecosystem/platforms-solutions/saas-platforms/prestivo": {
-    title: "Prestivo Platform | Fintech Micro-Lending Engine",
-    description: "Fintech micro-lending platform and credit evaluation engine automating loan underwriting and risk modeling.",
+    title: "Prestivo | Online Store Builder",
+    description: "Turn your local shop into an online store with Prestivo. Manage products, inventory, orders, customers and deliveries from one simple platform.",
     keywords: ["Prestivo", "Fintech Platform", "Micro-Lending", "Credit Engine"]
   },
 
